@@ -1,0 +1,22 @@
+{
+  "name": "petit-planet-overlay",
+  "version": "1.0.0",
+  "description": "Overlay góc màn hình cho Petit Planet: theo dõi sinh vật đã bắt, tra cứu công thức nấu ăn và hàng xóm",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "local.petitplanet.overlay",
+    "productName": "Petit Planet Overlay",
+    "files": ["main.js", "preload.js", "renderer/**/*"],
+    "win": { "target": "portable" }
+  }
+}

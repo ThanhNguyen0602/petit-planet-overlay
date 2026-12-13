@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>Petit Planet Overlay</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="panel">
+    <header id="titlebar">
+      <span class="logo">🪐</span>
+      <span class="title">Petit Overlay</span>
+      <span id="progress" class="badge" title="Số sinh vật đã bắt">0/0</span>
+      <div class="win-btns">
+        <button id="btn-through" title="Xuyên chuột: click đi thẳng xuống game (Ctrl+Shift+L)">🖱</button>
+        <button id="btn-min" title="Ẩn (Ctrl+Shift+O để hiện lại)">–</button>
+        <button id="btn-close" title="Thoát (Ctrl+Shift+Q)">×</button>
+      </div>
+    </header>
+
+    <div id="searchbar">
+      <input id="search" type="search" placeholder="Tra cứu nhanh: cá, món ăn, hàng xóm… (Ctrl+Shift+F)" autocomplete="off" />
+    </div>
+
+    <nav id="tabs">
+      <button data-tab="caught" class="active">Sinh vật</button>
+      <button data-tab="now">Bắt được giờ</button>
+      <button data-tab="recipes">Công thức</button>
+      <button data-tab="neighbors">Hàng xóm</button>
+      <button data-tab="settings" title="Cài đặt">⚙</button>
+    </nav>
+
+    <section id="toolbar"></section>
+    <main id="content"></main>
+    <div id="through-hint" hidden>Đang xuyên chuột · Ctrl+Shift+L để tắt</div>
+  </div>
+
+  <div id="modal" hidden>
+    <form id="form">
+      <h3 id="form-title"></h3>
+      <div id="form-fields"></div>
+      <div class="form-actions">
+        <button type="button" id="form-cancel">Hủy</button>
+        <button type="submit" class="primary">Lưu</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="seed.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
