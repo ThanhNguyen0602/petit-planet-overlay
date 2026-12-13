@@ -12,8 +12,9 @@ const BUNDLED_DATA = () => path.join(__dirname, 'data', 'game-data.json');
 const CACHED_DATA = () => path.join(app.getPath('userData'), 'game-data.cache.json');
 const STATE_FILE = () => path.join(app.getPath('userData'), 'overlay-state.json');
 const REFS_FILE = () => path.join(app.getPath('userData'), 'refs.json');
-const WIN_W = 320;
-const WIN_H = 440;
+// Kích thước mặc định (cũng dùng khi chọn "Đưa overlay về góc màn hình" ở khay hệ thống)
+const WIN_W = 388;
+const WIN_H = 243;
 const MARGIN = 16;
 const LARGE = { width: 560, heightRatio: 0.88 };
 
