@@ -26,6 +26,9 @@
     "win": {
       "target": "portable",
       "icon": "assets/icon.png"
+    },
+    "portable": {
+      "artifactName": "PetitPlanetOverlay.exe"
     }
   },
   "repository": {

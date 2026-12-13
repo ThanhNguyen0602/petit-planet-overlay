@@ -1,0 +1,46 @@
+# Tự build file .exe và đăng lên GitHub Releases.
+# Cách phát hành bản mới: tăng "version" trong package.json, commit, rồi
+#   git tag v2.0.1 && git push origin v2.0.1
+# Có thể chạy tay ở tab Actions > Phát hành bản .exe > Run workflow (nhập tag).
+name: Phát hành bản .exe
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag phát hành (vd v2.0.0)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build file .exe portable
+        run: npx electron-builder --win portable --publish never
+
+      - name: Đăng lên Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          name: Petit Planet Overlay ${{ github.event.inputs.tag || github.ref_name }}
+          make_latest: true
+          files: dist/PetitPlanetOverlay.exe
+          body: |
+            ## ⬇ Tải về
+            Bấm **PetitPlanetOverlay.exe** bên dưới, tải xong mở ra là dùng, không cần cài đặt.
+
+            Lần đầu mở, nếu Windows hiện "Windows protected your PC": bấm **More info** → **Run anyway** (app chưa có chữ ký số).

@@ -2,7 +2,15 @@
 
 Cửa sổ nhỏ trong suốt, luôn nằm trên game, đặt ở góc phải trên màn hình.
 
-## Chạy thử
+## ⬇ Tải về (Windows)
+
+### [👉 Bấm vào đây để tải PetitPlanetOverlay.exe](https://github.com/ThanhNguyen0602/petit-planet-overlay/releases/latest/download/PetitPlanetOverlay.exe)
+
+Tải xong mở ra là dùng ngay, không cần cài đặt. Các bản cũ xem ở trang [Releases](https://github.com/ThanhNguyen0602/petit-planet-overlay/releases).
+
+Lần đầu mở, nếu Windows hiện **"Windows protected your PC"**: bấm **More info** → **Run anyway** (app chưa có chữ ký số nên Windows cảnh báo).
+
+## Dành cho người phát triển: chạy từ mã nguồn
 
 Cần cài Node.js 18 trở lên.
 
