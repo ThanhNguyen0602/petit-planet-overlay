@@ -17,6 +17,6 @@
     "appId": "local.petitplanet.overlay",
     "productName": "Petit Planet Overlay",
     "files": ["main.js", "preload.js", "renderer/**/*", "assets/**/*"],
-    "win": { "target": "portable" }
+    "win": { "target": "portable", "icon": "assets/icon.png" }
   }
 }

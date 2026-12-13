@@ -14,6 +14,9 @@ let clickThrough = false;
 const failedShortcuts = [];
 
 // Chỉ cho chạy một bản: mở file .exe lần nữa sẽ hiện lại overlay đang chạy thay vì tạo bản thứ hai
+// Mã ứng dụng cho Windows: taskbar hiện đúng tên và icon của app (không phải icon Electron)
+if (process.platform === 'win32') app.setAppUserModelId('local.petitplanet.overlay');
+
 if (!app.requestSingleInstanceLock()) {
   app.quit();
 } else {
@@ -77,10 +80,10 @@ function createWindow() {
     frame: false,
     transparent: true,
     resizable: true,
-    skipTaskbar: true,
+    skipTaskbar: false, // có nút trên taskbar: bấm để thu nhỏ / hiện lại
     alwaysOnTop: true,
     hasShadow: false,
-    icon: path.join(__dirname, 'assets', 'tray.png'),
+    icon: path.join(__dirname, 'assets', 'icon.png'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -102,23 +105,31 @@ function createWindow() {
   };
   win.on('moved', saveBounds);
   win.on('resized', saveBounds);
-  win.on('show', updateTrayMenu);
-  win.on('hide', updateTrayMenu);
+  for (const ev of ['show', 'hide', 'minimize', 'restore']) win.on(ev, updateTrayMenu);
+  // Sau khi hiện lại từ taskbar, đặt lại mức "luôn trên cùng" để không bị game che
+  win.on('restore', () => win.setAlwaysOnTop(true, 'screen-saver'));
 }
+
+// Đang hiện trên màn hình (không bị ẩn, không bị thu nhỏ xuống taskbar)
+const isShown = () => win.isVisible() && !win.isMinimized();
 
 function showOverlay(focus = false) {
   if (!win) return;
   if (focus) {
+    if (win.isMinimized()) win.restore();
     if (clickThrough) setClickThrough(false);
     win.show();
     win.focus();
   } else {
+    // showInactive cũng đưa cửa sổ lên lại khi đang thu nhỏ, mà không lấy focus khỏi game
     win.showInactive();
   }
+  win.setAlwaysOnTop(true, 'screen-saver');
 }
 
+// Thu nhỏ xuống taskbar thay vì ẩn hẳn, để luôn bấm lại được từ taskbar
 function toggleOverlay() {
-  if (win.isVisible()) win.hide();
+  if (isShown()) win.minimize();
   else showOverlay();
 }
 
@@ -160,7 +171,7 @@ function createTray() {
 function updateTrayMenu() {
   if (!tray || !win || win.isDestroyed()) return;
   tray.setContextMenu(Menu.buildFromTemplate([
-    { label: win.isVisible() ? 'Ẩn overlay' : 'Hiện overlay', click: toggleOverlay },
+    { label: isShown() ? 'Thu nhỏ overlay' : 'Hiện overlay', click: toggleOverlay },
     { label: 'Tra cứu nhanh', click: () => { showOverlay(true); win.webContents.send('focus-search'); } },
     { label: 'Xuyên chuột', type: 'checkbox', checked: clickThrough, click: (item) => setClickThrough(item.checked) },
     { type: 'separator' },
@@ -184,7 +195,7 @@ ipcMain.handle('state:save', (_e, data) => {
 });
 ipcMain.handle('shortcuts:failed', () => failedShortcuts);
 ipcMain.handle('win:opacity', (_e, v) => win.setOpacity(Math.min(1, Math.max(0.2, Number(v) || 1))));
-ipcMain.handle('win:minimize', () => win.hide());
+ipcMain.handle('win:minimize', () => win.minimize());
 ipcMain.handle('win:quit', () => app.quit());
 ipcMain.handle('win:clickthrough', (_e, on) => setClickThrough(!!on));
 ipcMain.handle('file:export', async (_e, json) => {

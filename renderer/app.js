@@ -352,7 +352,7 @@
             <span class="kbd">Ctrl+Shift+L</span> bật/tắt xuyên chuột<br/>
             <span class="kbd">Ctrl+Shift+Q</span> thoát<br/>
             <span class="kbd">Esc</span> xóa ô tìm kiếm<br/><br/>
-            Nếu phím tắt không chạy (bị app khác dùng), bấm icon 🪐 ở khay hệ thống góc dưới phải để ẩn/hiện, bật xuyên chuột, đưa overlay về góc hoặc thoát.
+            Overlay có nút trên taskbar: bấm để thu nhỏ hoặc hiện lại. Ngoài ra có icon 🪐 ở khay hệ thống (góc dưới phải, có thể nằm trong mũi tên ^): bấm chuột phải để bật xuyên chuột, đưa overlay về góc hoặc thoát.
           </div>
           <div class="note">Kéo thanh tiêu đề để di chuyển, kéo mép cửa sổ để đổi kích thước. Vị trí được nhớ cho lần sau.<br/><br/>
           Dữ liệu gốc tổng hợp từ các wiki cộng đồng (12/2026), có thể lệch so với bản cập nhật mới. Hãy sửa trực tiếp hoặc thêm mục mới.<br/><br/>

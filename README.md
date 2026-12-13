@@ -28,7 +28,7 @@ File nằm trong thư mục `dist/`.
 | Ctrl+Shift+L | Bật/tắt xuyên chuột (click đi thẳng xuống game) |
 | Ctrl+Shift+Q | Thoát |
 
-Ngoài phím tắt, app có icon 🪐 ở khay hệ thống (góc dưới bên phải màn hình, có thể nằm trong mũi tên ^). Bấm vào icon để ẩn/hiện, bấm chuột phải để bật xuyên chuột, đưa overlay về góc màn hình hoặc thoát.
+Ngoài phím tắt, overlay có nút trên taskbar (bấm để thu nhỏ hoặc hiện lại) và icon 🪐 ở khay hệ thống (góc dưới bên phải, có thể nằm trong mũi tên ^). Bấm chuột phải vào icon ở khay để bật xuyên chuột, đưa overlay về góc màn hình hoặc thoát.
 
 Lưu ý: trong lúc overlay chạy, các phím tắt trên dùng cho toàn hệ thống, nên chúng không còn tác dụng trong app khác (ví dụ Ctrl+Shift+F trong VS Code). Nếu một app khác đã giữ phím trước, overlay sẽ hiện thanh cảnh báo màu đỏ.
 
