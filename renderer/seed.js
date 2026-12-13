@@ -122,5 +122,99 @@ window.SEED = (() => {
     N('Trixie', 'Event Coordinator (NPC cố định)', 'Azure-winged magpie', 'Home Planet', '', '', '', '', 'Theo cốt truyện'),
   ].map((n, i) => ({ id: 'n' + i, ...n }));
 
+  // ---------- Việt hoá ----------
+  // Giữ nguyên tên riêng trong game (tên cá, món, nhân vật, vật phẩm, vùng) để dễ đối chiếu.
+  // Chữ gốc tiếng Anh được giữ trong trường _en để vẫn tìm kiếm được bằng tiếng Anh.
+  const VI = {
+    habitat: {
+      Rivers: 'Sông', 'Highland lake': 'Hồ cao nguyên', 'Lowland lake': 'Hồ đồng bằng',
+      'Star Waterfall': 'Thác Sao', Sea: 'Biển',
+    },
+    region: { 'All regions': 'Mọi vùng' },
+    station: { 'Cooking Pot': 'Nồi nấu', Oven: 'Lò nướng', Blender: 'Máy xay' },
+    galaxy: { 'Home Planet': 'Hành tinh nhà' },
+    ingredient: {
+      Meat: 'Thịt', 'Sweet Fruit': 'Trái cây ngọt', 'Rare ingredient': 'Nguyên liệu hiếm', Wheat: 'Lúa mì',
+      'Freshwater Fish': 'Cá nước ngọt', Vegetable: 'Rau củ', 'Any Mushroom': 'Nấm bất kỳ', 'Any Grain': 'Ngũ cốc bất kỳ',
+      'Any Crab': 'Cua bất kỳ', 'Any Shellfish': 'Sò ốc bất kỳ', Fruit: 'Trái cây', 'Any Vegetable': 'Rau củ bất kỳ',
+      'Any Fruit': 'Trái cây bất kỳ', 'Any Seafood': 'Hải sản bất kỳ', 'Any Fish': 'Cá bất kỳ',
+      'Rare Freshwater Fish': 'Cá nước ngọt hiếm', Rice: 'Gạo', 'Rare Shrimp': 'Tôm hiếm', Grain: 'Ngũ cốc', Fish: 'Cá',
+      Pepper: 'Ớt', 'Rare Shellfish': 'Sò ốc hiếm', Melon: 'Dưa lưới', 'Rare Flower': 'Hoa hiếm', Mushroom: 'Nấm',
+      Corn: 'Ngô', 'Rare Sea Urchin': 'Nhím biển hiếm', Crab: 'Cua', Egg: 'Trứng', 'Any Pepper': 'Ớt bất kỳ',
+      'Rare Lobster': 'Tôm hùm hiếm', 'Rare Crab': 'Cua hiếm', 'Bamboo Shoot': 'Măng', 'Dragon Fruit': 'Thanh long',
+      Blueberry: 'Việt quất', Milk: 'Sữa', 'Gold-grade Saltwater Fish': 'Cá nước mặn hạng vàng', Tomato: 'Cà chua',
+      'Gold-grade Fish': 'Cá hạng vàng', 'Gold Cabbage': 'Bắp cải vàng', Garlic: 'Tỏi',
+      'Dreamcrown ingredient': 'Nguyên liệu Dreamcrown', Seafood: 'Hải sản',
+    },
+    taste: {
+      'Farm decor': 'Đồ trang trí nông trại', Green: 'Xanh lá', Red: 'Đỏ', Bamboo: 'Tre', Fertilizer: 'Phân bón',
+      Black: 'Đen', Plastic: 'Nhựa', Beetles: 'Bọ cánh cứng', Yellow: 'Vàng', Wood: 'Gỗ', 'Sporty style': 'Phong cách thể thao',
+      'Fish and seafood': 'Cá và hải sản', 'Classic style': 'Phong cách cổ điển', Brown: 'Nâu', 'Natural fiber': 'Sợi tự nhiên',
+      'Grilled dishes': 'Món nướng', Bathtubs: 'Bồn tắm', Drinks: 'Đồ uống', Orange: 'Cam', Hats: 'Mũ', Metal: 'Kim loại',
+      White: 'Trắng', 'Dishes with fruit': 'Món có trái cây', Slippers: 'Dép lê', 'Spicy dishes': 'Món cay',
+      'Recycling bins': 'Thùng tái chế', Stews: 'Món hầm', Glasses: 'Kính mắt', Multicolor: 'Nhiều màu', Laptops: 'Laptop',
+      Glass: 'Thủy tinh', Wildgrass: 'Cỏ dại (Wildgrass)', 'Study supplies': 'Đồ dùng học tập', Desserts: 'Món tráng miệng',
+      Plushies: 'Thú nhồi bông', Blue: 'Xanh dương', Flowers: 'Hoa', Dresses: 'Váy', 'Beach critters': 'Sinh vật bãi biển',
+      Teal: 'Xanh mòng két', Stone: 'Đá', 'Meat dishes': 'Món thịt', Fridges: 'Tủ lạnh', 'Vegetarian dishes': 'Món chay',
+    },
+    role: {
+      Cultivator: 'Nông dân', 'Battle Beetle Trainer': 'Huấn luyện viên bọ chiến', 'Adventure Guide': 'Hướng dẫn viên phiêu lưu',
+      Hatmaker: 'Thợ làm mũ', 'Action Actor': 'Diễn viên hành động', 'Starsea Patrol Officer': 'Sĩ quan tuần tra Starsea',
+      'Agriculture Student': 'Sinh viên nông nghiệp', 'Hot Spring Innkeeper': 'Chủ nhà trọ suối nước nóng',
+      'Plushie Designer': 'Nhà thiết kế thú bông', Gemsmith: 'Thợ kim hoàn', Coordinator: 'Điều phối viên',
+      'Starsea Racer': 'Tay đua Starsea', Shopkeeper: 'Chủ cửa hàng', 'Omni-Gallery Curator': 'Quản lý Omni-Gallery',
+      'Event Coordinator': 'Điều phối sự kiện',
+    },
+    animal: {
+      'Red panda': 'Gấu trúc đỏ', 'Shiba Inu': 'Chó Shiba Inu', 'Snow leopard': 'Báo tuyết', Caracal: 'Linh miêu tai đen',
+      Bull: 'Bò đực', 'Golden snub-nosed monkey': 'Khỉ mũi hếch vàng', 'Harpy eagle': 'Đại bàng Harpy',
+      Alpaca: 'Lạc đà Alpaca', 'Red-crowned crane': 'Sếu đầu đỏ', Sheep: 'Cừu', 'Komondor dog': 'Chó Komondor',
+      'Pink hare': 'Thỏ rừng hồng', Squirrel: 'Sóc', Ecologist: 'Nhà sinh thái học', 'Azure-winged magpie': 'Chim ác là cánh xanh',
+    },
+  };
+  const MONTHS = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
+
+  // Dịch một cụm, giữ nguyên số lượng phía trước ("2 Rice") và chú thích trong ngoặc ("Pepper (Plump/Strange)")
+  const term = (dict, s) => {
+    const m = /^(\d+\s+)?(.*?)(\s*\(.*\))?$/.exec(s.trim());
+    return (m[1] || '') + (dict[m[2]] ?? m[2]) + (m[3] || '');
+  };
+  const terms = (dict, s, sep) => (s ? s.split(sep).map((x) => term(dict, x)).join(sep === ',' ? ', ' : sep) : s);
+  const meetVi = (s) => (s || '')
+    .replace(/Starsea Voyages?/g, 'Chuyến du hành Starsea')
+    .replace('Bond 3 + 1 slot', 'Thân thiết cấp 3 + 1 chỗ trống')
+    .replace('housing', 'nhà ở');
+
+  const localize = (item, rules) => {
+    const en = [];
+    for (const [key, fn] of Object.entries(rules)) {
+      const before = item[key];
+      if (!before) continue;
+      const after = fn(before);
+      if (after !== before) { en.push(before); item[key] = after; }
+    }
+    if (en.length) item._en = en.join(' ');
+    return item;
+  };
+
+  creatures.forEach((c) => localize(c, {
+    habitat: (v) => term(VI.habitat, v),
+    region: (v) => VI.region[v] ?? v,
+  }));
+  recipes.forEach((r) => localize(r, {
+    station: (v) => VI.station[v] ?? v,
+    ingredients: (v) => terms(VI.ingredient, v, ' + '),
+    unlock: (v) => v.replace(/Chef Lv(\d+)/, 'Đầu bếp cấp $1'),
+  }));
+  neighbors.forEach((n) => localize(n, {
+    role: (v) => term(VI.role, v),
+    animal: (v) => v.split(' / ').map((x) => term(VI.animal, x)).join(' / '),
+    galaxy: (v) => VI.galaxy[v] ?? v,
+    birthday: (v) => v.replace(/^([A-Z][a-z]{2}) (\d+)$/, (all, mo, d) => (MONTHS[mo] ? `${d}/${MONTHS[mo]}` : all)),
+    likes: (v) => terms(VI.taste, v, ','),
+    dislikes: (v) => terms(VI.taste, v, ','),
+    meet: meetVi,
+  }));
+
   return { creatures, recipes, neighbors, version: '2026-12' };
 })();

@@ -36,6 +36,8 @@ File nằm trong thư mục `dist/`.
 - **Tra cứu nhanh:** gõ không dấu cũng được, tìm trên cả 3 loại dữ liệu cùng lúc.
 - Thêm, sửa, ẩn mọi mục. Xuất/nhập JSON để sao lưu hoặc chia sẻ.
 - Nhớ vị trí, kích thước và độ trong suốt của cửa sổ.
+- Giao diện và dữ liệu bằng tiếng Việt. Tên riêng trong game (tên cá, món ăn, nhân vật, vật phẩm, vùng) giữ nguyên tiếng Anh để dễ đối chiếu. Tra cứu được cả bằng tiếng Việt lẫn tiếng Anh, ví dụ gõ "lò nướng" hoặc "Oven" đều ra.
+- Khi thêm/sửa sinh vật, ô Mùa nhận cả Xuân, Hạ, Thu, Đông, Quanh năm (có hoặc không dấu).
 
 ## Lưu ý
 

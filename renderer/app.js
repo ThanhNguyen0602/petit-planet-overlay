@@ -18,6 +18,9 @@
   const SEASON_VI = { Spring: 'Xuân', Summer: 'Hạ', Autumn: 'Thu', Winter: 'Đông', 'All year': 'Quanh năm' };
   const TIME_VI = { Day: 'Ban ngày', Night: 'Ban đêm', 'All day': 'Cả ngày' };
   const REGIONS = ['Hexia', 'Taffeh', 'Starsea', 'Norvanya'];
+  const TIERS = ['Simple', 'Signature', 'Banquet', 'Secret'];
+  const TIER_VI = { Simple: 'Thường', Signature: 'Đặc trưng', Banquet: 'Yến tiệc', Secret: 'Bí truyền' };
+  const tierText = (t) => TIER_VI[t] || t || '';
 
   const SCHEMAS = {
     creatures: {
@@ -25,10 +28,10 @@
       fields: [
         { key: 'name', label: 'Tên *', required: true },
         { key: 'category', label: 'Loại', type: 'select', options: Object.keys(CATEGORY_VI), display: (v) => CATEGORY_VI[v] || v },
-        { key: 'habitat', label: 'Nơi sống (Rivers, Sea, Highland lake…)' },
-        { key: 'region', label: 'Vùng (All regions, Hexia, Taffeh…)' },
+        { key: 'habitat', label: 'Nơi sống (Sông, Biển, Hồ cao nguyên…)' },
+        { key: 'region', label: 'Vùng (Mọi vùng, Hexia, Taffeh…)' },
         { key: 'time', label: 'Thời gian', type: 'select', options: ['All day', 'Day', 'Night'], display: (v) => TIME_VI[v] },
-        { key: 'seasons', label: 'Mùa (cách nhau dấu phẩy, hoặc All year)', list: true },
+        { key: 'seasons', label: 'Mùa (Xuân, Hạ, Thu, Đông, cách nhau dấu phẩy, hoặc Quanh năm)', list: true },
         { key: 'weather', label: 'Thời tiết', type: 'select', options: ['Any', 'Rain'], display: (v) => (v === 'Rain' ? 'Mưa' : 'Bất kỳ') },
         { key: 'price', label: 'Giá bán (Dough)', type: 'number' },
         { key: 'note', label: 'Ghi chú', type: 'textarea' },
@@ -38,10 +41,10 @@
       label: 'công thức',
       fields: [
         { key: 'name', label: 'Tên món *', required: true },
-        { key: 'tier', label: 'Hạng', type: 'select', options: ['Simple', 'Signature', 'Banquet', 'Secret'] },
-        { key: 'station', label: 'Dụng cụ (Cooking Pot, Oven, Blender)' },
+        { key: 'tier', label: 'Hạng', type: 'select', options: TIERS, display: tierText },
+        { key: 'station', label: 'Dụng cụ (Nồi nấu, Lò nướng, Máy xay)' },
         { key: 'ingredients', label: 'Nguyên liệu (nối bằng +)', type: 'textarea' },
-        { key: 'strength', label: 'Hồi Strength', type: 'number' },
+        { key: 'strength', label: 'Hồi thể lực (Strength)', type: 'number' },
         { key: 'buff', label: 'Hiệu ứng' },
         { key: 'sell', label: 'Giá bán', type: 'number' },
         { key: 'unlock', label: 'Mở khóa' },
@@ -131,6 +134,8 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'd').toLowerCase();
   const seasonsText = (arr) => (arr || []).map((s) => SEASON_VI[s] || s).join(', ');
+  // Nhận cả tiếng Việt (có/không dấu) lẫn tiếng Anh: "Xuân", "xuan", "Spring" -> "Spring"
+  const seasonKey = (s) => Object.keys(SEASON_VI).find((k) => norm(k) === norm(s) || norm(SEASON_VI[k]) === norm(s)) || s;
 
   function matches(item, q) {
     if (!q) return true;
@@ -143,7 +148,7 @@
     const seasonOk = seasons.includes('All year') || seasons.includes(now.season);
     const timeOk = !c.time || c.time === 'All day' || c.time === now.time;
     const weatherOk = !c.weather || c.weather === 'Any' || c.weather === now.weather;
-    const regionOk = !now.region || /all regions/i.test(c.region || '') || (c.region || '').includes(now.region);
+    const regionOk = !now.region || /all regions|mọi vùng/i.test(c.region || '') || (c.region || '').includes(now.region);
     return seasonOk && timeOk && weatherOk && regionOk;
   }
 
@@ -177,7 +182,7 @@
         <div class="row">
           <span class="name">${esc(r.name)}</span>
           ${r.custom ? '<span class="tag custom">tự thêm</span>' : ''}
-          <span class="tag ${esc(r.tier)}">${esc(r.tier || '')}</span>
+          <span class="tag ${esc(r.tier)}">${esc(tierText(r.tier))}</span>
         </div>
         <div class="meta">${esc(r.ingredients || 'Chưa có nguyên liệu')}${r.station ? ' · ' + esc(r.station) : ''}</div>
         ${expanded.has(r.id) ? details('recipes', r) : ''}
@@ -269,7 +274,7 @@
 
     if (tab === 'recipes') {
       tb.innerHTML = `
-        ${['', 'Simple', 'Signature', 'Banquet', 'Secret'].map((t) => `<button class="chip ${s.recipeTier === t ? 'active' : ''}" data-tier="${t}">${t || 'Tất cả'}</button>`).join('')}
+        ${['', ...TIERS].map((t) => `<button class="chip ${s.recipeTier === t ? 'active' : ''}" data-tier="${t}">${t ? tierText(t) : 'Tất cả'}</button>`).join('')}
         <button class="add-btn" data-add="recipes">+ Thêm</button>`;
       const items = list('recipes').filter((r) => !s.recipeTier || r.tier === s.recipeTier);
       ct.innerHTML = items.length ? items.map(recipeRow).join('') : '<div class="empty">Chưa có công thức nào.</div>';
@@ -316,7 +321,7 @@
     $('#form-title').textContent = (item ? 'Sửa ' : 'Thêm ') + SCHEMAS[type].label;
     $('#form-fields').innerHTML = SCHEMAS[type].fields.map((f) => {
       let v = item ? item[f.key] : '';
-      if (Array.isArray(v)) v = v.join(', ');
+      if (Array.isArray(v)) v = f.key === 'seasons' ? seasonsText(v) : v.join(', ');
       v = v ?? '';
       let input;
       if (f.type === 'select') {
@@ -339,7 +344,7 @@
     const obj = {};
     for (const f of SCHEMAS[type].fields) {
       let v = String(fd.get(f.key) ?? '').trim();
-      if (f.list) v = v ? v.split(',').map((x) => x.trim()).filter(Boolean) : ['All year'];
+      if (f.list) v = v ? v.split(',').map((x) => seasonKey(x.trim())).filter(Boolean) : ['All year'];
       else if (f.type === 'number') v = v === '' ? null : Number(v);
       obj[f.key] = v;
     }
