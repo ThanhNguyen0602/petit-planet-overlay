@@ -12,8 +12,8 @@ const BUNDLED_DATA = () => path.join(__dirname, 'data', 'game-data.json');
 const CACHED_DATA = () => path.join(app.getPath('userData'), 'game-data.cache.json');
 const STATE_FILE = () => path.join(app.getPath('userData'), 'overlay-state.json');
 const REFS_FILE = () => path.join(app.getPath('userData'), 'refs.json');
-const WIN_W = 380;
-const WIN_H = 560;
+const WIN_W = 320;
+const WIN_H = 440;
 const MARGIN = 16;
 const LARGE = { width: 560, heightRatio: 0.88 };
 
@@ -90,8 +90,8 @@ function createWindow() {
 
   win = new BrowserWindow({
     ...bounds,
-    minWidth: 280,
-    minHeight: 220,
+    minWidth: 260,
+    minHeight: 180,
     frame: false,
     transparent: true,
     resizable: true,

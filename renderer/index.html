@@ -10,8 +10,8 @@
   <div id="panel">
     <header id="titlebar">
       <span class="logo">🪐</span>
-      <span class="title">Petit Overlay</span>
       <span id="progress" class="badge" title="Số sinh vật đã bắt">0/0</span>
+      <input id="search" type="search" placeholder="🔍 Tìm…" title="Tra cứu sinh vật, món, hàng xóm (Ctrl+Shift+F)" autocomplete="off" />
       <div class="win-btns">
         <button id="btn-scan" title="Quét màn hình nhận dạng sinh vật vừa bắt (Ctrl+Shift+C: quét một lần)">📷</button>
         <button id="btn-through" title="Xuyên chuột: click đi thẳng xuống game (Ctrl+Shift+L)">🖱</button>
@@ -20,18 +20,15 @@
       </div>
     </header>
 
-    <div id="searchbar">
-      <input id="search" type="search" placeholder="Tra cứu nhanh: cá, món ăn, hàng xóm… (Ctrl+Shift+F)" autocomplete="off" />
-    </div>
-
     <nav id="tabs">
-      <button data-tab="today" title="Việc hôm nay, sinh nhật, sự kiện">Hôm nay</button>
-      <button data-tab="caught" class="active">Sinh vật</button>
-      <button data-tab="now" title="Sinh vật chưa bắt đang xuất hiện">Giờ này</button>
-      <button data-tab="recipes">Món</button>
-      <button data-tab="neighbors">Hàng xóm</button>
-      <button data-tab="web" title="gameta.gg (Ctrl+Shift+W)">🌐 Web</button>
-      <button data-tab="settings" title="Cài đặt">⚙</button>
+      <!-- Chỉ hiện icon; tab đang mở hiện thêm tên -->
+      <button data-tab="today" title="Hôm nay: việc hằng ngày, sinh nhật, sự kiện">📅<span>Hôm nay</span></button>
+      <button data-tab="caught" title="Sinh vật">🐟<span>Sinh vật</span></button>
+      <button data-tab="now" title="Giờ này: sinh vật chưa bắt đang xuất hiện">⏰<span>Giờ này</span></button>
+      <button data-tab="recipes" title="Món ăn">🍲<span>Món</span></button>
+      <button data-tab="neighbors" title="Hàng xóm">🏡<span>Hàng xóm</span></button>
+      <button data-tab="web" title="gameta.gg (Ctrl+Shift+W)">🌐<span>Web</span></button>
+      <button data-tab="settings" title="Cài đặt">⚙<span>Cài đặt</span></button>
     </nav>
 
     <div id="scan-toast" hidden></div>

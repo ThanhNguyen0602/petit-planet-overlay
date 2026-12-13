@@ -122,7 +122,6 @@
   let data = defaultData();
   let tab = 'today';
   let query = '';
-  const expanded = new Set();
   let throughOn = false;
 
   async function load() {
@@ -185,7 +184,9 @@
   function showWarnings() {
     const bar = document.getElementById('warn-bar');
     const text = [warnings.save, warnings.shortcuts].filter(Boolean).join(' · ');
-    bar.textContent = text;
+    // Ngắn gọn trên thanh, chi tiết khi rê chuột
+    bar.textContent = [warnings.save && '⚠ Chưa lưu được dữ liệu', warnings.shortcuts && '⚠ Một số phím tắt bị app khác dùng'].filter(Boolean).join(' · ') + (text ? ' (bấm để ẩn)' : '');
+    bar.title = text;
     bar.hidden = !text;
   }
   function setSaveError(on) {
@@ -288,77 +289,82 @@
   }
 
   // ---------- Hiển thị từng loại ----------
-  function creatureRow(c) {
-    const on = !!data.caught[c.id];
-    const meta = [c.habitat, c.region, TIME_VI[c.time] || c.time, seasonsText(c.seasons), c.weather === 'Rain' ? 'Mưa' : '']
-      .filter(Boolean).join(' · ');
+  // Mỗi mục chỉ một dòng; bấm vào mới mở chi tiết (mỗi lần một mục).
+  const PAGE = 20;        // số mục hiện mỗi lần, bấm "Hiện thêm" để xem tiếp
+  const SEARCH_PAGE = 5;  // số kết quả mỗi nhóm khi tra cứu
+  let openId = null;
+  let shown = PAGE;
+  const searchMore = new Set();
+  const ui = { addTask: false, addEvent: false, showDone: false, sections: new Set() };
+
+  const timeIcon = (c) => (c.time === 'Day' ? '☀' : c.time === 'Night' ? '🌙' : '');
+  const TIER_DOT = { Signature: 'sig', Banquet: 'ban', Secret: 'sec' };
+  // "Sep 19" -> "19/9"
+  const bdayText = (s) => {
+    const m = /([A-Za-z]{3})[a-z]*\s+(\d{1,2})/.exec(s || '');
+    return m && MONTHS[m[1].toLowerCase()] !== undefined ? `${Number(m[2])}/${MONTHS[m[1].toLowerCase()] + 1}` : s || '';
+  };
+
+  function row(type, item, main, side = '', extraClass = '') {
+    const open = openId === item.id;
     return `
-      <div class="item ${on ? 'caught' : ''}" data-type="creatures" data-id="${esc(c.id)}">
-        <div class="row">
-          <span class="check ${on ? 'on' : ''}" data-action="toggle" title="Đánh dấu đã bắt">${on ? '✓' : ''}</span>
-          ${iconOf(c) ? `<img class="thumb" src="${esc(iconOf(c))}" alt=""/>` : ''}
-          <span class="name">${esc(c.name)}</span>
-          ${c.custom ? '<span class="tag custom">tự thêm</span>' : ''}
-          ${c.price ? `<span class="price">${esc(c.price)} 🥖</span>` : ''}
-        </div>
-        <div class="meta">${esc(meta)}</div>
-        ${expanded.has(c.id) ? details('creatures', c) : ''}
+      <div class="item ${extraClass} ${open ? 'open' : ''}" data-type="${type}" data-id="${esc(item.id)}">
+        <div class="row">${main}<span class="side">${side}</span></div>
+        ${open ? details(type, item) : ''}
       </div>`;
   }
 
+  function creatureRow(c) {
+    const on = !!data.caught[c.id];
+    const icon = iconOf(c);
+    return row('creatures', c,
+      `<span class="check ${on ? 'on' : ''}" data-action="toggle" title="Đánh dấu đã bắt">${on ? '✓' : ''}</span>
+       ${icon ? `<img class="thumb" src="${esc(icon)}" alt=""/>` : ''}
+       <span class="name">${esc(c.name)}</span>`,
+      timeIcon(c) + (c.weather === 'Rain' ? '🌧' : ''), on ? 'caught' : '');
+  }
+
   function recipeRow(r) {
-    return `
-      <div class="item" data-type="recipes" data-id="${esc(r.id)}">
-        <div class="row">
-          <span class="name">${esc(r.name)}</span>
-          ${r.custom ? '<span class="tag custom">tự thêm</span>' : ''}
-          <span class="tag ${esc(r.tier)}">${esc(TIER_VI[r.tier] || r.tier || '')}</span>
-        </div>
-        <div class="meta">${esc(r.ingredients || 'Chưa có nguyên liệu')}${r.station ? ' · ' + esc(r.station) : ''}</div>
-        ${expanded.has(r.id) ? details('recipes', r) : ''}
-      </div>`;
+    const dot = TIER_DOT[r.tier];
+    return row('recipes', r, `<span class="name">${esc(r.name)}</span>`,
+      dot ? `<span class="dot ${dot}" title="${esc(TIER_VI[r.tier])}"></span>` : '');
   }
 
   function neighborRow(n) {
     const st = data.neighborState[n.id] || {};
-    return `
-      <div class="item" data-type="neighbors" data-id="${esc(n.id)}">
-        <div class="row">
-          <span class="name">${esc(n.name)}</span>
-          ${st.movedIn ? '<span class="tag home-tag">🏠 đã ở</span>' : ''}
-          ${st.bond ? `<span class="tag">♥ Lv${st.bond}</span>` : ''}
-          ${n.custom ? '<span class="tag custom">tự thêm</span>' : ''}
-          <span class="tag">${esc(n.galaxy || '')}</span>
-        </div>
-        <div class="meta">${esc([n.role, n.birthday && '🎂 ' + n.birthday].filter(Boolean).join(' · '))}</div>
-        ${n.loves ? `<div class="meta">❤ ${esc(n.loves)}</div>` : ''}
-        ${expanded.has(n.id) ? details('neighbors', n) : ''}
-      </div>`;
+    return row('neighbors', n, `<span class="name">${esc(n.name)}</span>`,
+      (st.movedIn ? '🏠' : '') + (st.bond ? ` ♥${st.bond}` : ''));
   }
 
+  // Thứ tự và nhãn ngắn của phần chi tiết: thông tin hay tra nhất lên đầu
+  const DETAIL = {
+    creatures: [['seasons', 'Mùa'], ['time', 'Giờ'], ['weather', 'Thời tiết'], ['habitat', 'Nơi'], ['region', 'Vùng'], ['price', 'Giá'], ['category', 'Loại'], ['note', 'Ghi chú']],
+    recipes: [['ingredients', 'Nguyên liệu'], ['station', 'Dụng cụ'], ['buff', 'Hiệu ứng'], ['strength', 'Thể lực'], ['tier', 'Hạng'], ['dishType', 'Loại món'], ['sell', 'Giá'], ['unlock', 'Mở khóa'], ['note', 'Ghi chú']],
+    neighbors: [['loves', 'Rất thích'], ['likes', 'Thích'], ['dislikes', 'Ghét'], ['birthday', 'Sinh nhật'], ['meet', 'Cách gặp'], ['teaches', 'Dạy món'], ['role', 'Vai trò'], ['animal', 'Loài'], ['galaxy', 'Thiên hà'], ['note', 'Ghi chú']],
+  };
+
   function details(type, item) {
-    const rows = SCHEMAS[type].fields
-      .filter((f) => f.key !== 'name')
-      .map((f) => {
-        let v = item[f.key];
-        if (Array.isArray(v)) v = f.key === 'seasons' ? seasonsText(v) : v.join(', ');
-        else if (f.display && v) v = f.display(v);
-        if (v === undefined || v === null || v === '') return '';
-        return `<dt>${esc(f.label.replace(/\s*\(.*\)|\s*\*/g, ''))}</dt><dd>${esc(v)}</dd>`;
-      })
-      .join('');
+    const fields = Object.fromEntries(SCHEMAS[type].fields.map((f) => [f.key, f]));
+    const rows = DETAIL[type].map(([key, label]) => {
+      let v = item[key];
+      if (key === 'weather' && v === 'Any') return ''; // "Bất kỳ" không cần hiện
+      if (key === 'birthday') v = bdayText(v);
+      if (Array.isArray(v)) v = key === 'seasons' ? seasonsText(v) : v.join(', ');
+      else if (fields[key]?.display && v) v = fields[key].display(v);
+      if (v === undefined || v === null || v === '') return '';
+      return `<dt>${label}</dt><dd>${esc(v)}</dd>`;
+    }).join('');
     const st = type === 'neighbors' ? data.neighborState[item.id] || {} : null;
     const neighborCtl = st ? `
-        <div class="actions">
-          <button data-action="movein">${st.movedIn ? '🏠 Đã chuyển đến ✓' : '🏠 Đánh dấu đã chuyển đến'}</button>
-          <span class="bond">Thân thiết
-            <button data-action="bond-down">−</button><b>${st.bond || 0}</b><button data-action="bond-up">+</button>/8</span>
-        </div>` : '';
+          <button data-action="movein" title="Đánh dấu đã chuyển đến đảo">${st.movedIn ? '🏠 Đã ở ✓' : '🏠 Chuyển đến'}</button>
+          <span class="bond" title="Độ thân thiết">♥<button data-action="bond-down">−</button><b>${st.bond || 0}</b><button data-action="bond-up">+</button></span>` : '';
     return `
       <div class="details" data-stop>
         <dl>${rows || '<dd>Chưa có thêm thông tin</dd>'}</dl>
-        ${neighborCtl}
         <div class="actions">
+          ${neighborCtl}
+          <span class="spacer"></span>
+          ${item.custom ? '<span class="tag custom">tự thêm</span>' : ''}
           <button data-action="edit">Sửa</button>
           <button data-action="delete" class="danger">${item.custom ? 'Xóa' : 'Ẩn'}</button>
         </div>
@@ -366,7 +372,22 @@
   }
 
   const ROW = { creatures: creatureRow, recipes: recipeRow, neighbors: neighborRow };
-  const GROUP_TITLE = { creatures: 'Sinh vật', recipes: 'Công thức nấu ăn', neighbors: 'Hàng xóm' };
+  const GROUP_TITLE = { creatures: 'Sinh vật', recipes: 'Món ăn', neighbors: 'Hàng xóm' };
+  const ADD_LABEL = { creatures: 'sinh vật', recipes: 'món', neighbors: 'hàng xóm' };
+  const addRow = (type) => `<button class="add-row" data-add="${type}">+ Thêm ${ADD_LABEL[type]}</button>`;
+
+  // Danh sách có giới hạn: hiện PAGE mục, phần còn lại sau nút "Hiện thêm"
+  function pagedList(type, items, emptyText) {
+    if (!items.length) return `<div class="empty">${emptyText}</div>` + addRow(type);
+    const more = items.length - shown;
+    return items.slice(0, shown).map(ROW[type]).join('') +
+      (more > 0 ? `<button class="more" data-more="page">Hiện thêm (còn ${more})</button>` : '') +
+      addRow(type);
+  }
+
+  // Mục thu gọn trong Cài đặt, nhớ trạng thái mở/đóng giữa các lần vẽ lại
+  const section = (key, title, body) =>
+    `<details class="sec" data-sec="${key}" ${ui.sections.has(key) ? 'open' : ''}><summary>${title}</summary>${body}</details>`;
 
   // ---------- Render các tab ----------
   function render() {
@@ -379,6 +400,7 @@
     tb.hidden = ct.hidden = showWeb;
     if (showWeb) { ensureWebview(); return; }
     checkDailyReset();
+    const opt = (arr, cur, lbl = (x) => x) => arr.map((v) => `<option value="${esc(v)}" ${cur === v ? 'selected' : ''}>${esc(lbl(v))}</option>`).join('');
 
     if (query) {
       tb.innerHTML = '';
@@ -386,8 +408,14 @@
         .map((t) => ({ t, items: list(t).filter((x) => matches(x, query)) }))
         .filter((g) => g.items.length);
       ct.innerHTML = groups.length
-        ? groups.map((g) => `<div class="group-title">${GROUP_TITLE[g.t]} (${g.items.length})</div>${g.items.slice(0, 40).map(ROW[g.t]).join('')}`).join('')
-        : `<div class="empty">Không tìm thấy “${esc(query)}”.<br/>Bạn có thể thêm mới ở các tab.</div>`;
+        ? groups.map((g) => {
+            const lim = searchMore.has(g.t) ? g.items.length : SEARCH_PAGE;
+            const more = g.items.length - lim;
+            return `<div class="group-title">${GROUP_TITLE[g.t]} · ${g.items.length}</div>` +
+              g.items.slice(0, lim).map(ROW[g.t]).join('') +
+              (more > 0 ? `<button class="more" data-more="${g.t}">+ ${more} kết quả nữa</button>` : '');
+          }).join('')
+        : `<div class="empty">Không tìm thấy “${esc(query)}”</div>`;
       return;
     }
 
@@ -403,125 +431,122 @@
         </div>`;
       const neighbors = list('neighbors');
       const home = neighbors.filter((n) => data.neighborState[n.id]?.movedIn);
+      const all = [
+        ...data.dailyTasks.map((t) => ({ id: t.id, text: t.text, removable: true })),
+        ...home.map((n) => ({ id: 'gift-' + n.id, text: `🎁 ${n.name}${n.loves ? ' · ' + n.loves.split(',')[0] : ''}` })),
+      ];
+      const todo = all.filter((t) => !done[t.id]);
+      const finished = all.filter((t) => done[t.id]);
       const bdays = neighbors
         .map((n) => ({ n, d: daysUntilBirthday(n.birthday) }))
-        .filter((x) => x.d !== null && x.d <= 14)
-        .sort((a, b) => a.d - b.d);
+        .filter((x) => x.d !== null && x.d <= 7)
+        .sort((a, b) => a.d - b.d)
+        .slice(0, 3);
       const events = [...data.events].sort((a, b) => new Date(a.end) - new Date(b.end));
-      const totalTasks = data.dailyTasks.length + home.length;
-      const doneCount = data.dailyTasks.filter((t) => done[t.id]).length + home.filter((n) => done['gift-' + n.id]).length;
 
       ct.innerHTML = `
-        <div class="reset-info">Đã xong ${doneCount}/${totalTasks} · reset sau ${untilReset()} (lúc ${s.resetHour}:00)</div>
-        <div class="group-title">Việc hằng ngày</div>
-        ${data.dailyTasks.map((t) => task(t.id, t.text, true)).join('')}
-        <div class="inline-add"><input id="new-task" placeholder="Thêm việc hằng ngày…" /><button data-add-task>+</button></div>
+        <div class="reset-info">Xong ${finished.length}/${all.length} · reset sau ${untilReset()}</div>
+        ${todo.map((t) => task(t.id, t.text, t.removable)).join('') || '<div class="empty small">Đã xong hết việc hôm nay 🎉</div>'}
+        ${finished.length ? `<button class="more" data-ui="showDone">${ui.showDone ? 'Ẩn' : 'Hiện'} ${finished.length} việc đã xong</button>` : ''}
+        ${ui.showDone ? finished.map((t) => task(t.id, t.text, t.removable)).join('') : ''}
+        ${ui.addTask
+          ? '<div class="inline-add"><input id="new-task" placeholder="Việc hằng ngày mới…" /><button data-add-task>+</button></div>'
+          : '<button class="add-row" data-ui="addTask">+ Thêm việc</button>'}
 
-        <div class="group-title">Tặng quà & trò chuyện (${home.length} hàng xóm đã chuyển đến)</div>
-        ${home.length
-          ? home.map((n) => task('gift-' + n.id, `${n.name}${n.loves ? ' · ❤ ' + n.loves.split(',')[0] : ''}`)).join('')
-          : '<div class="meta" style="margin:0 4px 6px">Vào tab Hàng xóm, mở một người và bấm “Đánh dấu đã chuyển đến”.</div>'}
+        ${bdays.length ? `<div class="group-title">Sinh nhật</div>` +
+          bdays.map(({ n, d }) => `<div class="task" data-goto-neighbor="${esc(n.id)}"><span class="name ${d === 0 ? 'bday-today' : ''}">🎂 ${esc(n.name)}</span><span class="side">${d === 0 ? 'hôm nay' : bdayText(n.birthday) + ' · ' + d + ' ngày'}</span></div>`).join('') : ''}
 
-        <div class="group-title">Sinh nhật 14 ngày tới</div>
-        ${bdays.length
-          ? bdays.map(({ n, d }) => `<div class="task" data-goto-neighbor="${esc(n.id)}"><span class="name ${d === 0 ? 'bday-today' : ''}">🎂 ${esc(n.name)} · ${esc(n.birthday)}</span><span class="tag">${d === 0 ? 'HÔM NAY' : 'còn ' + d + ' ngày'}</span></div>`).join('')
-          : '<div class="meta" style="margin:0 4px 6px">Không có sinh nhật nào sắp tới.</div>'}
-
-        <div class="group-title">Sự kiện / hạn chót</div>
-        ${events.map((e) => `<div class="task"><span class="name">⏳ ${esc(e.name)}</span><span class="tag">${esc(countdown(e.end))}</span><button class="x" data-del-event="${esc(e.id)}">×</button></div>`).join('')}
-        <div class="inline-add">
-          <input id="new-event" placeholder="Tên sự kiện" />
-          <input id="new-event-end" type="datetime-local" title="Thời điểm kết thúc" />
-          <button data-add-event>+</button>
-        </div>`;
+        ${events.length ? `<div class="group-title">Sự kiện</div>` +
+          events.map((e) => `<div class="task"><span class="name">⏳ ${esc(e.name)}</span><span class="side">${esc(countdown(e.end))}</span><button class="x" data-del-event="${esc(e.id)}">×</button></div>`).join('') : ''}
+        ${ui.addEvent
+          ? `<div class="inline-add">
+              <input id="new-event" placeholder="Tên sự kiện" />
+              <input id="new-event-end" type="datetime-local" title="Thời điểm kết thúc" />
+              <button data-add-event>+</button>
+            </div>`
+          : '<button class="add-row" data-ui="addEvent">+ Thêm sự kiện</button>'}`;
+      if (ui.addTask) $('#new-task')?.focus();
     }
 
     if (tab === 'caught') {
       const cats = [...new Set(list('creatures').map((c) => c.category))];
       tb.innerHTML = `
-        ${['all', 'caught', 'missing'].map((f) => `<button class="chip ${s.creatureFilter === f ? 'active' : ''}" data-filter="${f}">${{ all: 'Tất cả', caught: 'Đã bắt', missing: 'Chưa bắt' }[f]}</button>`).join('')}
-        <select id="cat-select"><option value="">Mọi loại</option>${cats.map((c) => `<option value="${esc(c)}" ${s.creatureCategory === c ? 'selected' : ''}>${esc(CATEGORY_VI[c] || c)}</option>`).join('')}</select>
-        <button class="add-btn" data-add="creatures">+ Thêm</button>`;
+        <select id="filter-select">${opt(['all', 'missing', 'caught'], s.creatureFilter, (f) => ({ all: 'Tất cả', caught: 'Đã bắt', missing: 'Chưa bắt' }[f]))}</select>
+        <select id="cat-select"><option value="">Mọi loại</option>${opt(cats, s.creatureCategory, (c) => CATEGORY_VI[c] || c)}</select>`;
       const items = list('creatures').filter((c) =>
         (s.creatureFilter === 'all' || (s.creatureFilter === 'caught') === !!data.caught[c.id]) &&
         (!s.creatureCategory || c.category === s.creatureCategory));
-      ct.innerHTML = items.length ? items.map(creatureRow).join('') : '<div class="empty">Chưa có sinh vật nào ở mục này.</div>';
+      ct.innerHTML = pagedList('creatures', items, 'Không có sinh vật nào');
     }
 
     if (tab === 'now') {
       const n = s.now;
-      const opt = (arr, cur, lbl = (x) => x) => arr.map((v) => `<option value="${esc(v)}" ${cur === v ? 'selected' : ''}>${esc(lbl(v))}</option>`).join('');
       tb.innerHTML = `
-        <select data-now="season">${opt(SEASONS, n.season, (v) => 'Mùa ' + SEASON_VI[v])}</select>
-        <select data-now="time">${opt(['Day', 'Night'], n.time, (v) => TIME_VI[v])}</select>
-        <select data-now="weather">${opt(['Any', 'Rain'], n.weather, (v) => (v === 'Rain' ? 'Trời mưa' : 'Trời tạnh'))}</select>
-        <select data-now="region"><option value="">Mọi vùng</option>${opt(REGIONS, n.region)}</select>`;
+        <select data-now="season" title="Mùa">${opt(SEASONS, n.season, (v) => SEASON_VI[v])}</select>
+        <select data-now="time" title="Giờ">${opt(['Day', 'Night'], n.time, (v) => (v === 'Day' ? '☀ Ngày' : '🌙 Đêm'))}</select>
+        <select data-now="weather" title="Thời tiết">${opt(['Any', 'Rain'], n.weather, (v) => (v === 'Rain' ? '🌧 Mưa' : 'Tạnh'))}</select>
+        <select data-now="region" title="Vùng"><option value="">Mọi vùng</option>${opt(REGIONS, n.region)}</select>`;
       const items = list('creatures').filter((c) => !data.caught[c.id] && canCatchNow(c, n));
       ct.innerHTML = items.length
-        ? `<div class="group-title">Chưa bắt & đang xuất hiện (${items.length})</div>` + items.map(creatureRow).join('')
-        : '<div class="empty">Không còn sinh vật nào chưa bắt trong điều kiện này 🎉</div>';
+        ? `<div class="group-title">Chưa bắt · ${items.length}</div>` + items.slice(0, shown).map(creatureRow).join('') +
+          (items.length > shown ? `<button class="more" data-more="page">Hiện thêm (còn ${items.length - shown})</button>` : '')
+        : '<div class="empty">Đã bắt hết trong điều kiện này 🎉</div>';
     }
 
     if (tab === 'recipes') {
-      tb.innerHTML = `
-        ${['', 'Simple', 'Signature', 'Banquet', 'Secret'].map((t) => `<button class="chip ${s.recipeTier === t ? 'active' : ''}" data-tier="${t}">${TIER_VI[t] || 'Tất cả'}</button>`).join('')}
-        <button class="add-btn" data-add="recipes">+ Thêm</button>`;
+      tb.innerHTML = `<select id="tier-select">${opt(['', 'Simple', 'Signature', 'Banquet', 'Secret'], s.recipeTier, (t) => (t ? TIER_VI[t] : 'Mọi hạng'))}</select>`;
       const items = list('recipes').filter((r) => !s.recipeTier || r.tier === s.recipeTier);
-      ct.innerHTML = items.length ? items.map(recipeRow).join('') : '<div class="empty">Chưa có công thức nào.</div>';
+      ct.innerHTML = pagedList('recipes', items, 'Không có món nào');
     }
 
     if (tab === 'neighbors') {
-      tb.innerHTML = '<button class="add-btn" data-add="neighbors">+ Thêm</button>';
-      ct.innerHTML = list('neighbors').map(neighborRow).join('');
+      tb.innerHTML = '';
+      ct.innerHTML = pagedList('neighbors', list('neighbors'), 'Chưa có hàng xóm nào');
     }
 
     if (tab === 'settings') {
       tb.innerHTML = '';
+      const learned = Object.values(refs.learned).reduce((n, a) => n + a.length, 0);
       ct.innerHTML = `
         <div class="settings">
-          <label>Độ trong suốt: <b id="op-val">${Math.round(s.opacity * 100)}%</b></label>
+          <label>Độ trong suốt <b id="op-val">${Math.round(s.opacity * 100)}%</b></label>
           <input type="range" id="opacity" min="30" max="100" value="${Math.round(s.opacity * 100)}" />
-          <label>📷 Nhận dạng sinh vật bằng hình ảnh</label>
-          <div class="note" style="margin-top:0">
-            Ảnh mẫu: ${refCount('fish')} cá · ${refCount('bugs')} côn trùng · ${refCount('shore-creatures')} bờ biển ·
-            ${Object.values(refs.learned).reduce((n, a) => n + a.length, 0)} ảnh đã học từ game<br/>
-            Vùng quét: ${s.scan.region ? `đã chọn (${Math.round(s.scan.region.w * 100)}% × ${Math.round(s.scan.region.h * 100)}% màn hình)` : '<b>chưa chọn</b>'}
-          </div>
-          <div class="btn-row">
-            <button id="collect-refs">Thu thập ảnh mẫu từ gameta</button>
-            <button id="pick-region">Chọn vùng quét</button>
-            <button id="scan-test">Quét thử</button>
-          </div>
-          <div class="note" style="margin:2px 4px"><label style="display:inline;margin:0;color:var(--text)"><input type="checkbox" id="scan-auto" ${s.scan.auto ? 'checked' : ''}/> Tự ghi khi độ giống ≥ <b id="thr-val">${Math.round(s.scan.threshold * 100)}%</b></label></div>
-          <input type="range" id="scan-thr" min="65" max="97" value="${Math.round(s.scan.threshold * 100)}" />
-          <div id="scan-msg" class="note"></div>
-          <div class="note">Cách dùng: 1) Thu thập ảnh mẫu (một lần). 2) Bắt một con, khi bảng "bắt được" hiện ra thì bấm Chọn vùng quét và kéo khung quanh hình sinh vật. 3) Bấm 📷 trên thanh tiêu đề để quét liên tục, hoặc nhấn <span class="kbd">Ctrl+Shift+C</span> để quét một lần. Mỗi lần bạn xác nhận, app học thêm ảnh thật trong game nên càng dùng càng chính xác.<br/>
-          Chỉ đọc hình trên màn hình, không can thiệp vào game. Ảnh mẫu chỉ lưu trên máy bạn. Khi đang quét, overlay bị ẩn khỏi ảnh chụp và quay màn hình.</div>
-          <label>Giờ reset việc hằng ngày (giờ máy bạn)</label>
-          <input type="number" id="reset-hour" min="0" max="23" value="${s.resetHour}" style="width:70px;background:var(--bg-2);border:1px solid var(--line);border-radius:7px;color:var(--text);padding:4px 8px;margin:0 4px" />
-          <label>Dữ liệu game: phiên bản ${esc(SEED.version)}${SEED.updated ? ' (' + esc(SEED.updated) + ')' : ''}</label>
-          <div class="btn-row"><button id="check-data">Kiểm tra cập nhật</button><span id="data-msg" class="note" style="margin:4px"></span></div>
-          <label>Dữ liệu của bạn</label>
-          <div class="btn-row">
-            <button id="export">Xuất JSON</button>
-            <button id="import">Nhập JSON</button>
-            <button id="restore">Hiện lại mục đã ẩn</button>
-            <button id="reset-caught">Bỏ đánh dấu đã bắt</button>
-          </div>
-          <label>Phím tắt</label>
-          <div class="note">
-            <span class="kbd">Ctrl+Shift+O</span> ẩn/hiện overlay<br/>
-            <span class="kbd">Ctrl+Shift+F</span> tra cứu nhanh<br/>
-            <span class="kbd">Ctrl+Shift+L</span> bật/tắt xuyên chuột<br/>
-            <span class="kbd">Ctrl+Shift+W</span> mở gameta.gg<br/>
-            <span class="kbd">Ctrl+Shift+C</span> quét nhận dạng một lần<br/>
-            <span class="kbd">Ctrl+Shift+Q</span> thoát<br/>
-            <span class="kbd">Esc</span> xóa ô tìm kiếm
-          <br/><br/>Overlay có nút trên taskbar: bấm để thu nhỏ hoặc hiện lại. Ngoài ra có icon 🪐 ở khay hệ thống (góc dưới phải, có thể nằm trong mũi tên ^): bấm chuột phải để mở gameta, quét nhận dạng, bật xuyên chuột, đưa overlay về góc hoặc thoát.
-          </div>
-          <div class="note">Kéo thanh tiêu đề để di chuyển, kéo mép cửa sổ để đổi kích thước. Vị trí được nhớ cho lần sau.<br/><br/>
-          Dữ liệu gốc tổng hợp từ các wiki cộng đồng (12/2026), có thể lệch so với bản cập nhật mới. Hãy sửa trực tiếp hoặc thêm mục mới.<br/><br/>
-          Game cần để ở chế độ <b>Borderless/Windowed</b>; chế độ Fullscreen độc quyền sẽ che overlay.</div>
+          <label>Giờ reset việc hằng ngày
+            <input type="number" id="reset-hour" min="0" max="23" value="${s.resetHour}" class="num" /></label>
+
+          ${section('scan', '📷 Nhận dạng sinh vật', `
+            <div class="note">
+              Ảnh mẫu: ${refCount('fish')} cá · ${refCount('bugs')} côn trùng · ${refCount('shore-creatures')} bờ biển · ${learned} đã học<br/>
+              Vùng quét: ${s.scan.region ? `${Math.round(s.scan.region.w * 100)}% × ${Math.round(s.scan.region.h * 100)}% màn hình` : '<b>chưa chọn</b>'}
+            </div>
+            <div class="btn-row">
+              <button id="collect-refs">Thu thập ảnh mẫu</button>
+              <button id="pick-region">Chọn vùng quét</button>
+              <button id="scan-test">Quét thử</button>
+            </div>
+            <div class="note"><label class="inline"><input type="checkbox" id="scan-auto" ${s.scan.auto ? 'checked' : ''}/> Tự ghi khi giống ≥ <b id="thr-val">${Math.round(s.scan.threshold * 100)}%</b></label></div>
+            <input type="range" id="scan-thr" min="65" max="97" value="${Math.round(s.scan.threshold * 100)}" />
+            <div id="scan-msg" class="note"></div>
+            <div class="note">1) Thu thập ảnh mẫu (một lần). 2) Bắt một con, khi bảng "bắt được" hiện ra thì Chọn vùng quét quanh hình sinh vật. 3) Bấm 📷 để quét liên tục hoặc <span class="kbd">Ctrl+Shift+C</span> quét một lần. Mỗi lần xác nhận, app học thêm ảnh thật. Chỉ đọc hình trên màn hình, ảnh chỉ lưu trên máy.</div>`)}
+
+          ${section('data', '💾 Dữ liệu', `
+            <div class="note">Dữ liệu game: bản ${esc(SEED.version)}${SEED.updated ? ' (' + esc(SEED.updated) + ')' : ''}</div>
+            <div class="btn-row"><button id="check-data">Kiểm tra cập nhật</button><span id="data-msg" class="note"></span></div>
+            <div class="btn-row">
+              <button id="export">Xuất JSON</button>
+              <button id="import">Nhập JSON</button>
+              <button id="restore">Hiện mục đã ẩn</button>
+              <button id="reset-caught">Bỏ hết đã bắt</button>
+            </div>`)}
+
+          ${section('help', '⌨ Phím tắt & hướng dẫn', `
+            <div class="note">
+              <span class="kbd">Ctrl+Shift+O</span> thu nhỏ/hiện · <span class="kbd">Ctrl+Shift+F</span> tra cứu<br/>
+              <span class="kbd">Ctrl+Shift+L</span> xuyên chuột · <span class="kbd">Ctrl+Shift+W</span> gameta.gg<br/>
+              <span class="kbd">Ctrl+Shift+C</span> quét · <span class="kbd">Ctrl+Shift+Q</span> thoát · <span class="kbd">Esc</span> xóa tìm kiếm<br/><br/>
+              Bấm một mục để xem chi tiết. ☀ ngày, 🌙 đêm, 🌧 cần mưa. Chấm màu cạnh món: xanh ${TIER_VI.Signature}, vàng ${TIER_VI.Banquet}, hồng ${TIER_VI.Secret}. 🏠 đã chuyển đến, ♥ độ thân thiết.<br/><br/>
+              Bấm nút trên taskbar để thu nhỏ/hiện; chuột phải icon 🪐 ở khay hệ thống để có thêm lựa chọn. Game cần chạy Borderless/Windowed.
+            </div>`)}
         </div>`;
     }
   }
@@ -584,7 +609,7 @@
 
   // ---------- Sự kiện ----------
   function bind() {
-    $('#search').addEventListener('input', (e) => { query = e.target.value.trim(); render(); });
+    $('#search').addEventListener('input', (e) => { query = e.target.value.trim(); searchMore.clear(); render(); });
     $('#search').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.target.value = ''; query = ''; render(); } });
 
     $('#tabs').addEventListener('click', (e) => {
@@ -593,6 +618,8 @@
       if (tab === 'web' && b.dataset.tab !== 'web' && large) setLarge(false);
       tab = b.dataset.tab;
       query = '';
+      shown = PAGE;
+      openId = null;
       $('#search').value = '';
       render();
     });
@@ -608,6 +635,10 @@
     });
     $('#toolbar').addEventListener('change', (e) => {
       if (e.target.id === 'cat-select') data.settings.creatureCategory = e.target.value;
+      if (e.target.id === 'filter-select') data.settings.creatureFilter = e.target.value;
+      if (e.target.id === 'tier-select') data.settings.recipeTier = e.target.value;
+      shown = PAGE;
+      openId = null;
       if (e.target.dataset.now) data.settings.now[e.target.dataset.now] = e.target.value;
       save();
       render();
@@ -636,9 +667,17 @@
         if (action === 'edit') return openForm(type, item);
         if (action === 'delete') return removeItem(type, item);
         if (e.target.closest('[data-stop]')) return;
-        expanded.has(id) ? expanded.delete(id) : expanded.add(id);
+        openId = openId === id ? null : id;
         return render();
       }
+      // Hiện thêm, thêm mới, bật/tắt phần ẩn
+      const more = e.target.closest('[data-more]')?.dataset.more;
+      if (more === 'page') { shown += PAGE; return render(); }
+      if (more) { searchMore.add(more); return render(); }
+      const add = e.target.closest('[data-add]')?.dataset.add;
+      if (add) return openForm(add);
+      const uiKey = e.target.closest('[data-ui]')?.dataset.ui;
+      if (uiKey) { ui[uiKey] = !ui[uiKey]; return render(); }
       // Tab Hôm nay
       const t = e.target;
       if (t.dataset.delTask) {
@@ -661,7 +700,8 @@
       const nb = t.closest('[data-goto-neighbor]');
       if (nb) {
         tab = 'neighbors';
-        expanded.add(nb.dataset.gotoNeighbor);
+        openId = nb.dataset.gotoNeighbor;
+        shown = Math.max(PAGE, list('neighbors').findIndex((x) => x.id === openId) + 1);
         return render();
       }
 
@@ -707,6 +747,12 @@
       if (id === 'restore') { data.deleted = {}; save(); render(); }
       if (id === 'reset-caught' && confirm('Bỏ toàn bộ đánh dấu đã bắt?')) { data.caught = {}; save(); render(); }
     });
+
+    // Nhớ mục nào trong Cài đặt đang mở
+    $('#content').addEventListener('toggle', (e) => {
+      const k = e.target.dataset?.sec;
+      if (k) e.target.open ? ui.sections.add(k) : ui.sections.delete(k);
+    }, true);
 
     $('#content').addEventListener('keydown', (e) => {
       if (e.key !== 'Enter') return;
@@ -787,6 +833,7 @@
     const text = input?.value.trim();
     if (!text) return;
     data.dailyTasks.push({ id: 'd' + Date.now().toString(36), text });
+    ui.addTask = false;
     save();
     render();
     $('#new-task')?.focus();
@@ -796,6 +843,7 @@
     const end = $('#new-event-end')?.value;
     if (!name || !end) { $('#new-event-end')?.focus(); return; }
     data.events.push({ id: 'e' + Date.now().toString(36), name, end });
+    ui.addEvent = false;
     save();
     render();
   }
