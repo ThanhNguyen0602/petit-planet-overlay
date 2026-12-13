@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src https://gameta.gg; img-src 'self' data:; media-src 'self' blob: mediastream:" />
   <title>Petit Planet Overlay</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -13,6 +13,7 @@
       <span class="title">Petit Overlay</span>
       <span id="progress" class="badge" title="Số sinh vật đã bắt">0/0</span>
       <div class="win-btns">
+        <button id="btn-scan" title="Quét màn hình nhận dạng sinh vật vừa bắt (Ctrl+Shift+C: quét một lần)">📷</button>
         <button id="btn-through" title="Xuyên chuột: click đi thẳng xuống game (Ctrl+Shift+L)">🖱</button>
         <button id="btn-min" title="Thu nhỏ xuống taskbar (Ctrl+Shift+O hoặc bấm trên taskbar để hiện lại)">–</button>
         <button id="btn-close" title="Thoát (Ctrl+Shift+Q)">×</button>
@@ -24,15 +25,36 @@
     </div>
 
     <nav id="tabs">
+      <button data-tab="today" title="Việc hôm nay, sinh nhật, sự kiện">Hôm nay</button>
       <button data-tab="caught" class="active">Sinh vật</button>
-      <button data-tab="now">Bắt được giờ</button>
-      <button data-tab="recipes">Công thức</button>
+      <button data-tab="now" title="Sinh vật chưa bắt đang xuất hiện">Giờ này</button>
+      <button data-tab="recipes">Món</button>
       <button data-tab="neighbors">Hàng xóm</button>
+      <button data-tab="web" title="gameta.gg (Ctrl+Shift+W)">🌐 Web</button>
       <button data-tab="settings" title="Cài đặt">⚙</button>
     </nav>
 
+    <div id="scan-toast" hidden></div>
     <section id="toolbar"></section>
     <main id="content"></main>
+
+    <section id="web" hidden>
+      <div class="web-bar">
+        <button data-web="back" title="Quay lại">‹</button>
+        <button data-web="forward" title="Tiến tới">›</button>
+        <button data-web="reload" title="Tải lại">⟳</button>
+        <select id="web-section" title="Đi tới mục"></select>
+        <button data-web="zoom-out" title="Thu nhỏ chữ">A−</button>
+        <button data-web="zoom-in" title="Phóng to chữ">A+</button>
+        <button data-web="size" id="web-size" title="Phóng to / thu gọn cửa sổ">⤢</button>
+        <button data-web="external" title="Mở bằng trình duyệt">↗</button>
+      </div>
+      <div class="web-actions">
+        <button data-web="mark" title="Bôi đen tên sinh vật trên trang rồi bấm">✓ Đánh dấu đã bắt (bôi đen tên)</button>
+        <span id="web-msg"></span>
+      </div>
+      <div id="web-host"></div>
+    </section>
     <div id="through-hint" hidden>Đang xuyên chuột · Ctrl+Shift+L để tắt</div>
     <div id="warn-bar" hidden></div>
   </div>
@@ -48,7 +70,8 @@
     </form>
   </div>
 
-  <script src="seed.js"></script>
+  <script src="vision.js"></script>
+  <script src="scan.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

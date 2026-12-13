@@ -1,55 +1,73 @@
 // Petit Planet Overlay - tiến trình chính (Electron main process)
-const { app, BrowserWindow, globalShortcut, ipcMain, screen, dialog, Tray, Menu, nativeImage } = require('electron');
+const {
+  app, BrowserWindow, globalShortcut, ipcMain, screen, dialog, shell, net, session, desktopCapturer, Tray, Menu, nativeImage,
+} = require('electron');
 const fs = require('fs');
 const path = require('path');
 
+const WEB_ORIGIN = 'https://gameta.gg';
+// Dữ liệu game lấy từ GitHub; sửa file data/game-data.json trên repo và tăng "version" là app tự cập nhật
+const REMOTE_DATA_URL = 'https://raw.githubusercontent.com/ThanhNguyen0602/petit-planet-overlay/main/data/game-data.json';
+const BUNDLED_DATA = () => path.join(__dirname, 'data', 'game-data.json');
+const CACHED_DATA = () => path.join(app.getPath('userData'), 'game-data.cache.json');
 const STATE_FILE = () => path.join(app.getPath('userData'), 'overlay-state.json');
+const REFS_FILE = () => path.join(app.getPath('userData'), 'refs.json');
 const WIN_W = 380;
 const WIN_H = 560;
 const MARGIN = 16;
+const LARGE = { width: 560, heightRatio: 0.88 };
 
 let win = null;
 let tray = null;
 let clickThrough = false;
+let compactBounds = null; // kích thước gọn trước khi phóng to để đọc web
 const failedShortcuts = [];
 
-// Chỉ cho chạy một bản: mở file .exe lần nữa sẽ hiện lại overlay đang chạy thay vì tạo bản thứ hai
 // Mã ứng dụng cho Windows: taskbar hiện đúng tên và icon của app (không phải icon Electron)
 if (process.platform === 'win32') app.setAppUserModelId('local.petitplanet.overlay');
 
+// Chỉ cho chạy một bản: mở file .exe lần nữa sẽ hiện lại overlay đang chạy thay vì tạo bản thứ hai
 if (!app.requestSingleInstanceLock()) {
   app.quit();
 } else {
   app.on('second-instance', () => showOverlay(true));
   app.whenReady().then(() => {
+    // getDisplayMedia trong giao diện (quét nhận dạng): tự chọn màn hình chính, không hiện hộp thoại chọn
+    session.defaultSession.setDisplayMediaRequestHandler(async (_req, callback) => {
+      const sources = await desktopCapturer.getSources({ types: ['screen'] });
+      const primaryId = String(screen.getPrimaryDisplay().id);
+      callback({ video: sources.find((s) => s.display_id === primaryId) || sources[0] });
+    });
     createWindow();
     registerShortcuts();
     createTray();
+    // Kiểm tra dữ liệu game mới sau khi mở và mỗi 6 giờ
+    win.webContents.once('did-finish-load', () => checkRemoteData());
+    setInterval(checkRemoteData, 6 * 3600e3);
   });
 }
 
-function readState() {
-  try {
-    return JSON.parse(fs.readFileSync(STATE_FILE(), 'utf8'));
-  } catch {
-    return null;
-  }
+// ---------- Đọc/ghi file ----------
+function readJson(file) {
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return null; }
 }
-
 // Ghi ra file tạm rồi đổi tên để không bị hỏng file nếu app tắt giữa chừng.
 // Trả về true/false thay vì ném lỗi, để giao diện báo được cho người dùng.
-function writeState(state) {
-  const tmp = STATE_FILE() + '.tmp';
+function writeJson(file, obj, pretty = false) {
+  const tmp = file + '.tmp';
   try {
-    fs.writeFileSync(tmp, JSON.stringify(state, null, 2), 'utf8');
-    fs.renameSync(tmp, STATE_FILE());
+    fs.writeFileSync(tmp, JSON.stringify(obj, null, pretty ? 2 : 0), 'utf8');
+    fs.renameSync(tmp, file);
     return true;
   } catch (e) {
-    console.error('Không lưu được dữ liệu:', e);
+    console.error('Không ghi được file', file, e);
     return false;
   }
 }
+const readState = () => readJson(STATE_FILE());
+const writeState = (state) => writeJson(STATE_FILE(), state, true);
 
+// ---------- Cửa sổ ----------
 // Vị trí đã lưu chỉ dùng lại nếu cửa sổ còn nằm trong một màn hình đang cắm
 // (tránh trường hợp rút màn hình phụ ra khiến overlay nằm ngoài vùng nhìn thấy)
 function isVisibleOnSomeDisplay(b) {
@@ -61,17 +79,14 @@ function isVisibleOnSomeDisplay(b) {
   });
 }
 
+function defaultBounds() {
+  const { workArea } = screen.getPrimaryDisplay();
+  return { width: WIN_W, height: WIN_H, x: workArea.x + workArea.width - WIN_W - MARGIN, y: workArea.y + MARGIN };
+}
+
 function createWindow() {
   const saved = readState();
-  const { workArea } = screen.getPrimaryDisplay();
-  const bounds = isVisibleOnSomeDisplay(saved?.window)
-    ? saved.window
-    : {
-        width: WIN_W,
-        height: WIN_H,
-        x: workArea.x + workArea.width - WIN_W - MARGIN,
-        y: workArea.y + MARGIN,
-      };
+  const bounds = isVisibleOnSomeDisplay(saved?.window) ? saved.window : defaultBounds();
 
   win = new BrowserWindow({
     ...bounds,
@@ -89,7 +104,16 @@ function createWindow() {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
+      webviewTag: true,
     },
+  });
+
+  // Ép webview luôn ở chế độ an toàn, chỉ cho nhúng gameta.gg
+  win.webContents.on('will-attach-webview', (event, webPreferences, params) => {
+    delete webPreferences.preload;
+    webPreferences.nodeIntegration = false;
+    webPreferences.contextIsolation = true;
+    if (!params.src.startsWith(WEB_ORIGIN)) event.preventDefault();
   });
 
   // Mức 'screen-saver' giúp cửa sổ nằm trên game chạy borderless/windowed
@@ -98,7 +122,7 @@ function createWindow() {
   win.loadFile(path.join(__dirname, 'renderer', 'index.html'));
 
   const saveBounds = () => {
-    if (!win || win.isDestroyed()) return;
+    if (!win || win.isDestroyed() || compactBounds) return; // không lưu kích thước khi đang phóng to
     const state = readState() || {};
     state.window = win.getBounds();
     writeState(state);
@@ -141,14 +165,18 @@ function setClickThrough(on) {
   updateTrayMenu();
 }
 
+function openWeb() {
+  showOverlay(true);
+  win.webContents.send('open-web');
+}
+
 function registerShortcuts() {
   const shortcuts = [
     ['CommandOrControl+Shift+O', 'ẩn/hiện overlay', toggleOverlay],
-    ['CommandOrControl+Shift+F', 'tra cứu nhanh', () => {
-      showOverlay(true);
-      win.webContents.send('focus-search');
-    }],
+    ['CommandOrControl+Shift+F', 'tra cứu nhanh', () => { showOverlay(true); win.webContents.send('focus-search'); }],
     ['CommandOrControl+Shift+L', 'bật/tắt xuyên chuột', () => setClickThrough(!clickThrough)],
+    ['CommandOrControl+Shift+W', 'mở gameta.gg', openWeb],
+    ['CommandOrControl+Shift+C', 'quét nhận dạng', () => win.webContents.send('scan-now')],
     ['CommandOrControl+Shift+Q', 'thoát', () => app.quit()],
   ];
   for (const [accel, label, fn] of shortcuts) {
@@ -173,6 +201,8 @@ function updateTrayMenu() {
   tray.setContextMenu(Menu.buildFromTemplate([
     { label: isShown() ? 'Thu nhỏ overlay' : 'Hiện overlay', click: toggleOverlay },
     { label: 'Tra cứu nhanh', click: () => { showOverlay(true); win.webContents.send('focus-search'); } },
+    { label: 'Mở gameta.gg', click: openWeb },
+    { label: 'Quét nhận dạng một lần', click: () => win.webContents.send('scan-now') },
     { label: 'Xuyên chuột', type: 'checkbox', checked: clickThrough, click: (item) => setClickThrough(item.checked) },
     { type: 'separator' },
     { label: 'Đưa overlay về góc màn hình', click: resetPosition },
@@ -182,11 +212,123 @@ function updateTrayMenu() {
 }
 
 function resetPosition() {
-  const { workArea } = screen.getPrimaryDisplay();
-  win.setBounds({ width: WIN_W, height: WIN_H, x: workArea.x + workArea.width - WIN_W - MARGIN, y: workArea.y + MARGIN });
+  compactBounds = null;
+  win.setBounds(defaultBounds());
+  win.webContents.send('size-reset');
   showOverlay();
 }
 
+// Đổi giữa cửa sổ gọn và cửa sổ lớn (để đọc web), giữ mép phải cố định
+function setSize(mode) {
+  const b = win.getBounds();
+  const { workArea } = screen.getDisplayMatching(b);
+  if (mode === 'large') {
+    if (b.width >= LARGE.width) return;
+    compactBounds = b;
+    const width = Math.min(LARGE.width, workArea.width - 20);
+    const height = Math.round(workArea.height * LARGE.heightRatio);
+    const right = b.x + b.width;
+    win.setBounds({
+      width,
+      height,
+      x: Math.max(workArea.x, Math.min(right, workArea.x + workArea.width) - width),
+      y: Math.max(workArea.y, Math.min(b.y, workArea.y + workArea.height - height)),
+    });
+  } else if (compactBounds) {
+    win.setBounds(compactBounds);
+    compactBounds = null;
+  }
+}
+
+// Link ngoài gameta.gg trong webview thì mở bằng trình duyệt mặc định
+app.on('web-contents-created', (_e, contents) => {
+  if (contents.getType() !== 'webview') return;
+  contents.setWindowOpenHandler(({ url }) => {
+    if (/^https?:/.test(url)) shell.openExternal(url);
+    return { action: 'deny' };
+  });
+  contents.on('will-navigate', (ev, url) => {
+    if (!url.startsWith(WEB_ORIGIN)) {
+      ev.preventDefault();
+      if (/^https?:/.test(url)) shell.openExternal(url);
+    }
+  });
+});
+
+// ---------- Dữ liệu game: bản kèm app, bản cache, bản mới trên GitHub ----------
+function isValidGameData(d) {
+  return d && Number.isFinite(d.version) && ['creatures', 'recipes', 'neighbors'].every((k) => Array.isArray(d[k]));
+}
+// Lấy bản có version cao nhất giữa bản kèm app và bản đã tải về
+function localGameData() {
+  const bundled = readJson(BUNDLED_DATA());
+  const cached = readJson(CACHED_DATA());
+  if (isValidGameData(cached) && (!isValidGameData(bundled) || cached.version > bundled.version)) return cached;
+  return bundled;
+}
+async function checkRemoteData() {
+  const current = localGameData();
+  try {
+    const res = await net.fetch(REMOTE_DATA_URL + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) return { ok: false, reason: 'HTTP ' + res.status, version: current?.version };
+    const remote = await res.json();
+    if (!isValidGameData(remote)) return { ok: false, reason: 'File dữ liệu không hợp lệ', version: current?.version };
+    if (current && remote.version <= current.version) return { ok: true, updated: false, version: current.version };
+    writeJson(CACHED_DATA(), remote);
+    win?.webContents.send('data-updated', remote);
+    return { ok: true, updated: true, version: remote.version };
+  } catch {
+    return { ok: false, reason: 'Không kết nối được GitHub', version: current?.version };
+  }
+}
+ipcMain.handle('data:get', () => localGameData());
+ipcMain.handle('data:check', () => checkRemoteData());
+
+// ---------- Ảnh mẫu để nhận dạng (lưu riêng trên máy bạn, không đưa lên GitHub) ----------
+ipcMain.handle('refs:load', () => readJson(REFS_FILE()) || { icons: {}, learned: {} });
+ipcMain.handle('refs:save', (_e, refs) => writeJson(REFS_FILE(), refs));
+// Tải ảnh thu nhỏ từ gameta.gg, trả về data URL (để canvas không bị chặn cross-origin)
+ipcMain.handle('refs:fetch', async (_e, url) => {
+  if (typeof url !== 'string' || !url.startsWith(WEB_ORIGIN + '/')) throw new Error('URL không hợp lệ');
+  const res = await net.fetch(url);
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const type = res.headers.get('content-type') || 'image/webp';
+  const buf = Buffer.from(await res.arrayBuffer());
+  return `data:${type};base64,${buf.toString('base64')}`;
+});
+
+// ---------- Quét màn hình ----------
+// Ẩn overlay khỏi ảnh chụp màn hình để nó không lẫn vào vùng quét (Windows 10 2004 trở lên)
+ipcMain.handle('scan:protect', (_e, on) => win.setContentProtection(!!on));
+
+// Cửa sổ chọn vùng quét: phủ toàn màn hình chính, kéo chuột để chọn
+let regionResolve = null;
+ipcMain.handle('region:select', () => new Promise((resolve) => {
+  const d = screen.getPrimaryDisplay();
+  const sel = new BrowserWindow({
+    ...d.bounds,
+    frame: false,
+    transparent: true,
+    alwaysOnTop: true,
+    skipTaskbar: true,
+    resizable: false,
+    movable: false,
+    fullscreenable: false,
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true },
+  });
+  sel.setAlwaysOnTop(true, 'screen-saver');
+  sel.loadFile(path.join(__dirname, 'renderer', 'select.html'));
+  regionResolve = (rect) => {
+    regionResolve = null;
+    if (!sel.isDestroyed()) sel.close();
+    // Lưu dạng tỉ lệ so với màn hình để không phụ thuộc độ phân giải/DPI
+    resolve(rect ? { x: rect.x / d.bounds.width, y: rect.y / d.bounds.height, w: rect.w / d.bounds.width, h: rect.h / d.bounds.height } : null);
+  };
+  sel.on('closed', () => regionResolve && regionResolve(null));
+}));
+ipcMain.on('region:done', (_e, rect) => regionResolve && regionResolve(rect));
+
+// ---------- Trạng thái và cửa sổ ----------
 ipcMain.handle('state:load', () => readState());
 ipcMain.handle('state:save', (_e, data) => {
   const state = readState() || {};
@@ -198,6 +340,10 @@ ipcMain.handle('win:opacity', (_e, v) => win.setOpacity(Math.min(1, Math.max(0.2
 ipcMain.handle('win:minimize', () => win.minimize());
 ipcMain.handle('win:quit', () => app.quit());
 ipcMain.handle('win:clickthrough', (_e, on) => setClickThrough(!!on));
+ipcMain.handle('win:size', (_e, mode) => setSize(mode));
+ipcMain.handle('open-external', (_e, url) => {
+  if (typeof url === 'string' && url.startsWith(WEB_ORIGIN)) shell.openExternal(url);
+});
 ipcMain.handle('file:export', async (_e, json) => {
   const { canceled, filePath } = await dialog.showSaveDialog(win, {
     defaultPath: 'petit-planet-du-lieu.json',

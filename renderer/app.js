@@ -3,24 +3,49 @@
   'use strict';
 
   const api = window.api || null; // null khi mở index.html trực tiếp trong trình duyệt
-  const SEED = window.SEED;
+  // Dữ liệu game: lấy từ tiến trình chính (bản kèm app hoặc bản mới tải từ GitHub)
+  let SEED = { version: 0, creatures: [], recipes: [], neighbors: [], legacyIds: {} };
   const LS_KEY = 'petit-overlay-data';
 
   // ---------- Định nghĩa trường cho từng loại dữ liệu ----------
   const CATEGORY_VI = {
+    Fish: 'Cá',
     'Freshwater Fish': 'Cá nước ngọt',
     'Saltwater Fish': 'Cá nước mặn',
     Insect: 'Côn trùng',
+    'Shore Creature': 'Sinh vật bờ biển',
     'Sea Creature': 'Sinh vật biển',
     Other: 'Khác',
   };
+
+  // Các mục của gameta.gg (tiếng Việt)
+  const GAMETA = 'https://gameta.gg/petit-planet/vi/';
+  const GAMETA_SECTIONS = [
+    ['', 'Trang chủ'], ['fish/', 'Cá'], ['bugs/', 'Côn trùng'], ['shore-creatures/', 'Sinh vật bờ biển'],
+    ['recipes/', 'Công thức'], ['neighbors/', 'Hàng xóm'], ['crops/', 'Nông sản'], ['flowers/', 'Hoa'],
+    ['flowers/breeding/', 'Lai tạo hoa'], ['flowers/hair-dye/', 'Nhuộm tóc bằng hoa'], ['trees/', 'Cây cối'],
+    ['materials/', 'Nguyên liệu'], ['furniture/', 'Nội thất'], ['clothes/', 'Trang phục'], ['outfits/', 'Bộ trang phục'],
+    ['starsea-map/', 'Bản đồ Biển Sao'], ['greenmarket/', 'Chợ mỗi ngày'], ['minicorner/', 'Góc phố nhỏ'],
+    ['events/', 'Sự kiện'], ['luca-arbor/', 'Cây Luca'], ['codes/', 'Mã quà'], ['blueprint-codes/', 'Mã bản vẽ sao'],
+    ['vignettes/', 'Không gian sống'], ['guides/', 'Hướng dẫn'], ['find-friends/', 'Tìm bạn'],
+  ];
+  // Đoán loại sinh vật theo trang gameta đang mở
+  const URL_CATEGORY = [[/\/fish\//, 'Fish'], [/\/bugs\//, 'Insect'], [/\/shore-creatures\//, 'Shore Creature']];
+
+  const DEFAULT_DAILY = [
+    'Xem Chợ mỗi ngày (Greenmarket)',
+    'Thu hoạch & tưới cây',
+    'Kiểm tra sự kiện đang diễn ra',
+    'Nấu món buff trước khi đi khai thác',
+  ];
+  const MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
   const SEASONS = ['Spring', 'Summer', 'Autumn', 'Winter'];
   const SEASON_VI = { Spring: 'Xuân', Summer: 'Hạ', Autumn: 'Thu', Winter: 'Đông', 'All year': 'Quanh năm' };
   const TIME_VI = { Day: 'Ban ngày', Night: 'Ban đêm', 'All day': 'Cả ngày' };
-  const REGIONS = ['Hexia', 'Taffeh', 'Starsea', 'Norvanya'];
-  const TIERS = ['Simple', 'Signature', 'Banquet', 'Secret'];
-  const TIER_VI = { Simple: 'Thường', Signature: 'Đặc trưng', Banquet: 'Yến tiệc', Secret: 'Bí truyền' };
-  const tierText = (t) => TIER_VI[t] || t || '';
+  const REGIONS = ['Hexia', 'Taffeh', 'Biển Sao', 'Norvanya'];
+  const TIER_VI = { Simple: 'Đơn Giản', Signature: 'Chủ Đạo', Banquet: 'Đãi Khách', Secret: 'Bí Quyết' };
+  // Nhập mùa bằng tiếng Việt, lưu bằng mã nội bộ
+  const SEASON_IN = { xuan: 'Spring', ha: 'Summer', he: 'Summer', thu: 'Autumn', dong: 'Winter', 'quanh nam': 'All year', 'ca nam': 'All year' };
 
   const SCHEMAS = {
     creatures: {
@@ -28,10 +53,10 @@
       fields: [
         { key: 'name', label: 'Tên *', required: true },
         { key: 'category', label: 'Loại', type: 'select', options: Object.keys(CATEGORY_VI), display: (v) => CATEGORY_VI[v] || v },
-        { key: 'habitat', label: 'Nơi sống (Sông, Biển, Hồ cao nguyên…)' },
-        { key: 'region', label: 'Vùng (Mọi vùng, Hexia, Taffeh…)' },
+        { key: 'habitat', label: 'Nơi sống (Sông, Biển, Hồ vùng cao…)' },
+        { key: 'region', label: 'Vùng (Mọi vùng, Hexia, Taffeh, Biển Sao…)' },
         { key: 'time', label: 'Thời gian', type: 'select', options: ['All day', 'Day', 'Night'], display: (v) => TIME_VI[v] },
-        { key: 'seasons', label: 'Mùa (Xuân, Hạ, Thu, Đông, cách nhau dấu phẩy, hoặc Quanh năm)', list: true },
+        { key: 'seasons', label: 'Mùa (Xuân, Hạ, Thu, Đông hoặc Quanh năm)', list: true },
         { key: 'weather', label: 'Thời tiết', type: 'select', options: ['Any', 'Rain'], display: (v) => (v === 'Rain' ? 'Mưa' : 'Bất kỳ') },
         { key: 'price', label: 'Giá bán (Dough)', type: 'number' },
         { key: 'note', label: 'Ghi chú', type: 'textarea' },
@@ -41,10 +66,11 @@
       label: 'công thức',
       fields: [
         { key: 'name', label: 'Tên món *', required: true },
-        { key: 'tier', label: 'Hạng', type: 'select', options: TIERS, display: tierText },
+        { key: 'tier', label: 'Hạng', type: 'select', options: ['Simple', 'Signature', 'Banquet', 'Secret'], display: (v) => TIER_VI[v] || v },
+        { key: 'dishType', label: 'Loại món' },
         { key: 'station', label: 'Dụng cụ (Nồi nấu, Lò nướng, Máy xay)' },
         { key: 'ingredients', label: 'Nguyên liệu (nối bằng +)', type: 'textarea' },
-        { key: 'strength', label: 'Hồi thể lực (Strength)', type: 'number' },
+        { key: 'strength', label: 'Hồi thể lực', type: 'number' },
         { key: 'buff', label: 'Hiệu ứng' },
         { key: 'sell', label: 'Giá bán', type: 'number' },
         { key: 'unlock', label: 'Mở khóa' },
@@ -70,14 +96,21 @@
   };
 
   // ---------- Trạng thái ----------
-  const ID_VERSION = 2; // 2 = mã sinh từ tên (c-calico-koi); bản trước dùng số thứ tự (c0)
   const defaultData = () => ({
-    idVersion: ID_VERSION,
     caught: {},
     custom: { creatures: [], recipes: [], neighbors: [] },
     overrides: {},
     deleted: {},
+    neighborState: {},           // id -> { movedIn, bond }
+    dailyTasks: DEFAULT_DAILY.map((t, i) => ({ id: 'd' + i, text: t })),
+    daily: { key: '', done: {} }, // tự xóa khi qua giờ reset
+    events: [],                  // { id, name, end }
+    idVersion: 2, // 2 = mã sinh từ tên (c-calico-koi); bản đầu tiên dùng số thứ tự (c0)
     settings: {
+      scan: { region: null, auto: true, threshold: 0.82, enabled: false },
+      resetHour: 4,
+      webZoom: 0.8,
+      webUrl: GAMETA,
       opacity: 0.95,
       now: { region: '', season: 'Winter', time: 'Day', weather: 'Any' },
       creatureFilter: 'all',
@@ -87,23 +120,51 @@
   });
 
   let data = defaultData();
-  let tab = 'caught';
+  let tab = 'today';
   let query = '';
   const expanded = new Set();
   let throughOn = false;
 
   async function load() {
     try {
+      SEED = (api ? await api.getGameData() : await (await fetch('../data/game-data.json')).json()) || SEED;
+    } catch (e) {
+      console.warn('Không đọc được dữ liệu game', e);
+    }
+    try {
       let saved = null;
       if (api) saved = (await api.loadState())?.data;
       else saved = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
-      if (saved) {
-        data = fromSaved(saved);
-        if (saved.idVersion !== data.idVersion) save(); // lưu ngay bản đã chuyển mã
-      }
+      if (saved) data = mergeDeep(defaultData(), saved);
+      if (saved && needsIdMigration(saved)) { migrateIds(); save(); } // dữ liệu lưu từ bản đầu tiên
     } catch (e) {
       console.warn('Không đọc được dữ liệu đã lưu', e);
     }
+  }
+
+  const needsIdMigration = (saved) => !(saved.idVersion >= 2) && !(saved.schema >= 2);
+
+  // Bản cũ dùng ID theo thứ tự (c0, r3, n1...); đổi sang ID cố định theo tên để
+  // dữ liệu mới chèn thêm mục không làm lệch dấu "đã bắt"
+  function migrateIds() {
+    const map = SEED.legacyIds || {};
+    const remapKeys = (obj, prefix = '') => {
+      for (const k of Object.keys(obj || {})) {
+        const oldId = k.slice(prefix.length);
+        if (k.startsWith(prefix) && map[oldId]) {
+          obj[prefix + map[oldId]] = obj[k];
+          delete obj[k];
+        }
+      }
+    };
+    remapKeys(data.caught);
+    remapKeys(data.overrides);
+    remapKeys(data.deleted);
+    remapKeys(data.neighborState);
+    remapKeys(data.daily.done, 'gift-');
+    data.idVersion = 2;
+    delete data.schema;
+    save();
   }
 
   let saveTimer = null;
@@ -111,10 +172,7 @@
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => {
       if (api) {
-        api.saveState(data).then(
-          (ok) => setSaveError(!ok),
-          () => setSaveError(true),
-        );
+        api.saveState(data).then((ok) => setSaveError(!ok), () => setSaveError(true));
       } else {
         try { localStorage.setItem(LS_KEY, JSON.stringify(data)); setSaveError(false); }
         catch { setSaveError(true); }
@@ -133,21 +191,6 @@
   function setSaveError(on) {
     warnings.save = on ? '⚠ Không lưu được dữ liệu. Hãy thử Xuất JSON để sao lưu.' : '';
     showWarnings();
-  }
-
-  // Dữ liệu từ bản cũ (hoặc file JSON cũ) dùng mã theo số thứ tự: đổi sang mã mới một lần
-  function fromSaved(saved) {
-    const d = mergeDeep(defaultData(), saved);
-    if ((saved && saved.idVersion) >= ID_VERSION) return d;
-    const map = {};
-    for (const t of ['creatures', 'recipes', 'neighbors']) for (const x of SEED[t]) map[x.legacyId] = x.id;
-    for (const key of ['caught', 'overrides', 'deleted']) {
-      const out = {};
-      for (const [k, v] of Object.entries(d[key] || {})) out[map[k] || k] = v;
-      d[key] = out;
-    }
-    d.idVersion = ID_VERSION;
-    return d;
   }
 
   function mergeDeep(base, extra) {
@@ -174,12 +217,11 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'd').toLowerCase();
   const seasonsText = (arr) => (arr || []).map((s) => SEASON_VI[s] || s).join(', ');
-  // Nhận cả tiếng Việt (có/không dấu) lẫn tiếng Anh: "Xuân", "xuan", "Spring" -> "Spring"
-  const seasonKey = (s) => Object.keys(SEASON_VI).find((k) => norm(k) === norm(s) || norm(SEASON_VI[k]) === norm(s)) || s;
 
   function matches(item, q) {
     if (!q) return true;
-    const skip = new Set(['id', 'legacyId', 'custom']);
+    // Chỉ tìm trong chữ và số, bỏ mã nội bộ, để không khớp nhầm 'null'/'true'
+    const skip = new Set(['id', 'legacyId', 'custom', 'type']);
     const text = Object.entries(item)
       .filter(([k]) => !skip.has(k))
       .flatMap(([, v]) => v)
@@ -199,6 +241,46 @@
     return seasonOk && timeOk && weatherOk && regionOk;
   }
 
+  // ---------- Ngày trong game (reset hằng ngày) ----------
+  function dayKey(d = new Date()) {
+    const t = new Date(d.getTime() - data.settings.resetHour * 3600e3);
+    return `${t.getFullYear()}-${t.getMonth() + 1}-${t.getDate()}`;
+  }
+  function checkDailyReset() {
+    const k = dayKey();
+    if (data.daily.key !== k) {
+      data.daily = { key: k, done: {} };
+      save();
+      return true;
+    }
+    return false;
+  }
+  function untilReset() {
+    const now = new Date();
+    const next = new Date(now);
+    next.setHours(data.settings.resetHour, 0, 0, 0);
+    if (next <= now) next.setDate(next.getDate() + 1);
+    const m = Math.round((next - now) / 60000);
+    return `${Math.floor(m / 60)} giờ ${m % 60} phút`;
+  }
+  function daysUntilBirthday(str) {
+    const m = /([A-Za-z]{3})[a-z]*\s+(\d{1,2})/.exec(str || '');
+    if (!m || MONTHS[m[1].toLowerCase()] === undefined) return null;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    let b = new Date(today.getFullYear(), MONTHS[m[1].toLowerCase()], Number(m[2]));
+    if (b < today) b = new Date(today.getFullYear() + 1, b.getMonth(), b.getDate());
+    return Math.round((b - today) / 86400e3);
+  }
+  function countdown(end) {
+    const ms = new Date(end) - new Date();
+    if (isNaN(ms)) return '';
+    if (ms <= 0) return 'đã kết thúc';
+    const h = Math.floor(ms / 3600e3);
+    return h >= 24 ? `còn ${Math.floor(h / 24)} ngày ${h % 24} giờ` : `còn ${h} giờ ${Math.floor((ms % 3600e3) / 60000)} phút`;
+  }
+  const nState = (id) => (data.neighborState[id] ||= { movedIn: false, bond: 0 });
+
   function updateProgress() {
     const all = list('creatures');
     const n = all.filter((c) => data.caught[c.id]).length;
@@ -214,6 +296,7 @@
       <div class="item ${on ? 'caught' : ''}" data-type="creatures" data-id="${esc(c.id)}">
         <div class="row">
           <span class="check ${on ? 'on' : ''}" data-action="toggle" title="Đánh dấu đã bắt">${on ? '✓' : ''}</span>
+          ${iconOf(c) ? `<img class="thumb" src="${esc(iconOf(c))}" alt=""/>` : ''}
           <span class="name">${esc(c.name)}</span>
           ${c.custom ? '<span class="tag custom">tự thêm</span>' : ''}
           ${c.price ? `<span class="price">${esc(c.price)} 🥖</span>` : ''}
@@ -229,7 +312,7 @@
         <div class="row">
           <span class="name">${esc(r.name)}</span>
           ${r.custom ? '<span class="tag custom">tự thêm</span>' : ''}
-          <span class="tag ${esc(r.tier)}">${esc(tierText(r.tier))}</span>
+          <span class="tag ${esc(r.tier)}">${esc(TIER_VI[r.tier] || r.tier || '')}</span>
         </div>
         <div class="meta">${esc(r.ingredients || 'Chưa có nguyên liệu')}${r.station ? ' · ' + esc(r.station) : ''}</div>
         ${expanded.has(r.id) ? details('recipes', r) : ''}
@@ -237,10 +320,13 @@
   }
 
   function neighborRow(n) {
+    const st = data.neighborState[n.id] || {};
     return `
       <div class="item" data-type="neighbors" data-id="${esc(n.id)}">
         <div class="row">
           <span class="name">${esc(n.name)}</span>
+          ${st.movedIn ? '<span class="tag home-tag">🏠 đã ở</span>' : ''}
+          ${st.bond ? `<span class="tag">♥ Lv${st.bond}</span>` : ''}
           ${n.custom ? '<span class="tag custom">tự thêm</span>' : ''}
           <span class="tag">${esc(n.galaxy || '')}</span>
         </div>
@@ -261,9 +347,17 @@
         return `<dt>${esc(f.label.replace(/\s*\(.*\)|\s*\*/g, ''))}</dt><dd>${esc(v)}</dd>`;
       })
       .join('');
+    const st = type === 'neighbors' ? data.neighborState[item.id] || {} : null;
+    const neighborCtl = st ? `
+        <div class="actions">
+          <button data-action="movein">${st.movedIn ? '🏠 Đã chuyển đến ✓' : '🏠 Đánh dấu đã chuyển đến'}</button>
+          <span class="bond">Thân thiết
+            <button data-action="bond-down">−</button><b>${st.bond || 0}</b><button data-action="bond-up">+</button>/8</span>
+        </div>` : '';
     return `
       <div class="details" data-stop>
         <dl>${rows || '<dd>Chưa có thêm thông tin</dd>'}</dl>
+        ${neighborCtl}
         <div class="actions">
           <button data-action="edit">Sửa</button>
           <button data-action="delete" class="danger">${item.custom ? 'Xóa' : 'Ẩn'}</button>
@@ -280,6 +374,11 @@
     document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab && !query));
     const tb = $('#toolbar');
     const ct = $('#content');
+    const showWeb = tab === 'web' && !query;
+    $('#web').hidden = !showWeb;
+    tb.hidden = ct.hidden = showWeb;
+    if (showWeb) { ensureWebview(); return; }
+    checkDailyReset();
 
     if (query) {
       tb.innerHTML = '';
@@ -293,6 +392,50 @@
     }
 
     const s = data.settings;
+    if (tab === 'today') {
+      tb.innerHTML = '';
+      const done = data.daily.done;
+      const task = (id, text, removable) => `
+        <div class="task ${done[id] ? 'done' : ''}" data-task="${esc(id)}">
+          <span class="check ${done[id] ? 'on' : ''}">${done[id] ? '✓' : ''}</span>
+          <span class="name">${esc(text)}</span>
+          ${removable ? `<button class="x" data-del-task="${esc(id)}" title="Xóa việc này">×</button>` : ''}
+        </div>`;
+      const neighbors = list('neighbors');
+      const home = neighbors.filter((n) => data.neighborState[n.id]?.movedIn);
+      const bdays = neighbors
+        .map((n) => ({ n, d: daysUntilBirthday(n.birthday) }))
+        .filter((x) => x.d !== null && x.d <= 14)
+        .sort((a, b) => a.d - b.d);
+      const events = [...data.events].sort((a, b) => new Date(a.end) - new Date(b.end));
+      const totalTasks = data.dailyTasks.length + home.length;
+      const doneCount = data.dailyTasks.filter((t) => done[t.id]).length + home.filter((n) => done['gift-' + n.id]).length;
+
+      ct.innerHTML = `
+        <div class="reset-info">Đã xong ${doneCount}/${totalTasks} · reset sau ${untilReset()} (lúc ${s.resetHour}:00)</div>
+        <div class="group-title">Việc hằng ngày</div>
+        ${data.dailyTasks.map((t) => task(t.id, t.text, true)).join('')}
+        <div class="inline-add"><input id="new-task" placeholder="Thêm việc hằng ngày…" /><button data-add-task>+</button></div>
+
+        <div class="group-title">Tặng quà & trò chuyện (${home.length} hàng xóm đã chuyển đến)</div>
+        ${home.length
+          ? home.map((n) => task('gift-' + n.id, `${n.name}${n.loves ? ' · ❤ ' + n.loves.split(',')[0] : ''}`)).join('')
+          : '<div class="meta" style="margin:0 4px 6px">Vào tab Hàng xóm, mở một người và bấm “Đánh dấu đã chuyển đến”.</div>'}
+
+        <div class="group-title">Sinh nhật 14 ngày tới</div>
+        ${bdays.length
+          ? bdays.map(({ n, d }) => `<div class="task" data-goto-neighbor="${esc(n.id)}"><span class="name ${d === 0 ? 'bday-today' : ''}">🎂 ${esc(n.name)} · ${esc(n.birthday)}</span><span class="tag">${d === 0 ? 'HÔM NAY' : 'còn ' + d + ' ngày'}</span></div>`).join('')
+          : '<div class="meta" style="margin:0 4px 6px">Không có sinh nhật nào sắp tới.</div>'}
+
+        <div class="group-title">Sự kiện / hạn chót</div>
+        ${events.map((e) => `<div class="task"><span class="name">⏳ ${esc(e.name)}</span><span class="tag">${esc(countdown(e.end))}</span><button class="x" data-del-event="${esc(e.id)}">×</button></div>`).join('')}
+        <div class="inline-add">
+          <input id="new-event" placeholder="Tên sự kiện" />
+          <input id="new-event-end" type="datetime-local" title="Thời điểm kết thúc" />
+          <button data-add-event>+</button>
+        </div>`;
+    }
+
     if (tab === 'caught') {
       const cats = [...new Set(list('creatures').map((c) => c.category))];
       tb.innerHTML = `
@@ -321,7 +464,7 @@
 
     if (tab === 'recipes') {
       tb.innerHTML = `
-        ${['', ...TIERS].map((t) => `<button class="chip ${s.recipeTier === t ? 'active' : ''}" data-tier="${t}">${t ? tierText(t) : 'Tất cả'}</button>`).join('')}
+        ${['', 'Simple', 'Signature', 'Banquet', 'Secret'].map((t) => `<button class="chip ${s.recipeTier === t ? 'active' : ''}" data-tier="${t}">${TIER_VI[t] || 'Tất cả'}</button>`).join('')}
         <button class="add-btn" data-add="recipes">+ Thêm</button>`;
       const items = list('recipes').filter((r) => !s.recipeTier || r.tier === s.recipeTier);
       ct.innerHTML = items.length ? items.map(recipeRow).join('') : '<div class="empty">Chưa có công thức nào.</div>';
@@ -338,7 +481,27 @@
         <div class="settings">
           <label>Độ trong suốt: <b id="op-val">${Math.round(s.opacity * 100)}%</b></label>
           <input type="range" id="opacity" min="30" max="100" value="${Math.round(s.opacity * 100)}" />
-          <label>Dữ liệu</label>
+          <label>📷 Nhận dạng sinh vật bằng hình ảnh</label>
+          <div class="note" style="margin-top:0">
+            Ảnh mẫu: ${refCount('fish')} cá · ${refCount('bugs')} côn trùng · ${refCount('shore-creatures')} bờ biển ·
+            ${Object.values(refs.learned).reduce((n, a) => n + a.length, 0)} ảnh đã học từ game<br/>
+            Vùng quét: ${s.scan.region ? `đã chọn (${Math.round(s.scan.region.w * 100)}% × ${Math.round(s.scan.region.h * 100)}% màn hình)` : '<b>chưa chọn</b>'}
+          </div>
+          <div class="btn-row">
+            <button id="collect-refs">Thu thập ảnh mẫu từ gameta</button>
+            <button id="pick-region">Chọn vùng quét</button>
+            <button id="scan-test">Quét thử</button>
+          </div>
+          <div class="note" style="margin:2px 4px"><label style="display:inline;margin:0;color:var(--text)"><input type="checkbox" id="scan-auto" ${s.scan.auto ? 'checked' : ''}/> Tự ghi khi độ giống ≥ <b id="thr-val">${Math.round(s.scan.threshold * 100)}%</b></label></div>
+          <input type="range" id="scan-thr" min="65" max="97" value="${Math.round(s.scan.threshold * 100)}" />
+          <div id="scan-msg" class="note"></div>
+          <div class="note">Cách dùng: 1) Thu thập ảnh mẫu (một lần). 2) Bắt một con, khi bảng "bắt được" hiện ra thì bấm Chọn vùng quét và kéo khung quanh hình sinh vật. 3) Bấm 📷 trên thanh tiêu đề để quét liên tục, hoặc nhấn <span class="kbd">Ctrl+Shift+C</span> để quét một lần. Mỗi lần bạn xác nhận, app học thêm ảnh thật trong game nên càng dùng càng chính xác.<br/>
+          Chỉ đọc hình trên màn hình, không can thiệp vào game. Ảnh mẫu chỉ lưu trên máy bạn. Khi đang quét, overlay bị ẩn khỏi ảnh chụp và quay màn hình.</div>
+          <label>Giờ reset việc hằng ngày (giờ máy bạn)</label>
+          <input type="number" id="reset-hour" min="0" max="23" value="${s.resetHour}" style="width:70px;background:var(--bg-2);border:1px solid var(--line);border-radius:7px;color:var(--text);padding:4px 8px;margin:0 4px" />
+          <label>Dữ liệu game: phiên bản ${esc(SEED.version)}${SEED.updated ? ' (' + esc(SEED.updated) + ')' : ''}</label>
+          <div class="btn-row"><button id="check-data">Kiểm tra cập nhật</button><span id="data-msg" class="note" style="margin:4px"></span></div>
+          <label>Dữ liệu của bạn</label>
           <div class="btn-row">
             <button id="export">Xuất JSON</button>
             <button id="import">Nhập JSON</button>
@@ -350,9 +513,11 @@
             <span class="kbd">Ctrl+Shift+O</span> ẩn/hiện overlay<br/>
             <span class="kbd">Ctrl+Shift+F</span> tra cứu nhanh<br/>
             <span class="kbd">Ctrl+Shift+L</span> bật/tắt xuyên chuột<br/>
+            <span class="kbd">Ctrl+Shift+W</span> mở gameta.gg<br/>
+            <span class="kbd">Ctrl+Shift+C</span> quét nhận dạng một lần<br/>
             <span class="kbd">Ctrl+Shift+Q</span> thoát<br/>
-            <span class="kbd">Esc</span> xóa ô tìm kiếm<br/><br/>
-            Overlay có nút trên taskbar: bấm để thu nhỏ hoặc hiện lại. Ngoài ra có icon 🪐 ở khay hệ thống (góc dưới phải, có thể nằm trong mũi tên ^): bấm chuột phải để bật xuyên chuột, đưa overlay về góc hoặc thoát.
+            <span class="kbd">Esc</span> xóa ô tìm kiếm
+          <br/><br/>Overlay có nút trên taskbar: bấm để thu nhỏ hoặc hiện lại. Ngoài ra có icon 🪐 ở khay hệ thống (góc dưới phải, có thể nằm trong mũi tên ^): bấm chuột phải để mở gameta, quét nhận dạng, bật xuyên chuột, đưa overlay về góc hoặc thoát.
           </div>
           <div class="note">Kéo thanh tiêu đề để di chuyển, kéo mép cửa sổ để đổi kích thước. Vị trí được nhớ cho lần sau.<br/><br/>
           Dữ liệu gốc tổng hợp từ các wiki cộng đồng (12/2026), có thể lệch so với bản cập nhật mới. Hãy sửa trực tiếp hoặc thêm mục mới.<br/><br/>
@@ -392,7 +557,7 @@
     const obj = {};
     for (const f of SCHEMAS[type].fields) {
       let v = String(fd.get(f.key) ?? '').trim();
-      if (f.list) v = v ? v.split(',').map((x) => seasonKey(x.trim())).filter(Boolean) : ['All year'];
+      if (f.list) v = v ? v.split(',').map((x) => x.trim()).filter(Boolean).map((x) => SEASON_IN[norm(x)] || x) : ['All year'];
       else if (f.type === 'number') v = v === '' ? null : Number(v);
       obj[f.key] = v;
     }
@@ -425,6 +590,7 @@
     $('#tabs').addEventListener('click', (e) => {
       const b = e.target.closest('button');
       if (!b) return;
+      if (tab === 'web' && b.dataset.tab !== 'web' && large) setLarge(false);
       tab = b.dataset.tab;
       query = '';
       $('#search').value = '';
@@ -459,12 +625,46 @@
           save();
           return render();
         }
+        if (action === 'movein' || action === 'bond-up' || action === 'bond-down') {
+          const st = nState(id);
+          if (action === 'movein') st.movedIn = !st.movedIn;
+          if (action === 'bond-up') st.bond = Math.min(8, (st.bond || 0) + 1);
+          if (action === 'bond-down') st.bond = Math.max(0, (st.bond || 0) - 1);
+          save();
+          return render();
+        }
         if (action === 'edit') return openForm(type, item);
         if (action === 'delete') return removeItem(type, item);
         if (e.target.closest('[data-stop]')) return;
         expanded.has(id) ? expanded.delete(id) : expanded.add(id);
         return render();
       }
+      // Tab Hôm nay
+      const t = e.target;
+      if (t.dataset.delTask) {
+        data.dailyTasks = data.dailyTasks.filter((x) => x.id !== t.dataset.delTask);
+        save(); return render();
+      }
+      if (t.dataset.delEvent) {
+        data.events = data.events.filter((x) => x.id !== t.dataset.delEvent);
+        save(); return render();
+      }
+      if (t.hasAttribute('data-add-task')) return addTask();
+      if (t.hasAttribute('data-add-event')) return addEvent();
+      const taskEl = t.closest('[data-task]');
+      if (taskEl) {
+        const k = taskEl.dataset.task;
+        if (data.daily.done[k]) delete data.daily.done[k];
+        else data.daily.done[k] = true;
+        save(); return render();
+      }
+      const nb = t.closest('[data-goto-neighbor]');
+      if (nb) {
+        tab = 'neighbors';
+        expanded.add(nb.dataset.gotoNeighbor);
+        return render();
+      }
+
       // Các nút trong Cài đặt
       const id = e.target.id;
       if (id === 'export') {
@@ -484,15 +684,54 @@
           try {
             const parsed = JSON.parse(text);
             if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error();
-            data = fromSaved(parsed); save(); render();
+            data = mergeDeep(defaultData(), parsed);
+            if (needsIdMigration(parsed)) migrateIds();
+            save(); render();
           } catch { alert('File JSON không hợp lệ'); }
         }
       }
+      if (id === 'check-data') {
+        const msg = $('#data-msg');
+        if (!api) { msg.textContent = 'Chỉ hoạt động trong app'; return; }
+        msg.textContent = 'Đang kiểm tra…';
+        const r = await api.checkGameData();
+        if (!r.ok) msg.textContent = r.reason;
+        else if (!r.updated) msg.textContent = `Đang dùng bản mới nhất (${r.version})`;
+        // nếu có bản mới, sự kiện data-updated sẽ tự vẽ lại
+        return;
+      }
+      if (id === 'collect-refs') return collectRefs();
+      if (id === 'pick-region') return pickRegion();
+      if (id === 'scan-test') return scanOnce();
+      if (id === 'scan-auto') { data.settings.scan.auto = e.target.checked; save(); return; }
       if (id === 'restore') { data.deleted = {}; save(); render(); }
       if (id === 'reset-caught' && confirm('Bỏ toàn bộ đánh dấu đã bắt?')) { data.caught = {}; save(); render(); }
     });
 
+    $('#content').addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      if (e.target.id === 'new-task') addTask();
+      if (e.target.id === 'new-event' || e.target.id === 'new-event-end') addEvent();
+    });
+
+    $('#content').addEventListener('change', (e) => {
+      if (e.target.id !== 'reset-hour') return;
+      const h = Math.min(23, Math.max(0, parseInt(e.target.value, 10) || 0));
+      data.settings.resetHour = h;
+      data.daily.key = ''; // tính lại ngày theo giờ reset mới, giữ nguyên việc đã tick
+      const keep = data.daily.done;
+      checkDailyReset();
+      data.daily.done = keep;
+      save();
+    });
+
     $('#content').addEventListener('input', (e) => {
+      if (e.target.id === 'scan-thr') {
+        data.settings.scan.threshold = Number(e.target.value) / 100;
+        $('#thr-val').textContent = e.target.value + '%';
+        save();
+        return;
+      }
       if (e.target.id !== 'opacity') return;
       const v = Number(e.target.value) / 100;
       data.settings.opacity = v;
@@ -508,13 +747,406 @@
     $('#btn-close').addEventListener('click', () => (api ? api.quit() : window.close()));
     $('#btn-through').addEventListener('click', () => api?.setClickThrough(!throughOn));
 
+    // Thanh điều khiển web
+    $('#web-section').innerHTML = GAMETA_SECTIONS.map(([p, label]) => `<option value="${esc(GAMETA + p)}">${esc(label)}</option>`).join('');
+    $('#web-section').addEventListener('change', (e) => webGo(e.target.value));
+    $('.web-bar').addEventListener('click', (e) => webCommand(e.target.closest('[data-web]')?.dataset.web));
+    $('.web-actions').addEventListener('click', (e) => webCommand(e.target.closest('[data-web]')?.dataset.web));
+
+    $('#scan-toast').addEventListener('click', onToastClick);
+    $('#btn-scan').addEventListener('click', () => toggleScan());
+
     if (api) {
+      api.onScanNow(() => scanOnce());
+      api.onSizeReset(() => { large = false; $('#web-size').textContent = '⤢'; });
+      api.onDataUpdated((d) => {
+        SEED = d;
+        render();
+        const m = $('#data-msg');
+        if (m) m.textContent = `Đã cập nhật dữ liệu lên bản ${d.version}`;
+      });
+      api.onOpenWeb(() => {
+        tab = 'web';
+        query = '';
+        $('#search').value = '';
+        render();
+        setLarge(true);
+      });
       api.onFocusSearch(() => { $('#search').focus(); $('#search').select(); });
       api.onClickThrough((on) => {
         throughOn = on;
         $('#btn-through').classList.toggle('on', on);
         $('#through-hint').hidden = !on;
       });
+    }
+  }
+
+  // ---------- Hôm nay ----------
+  function addTask() {
+    const input = $('#new-task');
+    const text = input?.value.trim();
+    if (!text) return;
+    data.dailyTasks.push({ id: 'd' + Date.now().toString(36), text });
+    save();
+    render();
+    $('#new-task')?.focus();
+  }
+  function addEvent() {
+    const name = $('#new-event')?.value.trim();
+    const end = $('#new-event-end')?.value;
+    if (!name || !end) { $('#new-event-end')?.focus(); return; }
+    data.events.push({ id: 'e' + Date.now().toString(36), name, end });
+    save();
+    render();
+  }
+
+  // ---------- Web (gameta.gg) ----------
+  let webview = null;
+  let large = false;
+
+  function ensureWebview() {
+    if (webview) return;
+    const host = $('#web-host');
+    if (api) {
+      webview = document.createElement('webview');
+      webview.setAttribute('partition', 'persist:gameta'); // giữ cookie/cài đặt của trang
+      webview.setAttribute('src', data.settings.webUrl || GAMETA);
+      webview.addEventListener('dom-ready', () => webview.setZoomFactor(data.settings.webZoom));
+      const track = (e) => {
+        if (!e.url.startsWith(GAMETA)) return;
+        data.settings.webUrl = e.url;
+        save();
+        const sel = $('#web-section');
+        const match = [...sel.options].filter((o) => e.url.startsWith(o.value)).sort((a, b) => b.value.length - a.value.length)[0];
+        if (match) sel.value = match.value;
+      };
+      webview.addEventListener('did-navigate', track);
+      webview.addEventListener('did-navigate-in-page', track);
+      host.appendChild(webview);
+    } else {
+      // Mở index.html trong trình duyệt thường: thử iframe (trang có thể chặn nhúng)
+      webview = document.createElement('iframe');
+      webview.src = data.settings.webUrl || GAMETA;
+      host.appendChild(webview);
+    }
+  }
+
+  function webGo(url) {
+    ensureWebview();
+    if (api) webview.loadURL(url);
+    else webview.src = url;
+  }
+
+  function setLarge(on) {
+    large = on;
+    api?.setSize(on ? 'large' : 'compact');
+    $('#web-size').textContent = on ? '⤡' : '⤢';
+  }
+
+  function webMsg(text) {
+    $('#web-msg').textContent = text;
+    clearTimeout(webMsg.t);
+    webMsg.t = setTimeout(() => { $('#web-msg').textContent = ''; }, 4000);
+  }
+
+  async function webCommand(cmd) {
+    if (!cmd) return;
+    const isWv = api && webview && webview.tagName === 'WEBVIEW';
+    if (cmd === 'size') return setLarge(!large);
+    if (cmd === 'external') return api ? api.openExternal(isWv ? webview.getURL() : GAMETA) : window.open(GAMETA);
+    if (!isWv) return;
+    if (cmd === 'back' && webview.canGoBack()) webview.goBack();
+    if (cmd === 'forward' && webview.canGoForward()) webview.goForward();
+    if (cmd === 'reload') webview.reload();
+    if (cmd === 'zoom-in' || cmd === 'zoom-out') {
+      const z = Math.round(Math.min(1.5, Math.max(0.5, data.settings.webZoom + (cmd === 'zoom-in' ? 0.1 : -0.1))) * 10) / 10;
+      data.settings.webZoom = z;
+      webview.setZoomFactor(z);
+      webMsg(`Cỡ chữ ${Math.round(z * 100)}%`);
+      save();
+    }
+    if (cmd === 'mark') {
+      const text = String(await webview.executeJavaScript('window.getSelection().toString()')).trim();
+      markCaughtByName(text, webview.getURL());
+    }
+  }
+
+  // Đánh dấu đã bắt theo tên bôi đen trên gameta; chưa có thì tự tạo mục mới
+  function markCaughtByName(text, url) {
+    // Bỏ các dòng thừa khi bôi đen cả hàng: số thứ tự, giá, giờ, mùa
+    const NOISE = /^(\d+|ca ngay|ban ngay|ban dem|xuan|ha|he|thu|dong|quanh nam)$/;
+    const names = text.split(/[\n\t]+/).map((s) => s.replace(/^\d{1,3}\s*/, '').trim())
+      .filter((s) => s && s.length <= 60 && !NOISE.test(norm(s)));
+    if (!names.length) return webMsg('Hãy bôi đen tên sinh vật trên trang trước');
+    const category = (URL_CATEGORY.find(([re]) => re.test(url)) || [null, 'Other'])[1];
+    const all = list('creatures');
+    let added = 0;
+    for (const name of names.slice(0, 20)) {
+      let c = all.find((x) => [x.name, x.slug, ...(x.aliases || [])].some((n) => n && norm(n) === norm(name)));
+      if (!c) {
+        c = { id: 'u' + Date.now().toString(36) + added, name, category, seasons: ['All year'], time: 'All day', weather: 'Any', note: 'Thêm từ gameta.gg' };
+        data.custom.creatures.push(c);
+        all.push({ ...c, custom: true });
+      }
+      data.caught[c.id] = Date.now();
+      added++;
+    }
+    save();
+    updateProgress();
+    webMsg(`Đã đánh dấu: ${names.slice(0, 20).join(', ')}`);
+  }
+
+  // ---------- Nhận dạng sinh vật bằng hình ảnh ----------
+  // refs.icons[slug]  = { type, name, thumb }  ảnh mẫu thu từ gameta.gg (chỉ lưu trên máy bạn)
+  // refs.learned[slug] = [thumb...]             ảnh chụp thật trong game bạn đã xác nhận (chính xác hơn)
+  let refs = { icons: {}, learned: {} };
+  let refFeats = []; // [{ key: slug, feats }]
+  let scanner = null;
+  let lastScan = null; // { thumb, results, markedId, prevCaught }
+  const REFS_LS = 'petit-overlay-refs';
+  const SCAN_TYPES = [['fish/', 'Cá'], ['bugs/', 'Côn trùng'], ['shore-creatures/', 'Sinh vật bờ biển']];
+  const CAT_BY_TYPE = { fish: 'Fish', bugs: 'Insect', 'shore-creatures': 'Shore Creature' };
+
+  async function loadRefs() {
+    try {
+      refs = (api ? await api.loadRefs() : JSON.parse(localStorage.getItem(REFS_LS) || 'null')) || refs;
+      refs.icons ||= {};
+      refs.learned ||= {};
+    } catch { /* bỏ qua */ }
+    await rebuildFeats();
+  }
+  function saveRefs() {
+    if (api) api.saveRefs(refs);
+    else try { localStorage.setItem(REFS_LS, JSON.stringify(refs)); } catch { /* quá dung lượng */ }
+  }
+
+  const loadImage = (src) => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+
+  async function imageToData(src, max = 96) {
+    const im = await loadImage(src);
+    const s = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight));
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(im.naturalWidth * s));
+    c.height = Math.max(1, Math.round(im.naturalHeight * s));
+    const g = c.getContext('2d');
+    g.drawImage(im, 0, 0, c.width, c.height);
+    return { data: g.getImageData(0, 0, c.width, c.height), canvas: c };
+  }
+
+  async function rebuildFeats() {
+    const out = [];
+    const jobs = [];
+    for (const [slug, icon] of Object.entries(refs.icons)) jobs.push([slug, icon.thumb]);
+    for (const [slug, list] of Object.entries(refs.learned)) for (const t of list) jobs.push([slug, t]);
+    for (const [slug, thumb] of jobs) {
+      try { out.push({ key: slug, feats: Vision.extract((await imageToData(thumb)).data) }); } catch { /* ảnh hỏng */ }
+    }
+    refFeats = out;
+  }
+
+  const creatureBySlug = (slug) => list('creatures').find((c) => c.slug === slug);
+  const iconOf = (c) => (c?.slug && (refs.learned[c.slug]?.[0] || refs.icons[c.slug]?.thumb)) || '';
+  const refCount = (type) => Object.values(refs.icons).filter((i) => i.type === type).length;
+
+  // Đánh dấu theo slug; chưa có trong danh sách thì tạo mục mới
+  function markBySlug(slug) {
+    let c = creatureBySlug(slug);
+    if (!c) {
+      const icon = refs.icons[slug] || {};
+      c = { id: 'u-' + slug, slug, name: icon.name || slug, category: CAT_BY_TYPE[icon.type] || 'Other', note: 'Thêm từ nhận dạng hình ảnh' };
+      data.custom.creatures.push(c);
+    }
+    const prev = data.caught[c.id];
+    data.caught[c.id] = prev || Date.now();
+    save();
+    return { id: c.id, prev };
+  }
+
+  function learn(slug, thumb) {
+    const arr = (refs.learned[slug] ||= []);
+    arr.unshift(thumb);
+    if (arr.length > 5) arr.length = 5;
+    saveRefs();
+    imageToData(thumb).then(({ data: d }) => refFeats.push({ key: slug, feats: Vision.extract(d) }));
+  }
+
+  function onDetect(img, thumb, { manual }) {
+    if (!refFeats.length) return showToast('<span class="muted">Chưa có ảnh mẫu. Vào ⚙ → Thu thập ảnh mẫu.</span>');
+    const results = Vision.rank(Vision.extract(img), refFeats, 3);
+    const top = results[0], margin = top.score - (results[1]?.score || 0);
+    const s = data.settings.scan;
+    lastScan = { thumb, results };
+    if (s.auto && top.score >= s.threshold && margin >= 0.06) {
+      const r = markBySlug(top.key);
+      lastScan.markedId = r.id;
+      lastScan.prevCaught = r.prev;
+      renderToast('auto');
+      render();
+    } else if (manual || top.score >= s.threshold - 0.12) {
+      renderToast('ask');
+    }
+    // Điểm thấp khi quét liên tục: nhiều khả năng không phải bảng "bắt được", bỏ qua
+  }
+
+  function showToast(html) {
+    const t = $('#scan-toast');
+    t.innerHTML = html;
+    t.hidden = false;
+    clearTimeout(showToast.t);
+    showToast.t = setTimeout(() => { t.hidden = true; }, 12000);
+  }
+
+  function renderToast(mode) {
+    const { thumb, results } = lastScan;
+    const nameOf = (slug) => creatureBySlug(slug)?.name || refs.icons[slug]?.name || slug;
+    const pct = (x) => Math.round(x * 100) + '%';
+    if (mode === 'auto') {
+      const top = results[0];
+      showToast(`
+        <div class="row"><img class="thumb big" src="${thumb}"/><span class="name">✓ Đã ghi: ${esc(nameOf(top.key))}</span><span class="muted">${pct(top.score)}</span></div>
+        <div class="cands"><button data-scan="undo">Hoàn tác</button><button data-scan="wrong">Sai rồi, chọn lại</button></div>`);
+    } else {
+      showToast(`
+        <div class="row"><img class="thumb big" src="${thumb}"/><span class="name">Đây là con nào?</span></div>
+        <div class="cands">
+          ${results.map((r) => `<button data-scan-pick="${esc(r.key)}"><img class="thumb" src="${esc(refs.icons[r.key]?.thumb || '')}"/>${esc(nameOf(r.key))} <span class="muted">${pct(r.score)}</span></button>`).join('')}
+          <button data-scan="none">Không phải</button>
+        </div>`);
+    }
+  }
+
+  function onToastClick(e) {
+    const pick = e.target.closest('[data-scan-pick]')?.dataset.scanPick;
+    const act = e.target.closest('[data-scan]')?.dataset.scan;
+    if (!lastScan) return;
+    if (pick) {
+      if (lastScan.markedId && !lastScan.prevCaught) delete data.caught[lastScan.markedId];
+      markBySlug(pick);
+      learn(pick, lastScan.thumb); // ghi nhớ ảnh trong game để lần sau nhận chính xác hơn
+      showToast(`✓ Đã ghi: ${esc(creatureBySlug(pick)?.name || pick)} <span class="muted">(đã học thêm ảnh này)</span>`);
+      lastScan = null;
+      save();
+      render();
+    } else if (act === 'undo') {
+      if (lastScan.markedId && !lastScan.prevCaught) delete data.caught[lastScan.markedId];
+      save(); render();
+      $('#scan-toast').hidden = true;
+    } else if (act === 'wrong') {
+      if (lastScan.markedId && !lastScan.prevCaught) delete data.caught[lastScan.markedId];
+      lastScan.markedId = null;
+      save(); render();
+      renderToast('ask');
+    } else if (act === 'none') {
+      $('#scan-toast').hidden = true;
+    }
+  }
+
+  async function toggleScan(force) {
+    if (!api) return;
+    const s = data.settings.scan;
+    if (!s.region) { tab = 'settings'; render(); return scanMsg('Hãy chọn vùng quét trước'); }
+    if (!refFeats.length) { tab = 'settings'; render(); return scanMsg('Hãy thu thập ảnh mẫu trước'); }
+    scanner ||= Scanner({ getRegion: () => data.settings.scan.region, onDetect, onError: (e) => scanMsg('Không chụp được màn hình: ' + e.message) });
+    const on = force ?? !scanner.running;
+    if (on) {
+      await api.protectFromCapture(true);
+      if (await scanner.start()) s.enabled = true;
+    } else {
+      scanner.stop();
+      await api.protectFromCapture(false);
+      s.enabled = false;
+    }
+    $('#btn-scan').classList.toggle('on', scanner.running);
+    save();
+  }
+
+  async function scanOnce() {
+    if (!api || !data.settings.scan.region) return toggleScan(true);
+    scanner ||= Scanner({ getRegion: () => data.settings.scan.region, onDetect, onError: (e) => scanMsg(e.message) });
+    await api.protectFromCapture(true);
+    await scanner.scanOnce();
+    if (!scanner.running) api.protectFromCapture(false);
+  }
+
+  function scanMsg(text) {
+    const el = $('#scan-msg');
+    if (el) el.textContent = text;
+    else showToast(esc(text));
+  }
+
+  // Lấy danh sách ảnh trên trang gameta đang mở (chạy bên trong khung web)
+  function collectorScript() {
+    return [...document.querySelectorAll('a[href]')].map((a) => {
+      const m = (a.getAttribute('href') || '').match(/\/petit-planet\/[a-z-]+\/(fish|bugs|shore-creatures)\/([a-z0-9-]+)\/?$/);
+      const img = a.querySelector('img');
+      if (!m || !img) return null;
+      const src = img.currentSrc || img.getAttribute('src') || img.getAttribute('data-src');
+      if (!src) return null;
+      return { type: m[1], slug: m[2], name: (img.alt || '').replace(/^Petit Planet\s*/i, '').trim(), src: new URL(src, location.href).href };
+    }).filter(Boolean);
+  }
+
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  function waitLoad() {
+    return new Promise((res) => {
+      const done = () => { webview.removeEventListener('did-stop-loading', done); res(); };
+      webview.addEventListener('did-stop-loading', done);
+      setTimeout(done, 15000);
+    });
+  }
+
+  async function collectRefs() {
+    if (!api) return scanMsg('Chỉ hoạt động trong app');
+    tab = 'web';
+    render();
+    ensureWebview();
+    await sleep(300);
+    const items = [];
+    for (const [path, label] of SCAN_TYPES) {
+      webMsg(`Đang mở trang ${label}…`);
+      const loaded = waitLoad();
+      webview.loadURL(GAMETA + path);
+      await loaded;
+      await sleep(1200);
+      // cuộn xuống cuối để trang nạp hết ảnh (nếu có nạp lười)
+      await webview.executeJavaScript('new Promise(r=>{let y=0;const t=setInterval(()=>{window.scrollBy(0,1500);y+=1500;if(y>document.body.scrollHeight){clearInterval(t);window.scrollTo(0,0);r()}},120)})');
+      await sleep(500);
+      const found = await webview.executeJavaScript(`(${collectorScript.toString()})()`);
+      items.push(...found);
+      webMsg(`${label}: tìm thấy ${found.length} ảnh`);
+    }
+    const todo = items.filter((it, i) => items.findIndex((x) => x.slug === it.slug) === i && !refs.icons[it.slug]);
+    let done = 0, failed = 0;
+    const worker = async () => {
+      while (todo.length) {
+        const it = todo.shift();
+        try {
+          const dataUrl = await api.fetchRef(it.src);
+          const { canvas } = await imageToData(dataUrl, 96);
+          const name = creatureBySlug(it.slug)?.name || it.name || it.slug;
+          refs.icons[it.slug] = { type: it.type, name, thumb: canvas.toDataURL('image/png') };
+        } catch { failed++; }
+        done++;
+        if (done % 10 === 0) webMsg(`Đang tải ảnh mẫu ${done}/${done + todo.length}…`);
+      }
+    };
+    await Promise.all([worker(), worker(), worker(), worker()]); // tải song song 4 ảnh, tránh làm phiền máy chủ
+    saveRefs();
+    await rebuildFeats();
+    webMsg(`Xong: ${Object.keys(refs.icons).length} ảnh mẫu${failed ? `, lỗi ${failed}` : ''}`);
+    tab = 'settings';
+    render();
+    scanMsg(`Đã có ${Object.keys(refs.icons).length} ảnh mẫu`);
+  }
+
+  async function pickRegion() {
+    if (!api) return scanMsg('Chỉ hoạt động trong app');
+    const r = await api.selectRegion();
+    if (r) {
+      data.settings.scan.region = r;
+      save();
+      render();
+      scanMsg('Đã lưu vùng quét');
     }
   }
 
@@ -525,7 +1157,7 @@
 
   (async () => {
     await load();
-    bind();
+    await loadRefs();
     if (api && api.failedShortcuts) {
       const failed = await api.failedShortcuts();
       if (failed.length) {
@@ -535,7 +1167,15 @@
       }
     }
     document.getElementById('warn-bar').addEventListener('click', () => { warnings.shortcuts = ''; showWarnings(); });
+    if (!api) window.__overlayTest = { onDetect, rebuildFeats: async (r) => { refs = r; await rebuildFeats(); render(); } }; // chỉ để kiểm thử ngoài Electron
+    bind();
     applyOpacity();
     render();
+    // Cập nhật đồng hồ reset, đếm ngược sự kiện mỗi phút (không làm gián đoạn khi đang gõ)
+    setInterval(() => {
+      const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
+      if (tab === 'today' && !query && !typing && $('#modal').hidden) render();
+      else checkDailyReset();
+    }, 60000);
   })();
 })();

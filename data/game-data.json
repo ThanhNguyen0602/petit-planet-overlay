@@ -1,0 +1,3865 @@
+{
+  "version": 2,
+  "updated": "2026-12-14",
+  "note": "Tăng version mỗi lần sửa để app tự tải bản mới. ID không được đổi sau khi đã phát hành. Tên tiếng Việt theo gameta.gg; \"slug\" là mã trên gameta dùng để ghép ảnh mẫu.",
+  "sources": [
+    "gameta.gg (tên tiếng Việt, nguyên liệu)",
+    "petitplanet.wiki.fextralife.com",
+    "petitplanet.tools",
+    "petitplanetgame.org",
+    "gamerant.com",
+    "petit-planet-game.wiki",
+    "petitplanets.wiki",
+    "thepetitplanet.wiki"
+  ],
+  "creatures": [
+    {
+      "id": "c-calico-koi",
+      "name": "Cá Koi Calico",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Biển Sao, Hexia",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "calico-koi",
+      "aliases": [
+        "Calico Koi"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-grass-carp",
+      "name": "Cá Trắm Cỏ",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Mọi vùng",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "grass-carp",
+      "aliases": [
+        "Grass Carp"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-rainbow-trout",
+      "name": "Cá Hồi Vân",
+      "category": "Freshwater Fish",
+      "habitat": "Hồ vùng cao",
+      "region": "Mọi vùng",
+      "time": "Day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "rainbow-trout",
+      "aliases": [
+        "Rainbow Trout"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-target-puffer",
+      "name": "Cá Nóc Lùn",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Mọi vùng",
+      "time": "Day",
+      "seasons": [
+        "Spring",
+        "Summer"
+      ],
+      "weather": "Any",
+      "slug": "target-puffer",
+      "aliases": [
+        "Target Puffer"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-golden-puffer",
+      "name": "Cá Nóc Vàng",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Mọi vùng",
+      "time": "All day",
+      "seasons": [
+        "Spring",
+        "Summer"
+      ],
+      "weather": "Any",
+      "slug": "golden-puffer",
+      "aliases": [
+        "Golden Puffer"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-mosquitofish",
+      "name": "Cá Muỗi",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Mọi vùng",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "mosquitofish",
+      "aliases": [
+        "Mosquitofish"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-red-line-torpedo-barb",
+      "name": "Cá Tên Lửa",
+      "category": "Freshwater Fish",
+      "habitat": "Hồ vùng thấp",
+      "region": "Hexia",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "red-line-torpedo-barb",
+      "aliases": [
+        "Red-Line Torpedo Barb"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-redmoon-snakehead",
+      "name": "Cá Lóc Mặt Trăng Đỏ",
+      "category": "Freshwater Fish",
+      "habitat": "Thác Sao",
+      "region": "Mọi vùng",
+      "time": "Night",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "redmoon-snakehead",
+      "aliases": [
+        "Redmoon Snakehead"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-fire-eel",
+      "name": "Cá Chạch Lửa",
+      "category": "Freshwater Fish",
+      "habitat": "Hồ vùng thấp",
+      "region": "Mọi vùng",
+      "time": "Night",
+      "seasons": [
+        "Spring",
+        "Summer"
+      ],
+      "weather": "Any",
+      "slug": "fire-eel",
+      "aliases": [
+        "Fire Eel"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-rose-danio",
+      "name": "Cá Sọc Ngựa Hồng",
+      "category": "Freshwater Fish",
+      "habitat": "Hồ vùng thấp",
+      "region": "Hexia",
+      "time": "All day",
+      "seasons": [
+        "Spring",
+        "Summer"
+      ],
+      "weather": "Any",
+      "slug": "rose-danio",
+      "aliases": [
+        "Rose Danio"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-bluegill",
+      "name": "Cá Mặt Trời",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Mọi vùng",
+      "time": "Day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "bluegill",
+      "aliases": [
+        "Bluegill"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-black-carp",
+      "name": "Cá Trắm Đen",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Hexia",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "black-carp",
+      "aliases": [
+        "Black Carp"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-rice-fish",
+      "name": "Cá Gạo Nhật Bản",
+      "category": "Freshwater Fish",
+      "habitat": "Hồ vùng thấp",
+      "region": "Mọi vùng",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "rice-fish",
+      "aliases": [
+        "Rice Fish"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-shadow-bass",
+      "name": "Cá Vược Bóng Tối",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Mọi vùng",
+      "time": "Night",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "shadow-bass",
+      "aliases": [
+        "Shadow Bass"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-white-cloud-minnow",
+      "name": "Cá Kim Tơ",
+      "category": "Freshwater Fish",
+      "habitat": "Hồ vùng thấp",
+      "region": "Hexia",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "white-cloud-minnow",
+      "aliases": [
+        "White Cloud Minnow"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-taimen",
+      "name": "Cá Taimen",
+      "category": "Freshwater Fish",
+      "habitat": "Hồ vùng cao",
+      "region": "Hexia",
+      "time": "All day",
+      "seasons": [
+        "Spring",
+        "Summer"
+      ],
+      "weather": "Any",
+      "price": 220,
+      "slug": "taimen",
+      "aliases": [
+        "Taimen"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-kaluga",
+      "name": "Cá Tầm Kaluga",
+      "category": "Freshwater Fish",
+      "habitat": "Hồ vùng thấp",
+      "region": "Hexia",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "price": 197,
+      "slug": "kaluga",
+      "aliases": [
+        "Kaluga"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-golden-rainbow-trout",
+      "name": "Cá Hồi Vân Vàng",
+      "category": "Freshwater Fish",
+      "habitat": "Hồ vùng cao",
+      "region": "Mọi vùng",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "golden-rainbow-trout",
+      "aliases": [
+        "Golden Rainbow Trout"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-sockeye-salmon",
+      "name": "Cá Hồi Đỏ",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Mọi vùng",
+      "time": "Day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "sockeye-salmon",
+      "aliases": [
+        "Sockeye Salmon"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-black-tilapia",
+      "name": "Cá Rô Phi",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Mọi vùng",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "black-tilapia",
+      "aliases": [
+        "Black Tilapia"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-red-tilapia",
+      "name": "Cá Diêu Hồng",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Biển Sao, Hexia",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "red-tilapia",
+      "aliases": [
+        "Red Tilapia"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-golden-wonder-killifish",
+      "name": "Cá Killi Vàng",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Biển Sao, Hexia",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "golden-wonder-killifish",
+      "aliases": [
+        "Golden Wonder Killifish"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-phoenix-barb",
+      "name": "Cá Bỗng",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Biển Sao, Hexia",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "phoenix-barb",
+      "aliases": [
+        "Phoenix Barb"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-giant-snakehead",
+      "name": "Cá Lóc Bông Nhỏ",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Biển Sao, Hexia",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "giant-snakehead",
+      "aliases": [
+        "Giant Snakehead"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-sweetfish",
+      "name": "Cá Hương",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Mọi vùng",
+      "time": "All day",
+      "seasons": [
+        "Spring",
+        "Summer"
+      ],
+      "weather": "Any",
+      "slug": "sweetfish",
+      "aliases": [
+        "Sweetfish"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-piranha",
+      "name": "Cá Hổ",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Taffeh",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "piranha",
+      "aliases": [
+        "Piranha"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-neon-tetra",
+      "name": "Cá Neon",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Taffeh",
+      "time": "All day",
+      "seasons": [
+        "Spring",
+        "Summer"
+      ],
+      "weather": "Any",
+      "slug": "neon-tetra",
+      "aliases": [
+        "Neon Tetra"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-oscar",
+      "name": "Cá Tai Tượng Da Beo",
+      "category": "Freshwater Fish",
+      "habitat": "Hồ vùng thấp",
+      "region": "Taffeh",
+      "time": "Day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "oscar",
+      "aliases": [
+        "Oscar"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-obscure-snakehead",
+      "name": "Cá Lóc Châu Phi",
+      "category": "Freshwater Fish",
+      "habitat": "Hồ vùng cao",
+      "region": "Taffeh",
+      "time": "All day",
+      "seasons": [
+        "Spring",
+        "Summer"
+      ],
+      "weather": "Any",
+      "slug": "obscure-snakehead",
+      "aliases": [
+        "Obscure Snakehead"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-blackfin-pearlfish",
+      "name": "Cá Ngọc Trai Đen",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Biển Sao, Taffeh",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "blackfin-pearlfish",
+      "aliases": [
+        "Blackfin Pearlfish"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-speckled-peacock-bass",
+      "name": "Cá Hoàng Bảo Yến",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Biển Sao, Taffeh",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "speckled-peacock-bass",
+      "aliases": [
+        "Speckled Peacock Bass"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-ropefish",
+      "name": "Cá Rắn Cỏ",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Biển Sao, Taffeh",
+      "time": "Night",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "ropefish",
+      "aliases": [
+        "Ropefish"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-blue-neon-cichlid",
+      "name": "Cá Cichlid Công Xanh Neon",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Biển Sao, Taffeh",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "blue-neon-cichlid",
+      "aliases": [
+        "Blue Neon Cichlid"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-orange-blotched-pacu",
+      "name": "Cá Pacu Bạo Chúa",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Biển Sao, Taffeh",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "orange-blotched-pacu",
+      "aliases": [
+        "Orange-Blotched Pacu"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-arapaima",
+      "name": "Cá Hải Tượng Long",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Taffeh",
+      "time": "All day",
+      "seasons": [
+        "Winter",
+        "Spring"
+      ],
+      "weather": "Any",
+      "slug": "arapaima",
+      "aliases": [
+        "Arapaima"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-zebrafish",
+      "name": "Cá Ngựa Vằn",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Mọi vùng",
+      "time": "All day",
+      "seasons": [
+        "Winter"
+      ],
+      "weather": "Any",
+      "slug": "zebrafish",
+      "aliases": [
+        "Zebrafish"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-noodlefish",
+      "name": "Cá Ngần",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Biển Sao",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "noodlefish",
+      "aliases": [
+        "Noodlefish"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-silver-pacu",
+      "name": "Cá Pacu Bạc",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Taffeh",
+      "time": "Day",
+      "seasons": [
+        "Winter",
+        "Spring"
+      ],
+      "weather": "Any",
+      "slug": "silver-pacu",
+      "aliases": [
+        "Silver Pacu"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-red-spotted-loach",
+      "name": "Cá Chạch Kim Cương Đỏ",
+      "category": "Freshwater Fish",
+      "habitat": "Hồ vùng cao",
+      "region": "Mọi vùng",
+      "time": "Night",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Rain",
+      "slug": "red-spotted-loach",
+      "aliases": [
+        "Red-Spotted Loach"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-eel-loach",
+      "name": "Cá Chạch Rắn",
+      "category": "Freshwater Fish",
+      "habitat": "Thác Sao",
+      "region": "Mọi vùng",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "eel-loach",
+      "aliases": [
+        "Eel Loach"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-yellow-dappled-koi",
+      "name": "Cá Koi Asagi Vằn Cam",
+      "category": "Freshwater Fish",
+      "habitat": "Hồ vùng cao",
+      "region": "Mọi vùng",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Rain",
+      "slug": "yellow-dappled-koi",
+      "aliases": [
+        "Yellow Dappled Koi"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-hooksnout-carp",
+      "name": "Cá Chép Mõm Móc",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Mọi vùng",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "hooksnout-carp",
+      "aliases": [
+        "Hooksnout Carp"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-light-s-bitterling",
+      "name": "Cá Bươm Ngũ Sắc",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Mọi vùng",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "lights-bitterling",
+      "aliases": [
+        "Light's Bitterling"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-river-tonguesole",
+      "name": "Cá Bơn Nước Ngọt",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Biển Sao, Hexia",
+      "time": "Night",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "river-tonguesole",
+      "aliases": [
+        "River Tonguesole"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-dwarf-snakehead",
+      "name": "Cá Lóc Suối",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Biển Sao, Hexia",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "dwarf-snakehead",
+      "aliases": [
+        "Dwarf Snakehead"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-sharpbelly",
+      "name": "Cá Mương",
+      "category": "Freshwater Fish",
+      "habitat": "Hồ vùng cao",
+      "region": "Mọi vùng",
+      "time": "All day",
+      "seasons": [
+        "Spring",
+        "Summer"
+      ],
+      "weather": "Any",
+      "slug": "sharpbelly",
+      "aliases": [
+        "Sharpbelly"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-river-trout",
+      "name": "Cá Hồi Nước Ngọt",
+      "category": "Freshwater Fish",
+      "habitat": "Thác Sao",
+      "region": "Mọi vùng",
+      "time": "All day",
+      "seasons": [
+        "Spring",
+        "Summer"
+      ],
+      "weather": "Any",
+      "slug": "river-trout",
+      "aliases": [
+        "River Trout"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-red-striped-perch",
+      "name": "Cá Quế Đốm Đỏ",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Mọi vùng",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "red-striped-perch",
+      "aliases": [
+        "Red-Striped Perch"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-spined-loach",
+      "name": "Cá Chạch Hoa",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Mọi vùng",
+      "time": "Night",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "spined-loach",
+      "aliases": [
+        "Spined Loach"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-electric-yellow-cichlid",
+      "name": "Cá Ali Vàng Đen",
+      "category": "Freshwater Fish",
+      "habitat": "Sông",
+      "region": "Biển Sao, Taffeh",
+      "time": "Day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "slug": "electric-yellow-cichlid",
+      "aliases": [
+        "Electric Yellow Cichlid"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-moonfish",
+      "name": "Cá Mặt Trăng",
+      "category": "Saltwater Fish",
+      "habitat": "Biển",
+      "region": "Mọi vùng",
+      "time": "Night",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "price": 189,
+      "slug": "moonfish",
+      "aliases": [
+        "Moonfish"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-blackspot-tuskfish",
+      "name": "Cá Mó Cát",
+      "category": "Saltwater Fish",
+      "habitat": "Biển",
+      "region": "Mọi vùng",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "price": 197,
+      "slug": "blackspot-tuskfish",
+      "aliases": [
+        "Blackspot Tuskfish"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-orangeback-fairy-wrasse",
+      "name": "Cá Bàng Chài Tiên Ngũ Sắc",
+      "category": "Saltwater Fish",
+      "habitat": "Biển",
+      "region": "Hexia",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "price": 206,
+      "slug": "orangeback-fairy-wrasse",
+      "aliases": [
+        "Orangeback Fairy-Wrasse"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-peppermint-angelfish",
+      "name": "Cá Thiên Thần Bạc Hà Đỏ",
+      "category": "Saltwater Fish",
+      "habitat": "Biển",
+      "region": "Hexia",
+      "time": "Day",
+      "seasons": [
+        "Spring",
+        "Summer"
+      ],
+      "weather": "Any",
+      "price": 190,
+      "slug": "peppermint-angelfish",
+      "aliases": [
+        "Peppermint Angelfish"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-ornate-angelfish",
+      "name": "Cá Thần Tiên Xinh Đẹp",
+      "category": "Saltwater Fish",
+      "habitat": "Biển",
+      "region": "Mọi vùng",
+      "time": "Day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "price": 189,
+      "slug": "ornate-angelfish",
+      "aliases": [
+        "Ornate Angelfish"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-seagrass-wrasse",
+      "name": "Cá Bàng Chài Cỏ Biển",
+      "category": "Saltwater Fish",
+      "habitat": "Biển",
+      "region": "Taffeh",
+      "time": "Night",
+      "seasons": [
+        "Winter",
+        "Spring"
+      ],
+      "weather": "Any",
+      "price": 184,
+      "slug": "seagrass-wrasse",
+      "aliases": [
+        "Seagrass Wrasse"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-bluefin-tuna",
+      "name": "Cá Ngừ Lưng Sẫm",
+      "category": "Saltwater Fish",
+      "habitat": "Biển (đặc sản đảo mùa Tuyết rơi)",
+      "region": "Biển Sao",
+      "time": "All day",
+      "seasons": [
+        "All year"
+      ],
+      "weather": "Any",
+      "price": 220,
+      "slug": "bluefin-tuna",
+      "aliases": [
+        "Bluefin Tuna"
+      ],
+      "type": "fish"
+    },
+    {
+      "id": "c-goldfish",
+      "name": "Cá Diếc",
+      "slug": "goldfish",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-gold-leopard-dojo-loach",
+      "name": "Cá Chạch Kẹo Đốm",
+      "slug": "gold-leopard-dojo-loach",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-red-garra",
+      "name": "Cá Garra",
+      "slug": "red-garra",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-lyretail-killifish",
+      "name": "Cá Killi Đuôi Lia",
+      "slug": "lyretail-killifish",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-shiro-utsuri-koi",
+      "name": "Cá Koi Shiro Utsuri",
+      "slug": "shiro-utsuri-koi",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-argus-snakehead",
+      "name": "Cá Chuối Hoa",
+      "slug": "argus-snakehead",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-chum-salmon",
+      "name": "Cá Hồi Chum",
+      "slug": "chum-salmon",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-pond-smelt",
+      "name": "Cá Smelt Ao",
+      "slug": "pond-smelt",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-cherry-salmon",
+      "name": "Cá Hồi Masu Anh Đào",
+      "slug": "cherry-salmon",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-redfin-pickerel",
+      "name": "Cá Chó Vây Đỏ",
+      "slug": "redfin-pickerel",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-hummingbird-tetra",
+      "name": "Cá Tetra Bảy Màu",
+      "slug": "hummingbird-tetra",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-royal-tetra",
+      "name": "Cá Tetra Độc Dược",
+      "slug": "royal-tetra",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-mint-tetra",
+      "name": "Cá Mint Tetra",
+      "slug": "mint-tetra",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-burtons-mouthbrooder",
+      "name": "Cá Burton Ấp Miệng",
+      "slug": "burtons-mouthbrooder",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-spaghetti-eel",
+      "name": "Lươn Spaghetti Đầu To",
+      "slug": "spaghetti-eel",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-silver-arowana",
+      "name": "Cá Ngân Long",
+      "slug": "silver-arowana",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-giant-freshwater-stingray",
+      "name": "Cá Đuối Nước Ngọt Khổng Lồ",
+      "slug": "giant-freshwater-stingray",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-whitespotted-pike",
+      "name": "Cá Pike Đốm Trắng",
+      "slug": "whitespotted-pike",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-blackspotted-pike",
+      "name": "Cá Pike Đốm Đen",
+      "slug": "blackspotted-pike",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-obscure-pufferfish",
+      "name": "Cá Nóc Vân Đậm",
+      "slug": "obscure-pufferfish",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-rainbow-shiner",
+      "name": "Cá Bảo Liên Đăng",
+      "slug": "rainbow-shiner",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-alligator-gar",
+      "name": "Cá Hỏa Tiễn Mõm Sấu",
+      "slug": "alligator-gar",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-yellowback-demoiselle",
+      "name": "Cá Thia Xanh Cánh Vàng",
+      "slug": "yellowback-demoiselle",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-regal-tang",
+      "name": "Cá Nẻ Xanh",
+      "slug": "regal-tang",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-whitetail-dascyllus",
+      "name": "Cá Thia Đồng Tiền Sọc",
+      "slug": "whitetail-dascyllus",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-blue-blanquillo",
+      "name": "Cá Blanquillo Sọc",
+      "slug": "blue-blanquillo",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-emperor-angelfish",
+      "name": "Cá Thiên Thần Hoàng Đế",
+      "slug": "emperor-angelfish",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-pink-square-anthias",
+      "name": "Cá Thia Hồng",
+      "slug": "pink-square-anthias",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-canary-wrasse",
+      "name": "Cá Mó Chuối",
+      "slug": "canary-wrasse",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-bluelined-angelfish",
+      "name": "Cá Thiên Thần Vằn Xanh",
+      "slug": "bluelined-angelfish",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-blue-trim-parrotfish",
+      "name": "Cá Vẹt Chấm Xanh",
+      "slug": "blue-trim-parrotfish",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-red-breasted-wrasse",
+      "name": "Cá Bàng Chài Ngực Đỏ",
+      "slug": "red-breasted-wrasse",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-royal-angelfish",
+      "name": "Cá Thiên Thần Hoàng Gia",
+      "slug": "royal-angelfish",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-blue-tang",
+      "name": "Cá Đuôi Gai Vây Xanh",
+      "slug": "blue-tang",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-bluecheek-butterflyfish",
+      "name": "Cá Bướm Vàng",
+      "slug": "bluecheek-butterflyfish",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-red-hind",
+      "name": "Cá Mú Đốm",
+      "slug": "red-hind",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-four-line-wrasse",
+      "name": "Cá Bàng Chài Bốn Sọc",
+      "slug": "four-line-wrasse",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-rainbow-parrotfish",
+      "name": "Cá Vẹt Cầu Vồng",
+      "slug": "rainbow-parrotfish",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-yellow-boxfish",
+      "name": "Cá Bò Hòm",
+      "slug": "yellow-boxfish",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-clownfish",
+      "name": "Cá Hề",
+      "slug": "clownfish",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-barred-spinefoot",
+      "name": "Cá Dìa Hai Sọc",
+      "slug": "barred-spinefoot",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-fairy-basslet",
+      "name": "Cá Thia Hoàng Gia",
+      "slug": "fairy-basslet",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-black-saddled-coral-grouper",
+      "name": "Cá Mú Vân Hoàng Đế",
+      "slug": "black-saddled-coral-grouper",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-gray-angelfish",
+      "name": "Cá Thần Tiên Vân Cung",
+      "slug": "gray-angelfish",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-leopard-coral-grouper",
+      "name": "Cá Mú Đỏ Sao Xanh",
+      "slug": "leopard-coral-grouper",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-pinktail-triggerfish",
+      "name": "Cá Bò Đuôi Hồng",
+      "slug": "pinktail-triggerfish",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-king-salmon",
+      "name": "Cá Hồi Vua",
+      "slug": "king-salmon",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-half-and-half-chromis",
+      "name": "Cá Thia Hai Màu",
+      "slug": "half-and-half-chromis",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-golden-threadfin-bream",
+      "name": "Cá Đổng Cờ",
+      "slug": "golden-threadfin-bream",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-silver-pomfret",
+      "name": "Cá Chim Trắng",
+      "slug": "silver-pomfret",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-large-yellow-croaker",
+      "name": "Cá Đù Vàng",
+      "slug": "large-yellow-croaker",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-bay-salmon",
+      "name": "Cá Hồi Chinook",
+      "slug": "bay-salmon",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-small-yellow-croaker",
+      "name": "Cá Lù Đù Vàng Nhỏ",
+      "slug": "small-yellow-croaker",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-leatherjacket-fish",
+      "name": "Cá Bò Da",
+      "slug": "leatherjacket-fish",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-milkfish",
+      "name": "Cá Măng Sữa",
+      "slug": "milkfish",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-turbot",
+      "name": "Cá Bơn Sao",
+      "slug": "turbot",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-largetooth-flounder",
+      "name": "Cá Bơn Răng To",
+      "slug": "largetooth-flounder",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-unicorn-sole",
+      "name": "Cá Bơn Sọc Sừng",
+      "slug": "unicorn-sole",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-tiger-puffer",
+      "name": "Cá Nóc Hổ",
+      "slug": "tiger-puffer",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-yellowfin-seabream",
+      "name": "Cá Tráp Chân Vàng",
+      "slug": "yellowfin-seabream",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-red-stingray",
+      "name": "Cá Đuối Đỏ",
+      "slug": "red-stingray",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-snowflake-moray",
+      "name": "Cá Lịch Hoa To",
+      "slug": "snowflake-moray",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-brown-marbled-grouper",
+      "name": "Cá Mú Cọp",
+      "slug": "brown-marbled-grouper",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-orangeside-triggerfish",
+      "name": "Cá Bò Sườn Vàng",
+      "slug": "orangeside-triggerfish",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-leopard-flounder",
+      "name": "Cá Bơn Báo",
+      "slug": "leopard-flounder",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-peacock-sole",
+      "name": "Cá Lưỡi Trâu Hoa Báo",
+      "slug": "peacock-sole",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-bluespotted-ribbontail-ray",
+      "name": "Cá Đuối Đốm Xanh",
+      "slug": "bluespotted-ribbontail-ray",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-peacock-flounder",
+      "name": "Cá Bơn Công",
+      "slug": "peacock-flounder",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-sardine",
+      "name": "Cá Mòi",
+      "slug": "sardine",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-anchovy",
+      "name": "Cá Cơm",
+      "slug": "anchovy",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-yellowfin-tuna",
+      "name": "Cá Ngừ Vây Vàng",
+      "slug": "yellowfin-tuna",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-giant-bluefin-tuna",
+      "name": "Cá Ngừ Vây Xanh",
+      "slug": "giant-bluefin-tuna",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-cod",
+      "name": "Cá Tuyết",
+      "slug": "cod",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-golden-pinecone-fish",
+      "name": "Cá Quả Thông Vàng",
+      "slug": "golden-pinecone-fish",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-spiny-hatchetfish",
+      "name": "Cá Ánh Nến",
+      "slug": "spiny-hatchetfish",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-smallscale-toothfish",
+      "name": "Cá Răng Chó Vảy Nhỏ",
+      "slug": "smallscale-toothfish",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-longtail-butterfly-ray",
+      "name": "Cá Đuối Bướm Đuôi Hoa",
+      "slug": "longtail-butterfly-ray",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-leopard-whipray",
+      "name": "Cá Đuối Da Báo",
+      "slug": "leopard-whipray",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-whiptail-stingray",
+      "name": "Cá Đuối Đuôi Roi",
+      "slug": "whiptail-stingray",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-ocean-sunfish",
+      "name": "Cá Thái Dương",
+      "slug": "ocean-sunfish",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-round-ribbontail-ray",
+      "name": "Cá Đuối Đốm Đen",
+      "slug": "round-ribbontail-ray",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-sheepshead-wrasse",
+      "name": "Cá Bàng Chài Đầu Cừu",
+      "slug": "sheepshead-wrasse",
+      "type": "fish",
+      "category": "Fish"
+    },
+    {
+      "id": "c-hummingbird-hawkmoth",
+      "name": "Bướm Chim Ruồi",
+      "slug": "hummingbird-hawkmoth",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "Day",
+      "price": 159
+    },
+    {
+      "id": "c-morgans-sphinx-moth",
+      "name": "Ngài Diều Hâu",
+      "slug": "morgans-sphinx-moth",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 16
+    },
+    {
+      "id": "c-spider-wasp",
+      "name": "Ong Nhện",
+      "slug": "spider-wasp",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 37
+    },
+    {
+      "id": "c-woolly-aphid",
+      "name": "Rệp Len Tuyết",
+      "slug": "woolly-aphid",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 12
+    },
+    {
+      "id": "c-squeaking-silkmoth",
+      "name": "Ngài Nhật Lụa",
+      "slug": "squeaking-silkmoth",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 35
+    },
+    {
+      "id": "c-red-necked-longhorn-beetle",
+      "name": "Bọ Xén Tóc Cổ Đỏ",
+      "slug": "red-necked-longhorn-beetle",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 16
+    },
+    {
+      "id": "c-common-red-stag-beetle",
+      "name": "Bọ Kẹp Kìm Đỏ Hai Đốm",
+      "slug": "common-red-stag-beetle",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 37
+    },
+    {
+      "id": "c-giant-flower-beetle",
+      "name": "Bọ Hung Hoa",
+      "slug": "giant-flower-beetle",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 38
+    },
+    {
+      "id": "c-ghostly-silkmoth",
+      "name": "Ngài Ma",
+      "slug": "ghostly-silkmoth",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "Night",
+      "price": 37
+    },
+    {
+      "id": "c-savagei-stag-beetle",
+      "name": "Bọ Cánh Cứng Savagei",
+      "slug": "savagei-stag-beetle",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 169
+    },
+    {
+      "id": "c-golden-emperor-moth",
+      "name": "Ngài Báo Vàng",
+      "slug": "golden-emperor-moth",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 35
+    },
+    {
+      "id": "c-common-tiger",
+      "name": "Bướm Hổ Vằn",
+      "slug": "common-tiger",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 16
+    },
+    {
+      "id": "c-five-bar-swordtail",
+      "name": "Bướm Phượng Cánh Kiếm",
+      "slug": "five-bar-swordtail",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 33
+    },
+    {
+      "id": "c-crimson-tip",
+      "name": "Bướm Đầu Cánh Đỏ",
+      "slug": "crimson-tip",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 16
+    },
+    {
+      "id": "c-azure-metallic-hedge-blue",
+      "name": "Bướm Xanh Thiên Thanh",
+      "slug": "azure-metallic-hedge-blue",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 37
+    },
+    {
+      "id": "c-common-bluebottle",
+      "name": "Bướm Phượng Xanh",
+      "slug": "common-bluebottle",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 35
+    },
+    {
+      "id": "c-aurora-swallowtail",
+      "name": "Bướm Phượng Cực Quang",
+      "slug": "aurora-swallowtail",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 180
+    },
+    {
+      "id": "c-constable-butterfly",
+      "name": "Bướm Điện",
+      "slug": "constable-butterfly",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 122
+    },
+    {
+      "id": "c-jade-baron",
+      "name": "Bướm Ngọc Baron",
+      "slug": "jade-baron",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "Day",
+      "price": 133
+    },
+    {
+      "id": "c-redbase-jezebel",
+      "name": "Bướm Loang Báo Hỷ",
+      "slug": "redbase-jezebel",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 13
+    },
+    {
+      "id": "c-sixbar-swordtail",
+      "name": "Bướm Kiếm Thăng Thiên",
+      "slug": "sixbar-swordtail",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 18
+    },
+    {
+      "id": "c-empress-butterfly",
+      "name": "Bướm Nữ Hoàng",
+      "slug": "empress-butterfly",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 180
+    },
+    {
+      "id": "c-helena-morpho",
+      "name": "Bướm Morpho Xanh",
+      "slug": "helena-morpho",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 185
+    },
+    {
+      "id": "c-red-false-acraea",
+      "name": "Bướm Giả Ngọc Hiếm Đỏ",
+      "slug": "red-false-acraea",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 45
+    },
+    {
+      "id": "c-owl-butterfly",
+      "name": "Bướm Cú",
+      "slug": "owl-butterfly",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "Night",
+      "price": 164
+    },
+    {
+      "id": "c-small-tortoiseshell",
+      "name": "Bướm Tầm Ma",
+      "slug": "small-tortoiseshell",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "Day",
+      "price": 17
+    },
+    {
+      "id": "c-pale-grass-blue",
+      "name": "Bướm Xanh Cỏ Nhạt",
+      "slug": "pale-grass-blue",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 12
+    },
+    {
+      "id": "c-great-purple-hairstreak",
+      "name": "Bướm Xanh Lục Bảo",
+      "slug": "great-purple-hairstreak",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 180
+    },
+    {
+      "id": "c-blue-riverdamselfly",
+      "name": "Chuồn Chuồn Kim Xanh",
+      "slug": "blue-riverdamselfly",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "Night",
+      "price": 37
+    },
+    {
+      "id": "c-common-flangetail",
+      "name": "Chuồn Chuồn Hổ Bá Vương",
+      "slug": "common-flangetail",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 41
+    },
+    {
+      "id": "c-giant-helicopter-damselfly",
+      "name": "Chuồn Chuồn Kim Khổng Lồ",
+      "slug": "giant-helicopter-damselfly",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 16
+    },
+    {
+      "id": "c-firefly",
+      "name": "Đom Đóm",
+      "slug": "firefly",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "Night",
+      "price": 16
+    },
+    {
+      "id": "c-snowy-window-firefly",
+      "name": "Đom Đóm Tuyết Sừng Cưa",
+      "slug": "snowy-window-firefly",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 42
+    },
+    {
+      "id": "c-stinky-giant-mountain-ant",
+      "name": "Kiến Núi Hôi",
+      "slug": "stinky-giant-mountain-ant",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 199
+    },
+    {
+      "id": "c-giant-hornet",
+      "name": "Ong Vò Vẽ",
+      "slug": "giant-hornet",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 13
+    },
+    {
+      "id": "c-kabuto-beetle",
+      "name": "Bọ Kabuto",
+      "slug": "kabuto-beetle",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 36
+    },
+    {
+      "id": "c-oleander-hawk-moth",
+      "name": "Ngài Trúc Đào",
+      "slug": "oleander-hawk-moth",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "Night",
+      "price": 34
+    },
+    {
+      "id": "c-silk-moth",
+      "name": "Ngài Tằm",
+      "slug": "silk-moth",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "Night",
+      "price": 14
+    },
+    {
+      "id": "c-unicolored-scarab-beetle",
+      "name": "Bọ Cánh Cứng Hoa Xanh",
+      "slug": "unicolored-scarab-beetle",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 16
+    },
+    {
+      "id": "c-indigo-beetle",
+      "name": "Bọ Cánh Cứng Chàm",
+      "slug": "indigo-beetle",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 12
+    },
+    {
+      "id": "c-elephant-hawk-moth",
+      "name": "Ngài Diều Hâu Voi",
+      "slug": "elephant-hawk-moth",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "Night",
+      "price": 33
+    },
+    {
+      "id": "c-milu-stag-beetle",
+      "name": "Bọ Cánh Cứng Sừng Hươu",
+      "slug": "milu-stag-beetle",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 40
+    },
+    {
+      "id": "c-jewel-beetle",
+      "name": "Bọ Cánh Cứng Ánh Kim",
+      "slug": "jewel-beetle",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 35
+    },
+    {
+      "id": "c-moon-moth",
+      "name": "Ngài Đuôi Dài",
+      "slug": "moon-moth",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "Night",
+      "price": 153
+    },
+    {
+      "id": "c-veil-hook-moth",
+      "name": "Ngài Móc Màn",
+      "slug": "veil-hook-moth",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "Night",
+      "price": 146
+    },
+    {
+      "id": "c-green-flat-horned-leaf-beetle",
+      "name": "Bọ Cánh Cứng Ăn Lá Xanh",
+      "slug": "green-flat-horned-leaf-beetle",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 42
+    },
+    {
+      "id": "c-metallic-wood-boring-beetle",
+      "name": "Bọ Cánh Cứng Kim Loại",
+      "slug": "metallic-wood-boring-beetle",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 38
+    },
+    {
+      "id": "c-goliath-beetle",
+      "name": "Bọ Cánh Cứng Goliath",
+      "slug": "goliath-beetle",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 44
+    },
+    {
+      "id": "c-green-tortoise-beetle",
+      "name": "Bọ Rùa Đồng Tiền Xanh",
+      "slug": "green-tortoise-beetle",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 37
+    },
+    {
+      "id": "c-satin-moth",
+      "name": "Ngài Satin",
+      "slug": "satin-moth",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 37
+    },
+    {
+      "id": "c-rosalia-longhorn-beetle",
+      "name": "Bọ Xén Tóc Xanh",
+      "slug": "rosalia-longhorn-beetle",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 194
+    },
+    {
+      "id": "c-gold-spotted-flower-chafer",
+      "name": "Bọ Hung Đốm Vàng",
+      "slug": "gold-spotted-flower-chafer",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 37
+    },
+    {
+      "id": "c-rimmed-window-firefly",
+      "name": "Đom Đóm Cửa Sổ Viền Cam",
+      "slug": "rimmed-window-firefly",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "Night",
+      "price": 36
+    },
+    {
+      "id": "c-honey-bee",
+      "name": "Ong Mật",
+      "slug": "honey-bee",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "Day",
+      "price": 36
+    },
+    {
+      "id": "c-cape-honey-bee",
+      "name": "Ong Mật Cape",
+      "slug": "cape-honey-bee",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 17
+    },
+    {
+      "id": "c-bumblebee",
+      "name": "Ong Nghệ",
+      "slug": "bumblebee",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "Day",
+      "price": 38
+    },
+    {
+      "id": "c-dark-bee",
+      "name": "Ong Đen",
+      "slug": "dark-bee",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 16
+    },
+    {
+      "id": "c-blushing-snail",
+      "name": "Ốc Núi Xanh",
+      "slug": "blushing-snail",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 37
+    },
+    {
+      "id": "c-yellow-headed-yellowjacket",
+      "name": "Ong Bắp Cày Vàng",
+      "slug": "yellow-headed-yellowjacket",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 38
+    },
+    {
+      "id": "c-coffee-clearwing-moth",
+      "name": "Ngài Cánh Trong Cà Phê",
+      "slug": "coffee-clearwing-moth",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "Day",
+      "price": 45
+    },
+    {
+      "id": "c-green-banded-urania",
+      "name": "Ngài Mặt Trăng",
+      "slug": "green-banded-urania",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "Day",
+      "price": 36
+    },
+    {
+      "id": "c-sunset-moth",
+      "name": "Ngài Mặt Trời",
+      "slug": "sunset-moth",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "Day",
+      "price": 32
+    },
+    {
+      "id": "c-common-mapwing",
+      "name": "Bướm Cánh Lưới Bản Đồ",
+      "slug": "common-mapwing",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 37
+    },
+    {
+      "id": "c-common-yellow-swallowtail",
+      "name": "Bướm Phượng Cựu Thế Giới",
+      "slug": "common-yellow-swallowtail",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 16
+    },
+    {
+      "id": "c-mantis",
+      "name": "Bọ Ngựa",
+      "slug": "mantis",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 18
+    },
+    {
+      "id": "c-orchid-mantis",
+      "name": "Bọ Ngựa Phong Lan",
+      "slug": "orchid-mantis",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 194
+    },
+    {
+      "id": "c-spotless-ladybug",
+      "name": "Bọ Rùa Đỏ Rực",
+      "slug": "spotless-ladybug",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 38
+    },
+    {
+      "id": "c-corrugated-leaf-beetle",
+      "name": "Bọ Cánh Cứng Lá Gân",
+      "slug": "corrugated-leaf-beetle",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 35
+    },
+    {
+      "id": "c-white-scarab-beetle",
+      "name": "Bọ Hung Trắng",
+      "slug": "white-scarab-beetle",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 20
+    },
+    {
+      "id": "c-six-spot-ground-beetle",
+      "name": "Bọ Cánh Cứng Đất Sáu Chấm",
+      "slug": "six-spot-ground-beetle",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 16
+    },
+    {
+      "id": "c-dung-beetle",
+      "name": "Bọ Hung",
+      "slug": "dung-beetle",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "Day",
+      "price": 16
+    },
+    {
+      "id": "c-ground-beetle",
+      "name": "Bọ Cánh Cứng Đất",
+      "slug": "ground-beetle",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 15
+    },
+    {
+      "id": "c-forest-caterpillar-hunter",
+      "name": "Bọ Cánh Cứng Săn Sâu Bướm",
+      "slug": "forest-caterpillar-hunter",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 178
+    },
+    {
+      "id": "c-white-lipped-snail",
+      "name": "Ốc Sọc Vườn",
+      "slug": "white-lipped-snail",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 12
+    },
+    {
+      "id": "c-bombardier-beetle",
+      "name": "Bọ Cánh Cứng Thả Bom",
+      "slug": "bombardier-beetle",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 37
+    },
+    {
+      "id": "c-metallic-comb-clawed-beetle",
+      "name": "Bọ Ánh Kim Tím",
+      "slug": "metallic-comb-clawed-beetle",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 180
+    },
+    {
+      "id": "c-dark-stag-beetle",
+      "name": "Bọ Sừng Hươu To",
+      "slug": "dark-stag-beetle",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 16
+    },
+    {
+      "id": "c-guava-skipper",
+      "name": "Bướm Đốm Sao",
+      "slug": "guava-skipper",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 184
+    },
+    {
+      "id": "c-leopard-gecko",
+      "name": "Thằn Lằn Da Báo",
+      "slug": "leopard-gecko",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 182
+    },
+    {
+      "id": "c-honeypot-ant",
+      "name": "Kiến Mật",
+      "slug": "honeypot-ant",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 16
+    },
+    {
+      "id": "c-harvester-ant",
+      "name": "Kiến Thợ Gặt",
+      "slug": "harvester-ant",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 14
+    },
+    {
+      "id": "c-odorous-house-ant",
+      "name": "Kiến Hôi",
+      "slug": "odorous-house-ant",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 37
+    },
+    {
+      "id": "c-army-ant",
+      "name": "Kiến Quân Đội",
+      "slug": "army-ant",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 32
+    },
+    {
+      "id": "c-giant-land-snail",
+      "name": "Ốc Sên Bạch Ngọc",
+      "slug": "giant-land-snail",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 13
+    },
+    {
+      "id": "c-crimson-marsh-glider",
+      "name": "Chuồn Chuồn Bình Minh",
+      "slug": "crimson-marsh-glider",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 33
+    },
+    {
+      "id": "c-butterfly-dragonfly",
+      "name": "Chuồn Chuồn Bướm",
+      "slug": "butterfly-dragonfly",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 42
+    },
+    {
+      "id": "c-wandering-glider",
+      "name": "Chuồn Chuồn Ngô",
+      "slug": "wandering-glider",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 16
+    },
+    {
+      "id": "c-banded-skimmer",
+      "name": "Chuồn Chuồn Đai Ngọc",
+      "slug": "banded-skimmer",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "Day",
+      "price": 39
+    },
+    {
+      "id": "c-scarlet-skimmer",
+      "name": "Chuồn Chuồn Ớt",
+      "slug": "scarlet-skimmer",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 16
+    },
+    {
+      "id": "c-blue-dasher",
+      "name": "Chuồn Chuồn Trán Xanh",
+      "slug": "blue-dasher",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 36
+    },
+    {
+      "id": "c-jupiter-isopod",
+      "name": "Bọ Mộc",
+      "slug": "jupiter-isopod",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 37
+    },
+    {
+      "id": "c-clown-isopod",
+      "name": "Bọ Hề",
+      "slug": "clown-isopod",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 33
+    },
+    {
+      "id": "c-yeti-isopod",
+      "name": "Bọ Chân Đều Yeti",
+      "slug": "yeti-isopod",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 41
+    },
+    {
+      "id": "c-candy-red-pill-millipede",
+      "name": "Bọ Kẹo Ngọt",
+      "slug": "candy-red-pill-millipede",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 157
+    },
+    {
+      "id": "c-black-chafer-beetle",
+      "name": "Bù Rầy Đen",
+      "slug": "black-chafer-beetle",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 18
+    },
+    {
+      "id": "c-blizzard-leopard-gecko",
+      "name": "Thằn Lằn Da Báo Bão Tuyết",
+      "slug": "blizzard-leopard-gecko",
+      "type": "bugs",
+      "category": "Insect",
+      "time": "All day",
+      "price": 180
+    },
+    {
+      "id": "c-pea-pebble-crab",
+      "name": "Cua Đậu",
+      "slug": "pea-pebble-crab",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 60
+    },
+    {
+      "id": "c-true-lobster",
+      "name": "Tôm Hùm Càng Rồng",
+      "slug": "true-lobster",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 60
+    },
+    {
+      "id": "c-ornate-rock-lobster",
+      "name": "Tôm Hùm Bông",
+      "slug": "ornate-rock-lobster",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 277
+    },
+    {
+      "id": "c-hermit-crab",
+      "name": "Ốc Mượn Hồn",
+      "slug": "hermit-crab",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 25
+    },
+    {
+      "id": "c-sea-urchin",
+      "name": "Nhum Biển",
+      "slug": "sea-urchin",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 24
+    },
+    {
+      "id": "c-red-egg-crab",
+      "name": "Cua Trứng Đỏ",
+      "slug": "red-egg-crab",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 26
+    },
+    {
+      "id": "c-heart-cockle",
+      "name": "Sò Trái Tim",
+      "slug": "heart-cockle",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 64
+    },
+    {
+      "id": "c-flat-rock-crab",
+      "name": "Cua Đá Dẹt",
+      "slug": "flat-rock-crab",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "Day",
+      "price": 60
+    },
+    {
+      "id": "c-tuxedo-sea-urchin",
+      "name": "Nhum Biển Tuxedo",
+      "slug": "tuxedo-sea-urchin",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "Night",
+      "price": 58
+    },
+    {
+      "id": "c-mantis-shrimp",
+      "name": "Tôm Tít",
+      "slug": "mantis-shrimp",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "Night",
+      "price": 25
+    },
+    {
+      "id": "c-green-sea-urchin",
+      "name": "Nhum Biển Xanh",
+      "slug": "green-sea-urchin",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "Night",
+      "price": 60
+    },
+    {
+      "id": "c-painted-lobster",
+      "name": "Tôm Hùm Sen",
+      "slug": "painted-lobster",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 220
+    },
+    {
+      "id": "c-pearl-oyster",
+      "name": "Trai Ngọc",
+      "slug": "pearl-oyster",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 25
+    },
+    {
+      "id": "c-fire-urchin",
+      "name": "Nhum Biển Lửa",
+      "slug": "fire-urchin",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "Day",
+      "price": 214
+    },
+    {
+      "id": "c-multicolored-spiny-oyster",
+      "name": "Sò Gai Khổng Lồ",
+      "slug": "multicolored-spiny-oyster",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 225
+    },
+    {
+      "id": "c-moon-crab",
+      "name": "Cua Mặt Trăng",
+      "slug": "moon-crab",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 22
+    },
+    {
+      "id": "c-striped-hermit-crab",
+      "name": "Ốc Mượn Hồn Sọc",
+      "slug": "striped-hermit-crab",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 61
+    },
+    {
+      "id": "c-six-rayed-star",
+      "name": "Sao Biển Sáu Cánh",
+      "slug": "six-rayed-star",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 56
+    },
+    {
+      "id": "c-rainbow-mantis-shrimp",
+      "name": "Tôm Bọ Ngựa Cầu Vồng",
+      "slug": "rainbow-mantis-shrimp",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 217
+    },
+    {
+      "id": "c-black-crab",
+      "name": "Cua Bùn",
+      "slug": "black-crab",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 20
+    },
+    {
+      "id": "c-cushion-star",
+      "name": "Sao Biển Gối",
+      "slug": "cushion-star",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 23
+    },
+    {
+      "id": "c-thorny-oyster",
+      "name": "Sò Hamburger",
+      "slug": "thorny-oyster",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 220
+    },
+    {
+      "id": "c-sally-lightfoot-crab",
+      "name": "Cua Đá Đỏ",
+      "slug": "sally-lightfoot-crab",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 69
+    },
+    {
+      "id": "c-purple-scallop",
+      "name": "Sò Điệp Tím",
+      "slug": "purple-scallop",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 60
+    },
+    {
+      "id": "c-ribbed-cockle",
+      "name": "Sò Sọc Nữ Thần",
+      "slug": "ribbed-cockle",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "Night",
+      "price": 194
+    },
+    {
+      "id": "c-zebra-mantis-shrimp",
+      "name": "Tôm Tít Vằn",
+      "slug": "zebra-mantis-shrimp",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 203
+    },
+    {
+      "id": "c-flat-clawed-hermit-crab",
+      "name": "Ốc Mượn Hồn Chân Dẹt",
+      "slug": "flat-clawed-hermit-crab",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 60
+    },
+    {
+      "id": "c-morning-sun-star",
+      "name": "Sao Biển Mặt Trời",
+      "slug": "morning-sun-star",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "Day",
+      "price": 60
+    },
+    {
+      "id": "c-scalloped-spiny-lobster",
+      "name": "Tôm Hùm Vân Sóng",
+      "slug": "scalloped-spiny-lobster",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 29
+    },
+    {
+      "id": "c-pronghorn-spiny-lobster",
+      "name": "Tôm Hùm Ghì",
+      "slug": "pronghorn-spiny-lobster",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "Night",
+      "price": 213
+    },
+    {
+      "id": "c-fiddler-crab",
+      "name": "Còng",
+      "slug": "fiddler-crab",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "Day",
+      "price": 224
+    },
+    {
+      "id": "c-flower-crab",
+      "name": "Ghẹ Xanh",
+      "slug": "flower-crab",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 28
+    },
+    {
+      "id": "c-peacock-mantis-shrimp",
+      "name": "Tôm Bọ Ngựa Công",
+      "slug": "peacock-mantis-shrimp",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "Night",
+      "price": 171
+    },
+    {
+      "id": "c-disk-abalone",
+      "name": "Bào Ngư",
+      "slug": "disk-abalone",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "Day",
+      "price": 24
+    },
+    {
+      "id": "c-sea-cactus",
+      "name": "Xương Rồng Biển",
+      "slug": "sea-cactus",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 52
+    },
+    {
+      "id": "c-bubble-tip-anemone",
+      "name": "Hải Quỳ Bong Bóng",
+      "slug": "bubble-tip-anemone",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "Day",
+      "price": 25
+    },
+    {
+      "id": "c-electric-blue-hermit-crab",
+      "name": "Ốc Mượn Hồn Xanh Điện",
+      "slug": "electric-blue-hermit-crab",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 60
+    },
+    {
+      "id": "c-royal-cloak-scallop",
+      "name": "Sò Điệp Sơn Dầu",
+      "slug": "royal-cloak-scallop",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 65
+    },
+    {
+      "id": "c-melo-melo",
+      "name": "Ốc Giác",
+      "slug": "melo-melo",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 220
+    },
+    {
+      "id": "c-blue-crab",
+      "name": "Cua Càng Xanh",
+      "slug": "blue-crab",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "Night",
+      "price": 23
+    },
+    {
+      "id": "c-sea-pineapple",
+      "name": "Dứa Biển",
+      "slug": "sea-pineapple",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "Day",
+      "price": 25
+    },
+    {
+      "id": "c-blue-lobster",
+      "name": "Tôm Hùm Xanh",
+      "slug": "blue-lobster",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "Night",
+      "price": 60
+    },
+    {
+      "id": "c-razor-clam",
+      "name": "Ốc Móng Tay",
+      "slug": "razor-clam",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 25
+    },
+    {
+      "id": "c-sand-striker",
+      "name": "Sâu Bobbit",
+      "slug": "sand-striker",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "Night",
+      "price": 191
+    },
+    {
+      "id": "c-golden-mantis-shrimp",
+      "name": "Tôm Tít Vàng",
+      "slug": "golden-mantis-shrimp",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "Day",
+      "price": 60
+    },
+    {
+      "id": "c-skeleton-panda-sea-squirt",
+      "name": "Hải Tiêu Gấu Trúc Xương",
+      "slug": "skeleton-panda-sea-squirt",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 220
+    },
+    {
+      "id": "c-three-spot-swimming-crab",
+      "name": "Ghẹ Ba Chấm",
+      "slug": "three-spot-swimming-crab",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "Day",
+      "price": 60
+    },
+    {
+      "id": "c-brown-crab",
+      "name": "Cua Hoàng Đạo",
+      "slug": "brown-crab",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 60
+    },
+    {
+      "id": "c-red-spiny-lobster",
+      "name": "Tôm Hùm Gai Đỏ",
+      "slug": "red-spiny-lobster",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 220
+    },
+    {
+      "id": "c-green-rock-lobster",
+      "name": "Tôm Hùm Đá",
+      "slug": "green-rock-lobster",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 197
+    },
+    {
+      "id": "c-argus-spiny-lobster",
+      "name": "Tôm Hùm Gai",
+      "slug": "argus-spiny-lobster",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 228
+    },
+    {
+      "id": "c-milky-fiddler-crab",
+      "name": "Còng Trắng",
+      "slug": "milky-fiddler-crab",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 58
+    },
+    {
+      "id": "c-spear-lobster",
+      "name": "Tôm Hùm Kiếm",
+      "slug": "spear-lobster",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 60
+    },
+    {
+      "id": "c-keeltail-mantis-shrimp",
+      "name": "Tôm Tít Đuôi Sống Kiếm",
+      "slug": "keeltail-mantis-shrimp",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "Night",
+      "price": 65
+    },
+    {
+      "id": "c-calling-fiddler-crab",
+      "name": "Dã Tràng Xấu Xí",
+      "slug": "calling-fiddler-crab",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 25
+    },
+    {
+      "id": "c-stained-collector-urchin",
+      "name": "Nhum Biển Đốm",
+      "slug": "stained-collector-urchin",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 21
+    },
+    {
+      "id": "c-green-abalone",
+      "name": "Bào Ngư Hoàng Kim",
+      "slug": "green-abalone",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 68
+    },
+    {
+      "id": "c-red-swimming-crab",
+      "name": "Ghẹ Nhung",
+      "slug": "red-swimming-crab",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 60
+    },
+    {
+      "id": "c-calico-box-crab",
+      "name": "Cua Cúm Núm",
+      "slug": "calico-box-crab",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 60
+    },
+    {
+      "id": "c-regal-thorny-oyster",
+      "name": "Hàu Gai",
+      "slug": "regal-thorny-oyster",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 60
+    },
+    {
+      "id": "c-round-bald-crab",
+      "name": "Cua Đầu Hói Béo Ú",
+      "slug": "round-bald-crab",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 198
+    },
+    {
+      "id": "c-tuberculate-pebble-crab",
+      "name": "Cua Đá Sần Sùi",
+      "slug": "tuberculate-pebble-crab",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 25
+    },
+    {
+      "id": "c-tiger-prawn",
+      "name": "Tôm Sú Vằn",
+      "slug": "tiger-prawn",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 22
+    },
+    {
+      "id": "c-crystal-crab",
+      "name": "Cua Pha Lê",
+      "slug": "crystal-crab",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 68
+    },
+    {
+      "id": "c-langoustine",
+      "name": "Tôm Càng Biển",
+      "slug": "langoustine",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 60
+    },
+    {
+      "id": "c-whiteleg-shrimp",
+      "name": "Tôm Thẻ Chân Trắng",
+      "slug": "whiteleg-shrimp",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 25
+    },
+    {
+      "id": "c-skunk-cleaner-shrimp",
+      "name": "Tôm Bác Sĩ",
+      "slug": "skunk-cleaner-shrimp",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 59
+    },
+    {
+      "id": "c-red-spotted-porcelain-crab",
+      "name": "Cua Sứ Hải Quỳ",
+      "slug": "red-spotted-porcelain-crab",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 203
+    },
+    {
+      "id": "c-striped-bumblebee-shrimp",
+      "name": "Tôm Sọc Bumblebee",
+      "slug": "striped-bumblebee-shrimp",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "Day",
+      "price": 51
+    },
+    {
+      "id": "c-candy-striped-shrimp",
+      "name": "Tôm Sọc Kẹo",
+      "slug": "candy-striped-shrimp",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 57
+    },
+    {
+      "id": "c-banded-coral-shrimp",
+      "name": "Tôm San Hô Sọc",
+      "slug": "banded-coral-shrimp",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 60
+    },
+    {
+      "id": "c-magnificent-anemone-shrimp",
+      "name": "Tôm Cộng Sinh Hải Quỳ",
+      "slug": "magnificent-anemone-shrimp",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "Day",
+      "price": 60
+    },
+    {
+      "id": "c-hingebeak-shrimp",
+      "name": "Tôm Lạc Đà",
+      "slug": "hingebeak-shrimp",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 70
+    },
+    {
+      "id": "c-purple-reef-lobster",
+      "name": "Tôm Hùm Rạn San Hô Tím",
+      "slug": "purple-reef-lobster",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 173
+    },
+    {
+      "id": "c-strawberry-crab",
+      "name": "Cua Dâu Tây",
+      "slug": "strawberry-crab",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "Night",
+      "price": 59
+    },
+    {
+      "id": "c-neptune-lobster",
+      "name": "Tôm Hùm Neptune",
+      "slug": "neptune-lobster",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 263
+    },
+    {
+      "id": "c-spiny-blind-lobster",
+      "name": "Tôm Mù Gai Biển",
+      "slug": "spiny-blind-lobster",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 220
+    },
+    {
+      "id": "c-deep-sea-coral-crab",
+      "name": "Cua San Hô Biển Sâu",
+      "slug": "deep-sea-coral-crab",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "Night",
+      "price": 250
+    },
+    {
+      "id": "c-pink-spiny-lobster",
+      "name": "Tôm Hùm Gai Hồng",
+      "slug": "pink-spiny-lobster",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 51
+    },
+    {
+      "id": "c-angel-red-shrimp",
+      "name": "Tôm Đỏ Argentina",
+      "slug": "angel-red-shrimp",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 68
+    },
+    {
+      "id": "c-deep-sea-clawed-lobster",
+      "name": "Tôm Càng Biển Giả",
+      "slug": "deep-sea-clawed-lobster",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 59
+    },
+    {
+      "id": "c-giant-isopod",
+      "name": "Bọ Biển Khổng Lồ",
+      "slug": "giant-isopod",
+      "type": "shore-creatures",
+      "category": "Shore Creature",
+      "time": "All day",
+      "price": 222
+    }
+  ],
+  "recipes": [
+    {
+      "id": "r-carrot-meat-stew",
+      "name": "Thịt Hầm Cà Rốt",
+      "slug": "carrot-and-meat-stew",
+      "aliases": [
+        "Carrot & Meat Stew"
+      ],
+      "tier": "Simple",
+      "dishType": "Món Hầm",
+      "ingredients": "Cà Rốt (Đặc Biệt) + Thịt",
+      "station": "Nồi nấu",
+      "strength": 50,
+      "sell": 20,
+      "buff": "Chặt Phá Mạnh Tay I (40%)",
+      "unlock": "Đầu bếp cấp 4"
+    },
+    {
+      "id": "r-chilled-fruit-noodles",
+      "name": "Mì Trái Cây Mát Lạnh",
+      "slug": "chilled-fruit-noodles",
+      "aliases": [
+        "Chilled Fruit Noodles"
+      ],
+      "tier": "Simple",
+      "dishType": "Món Đơn Giản",
+      "ingredients": "Trái Cây + Lúa Mì (Đặc Biệt)",
+      "station": "Nồi nấu",
+      "strength": 60,
+      "sell": 20,
+      "buff": "Gieo Rắc Mạnh Mẽ I (40%)",
+      "unlock": "Đầu bếp cấp 4"
+    },
+    {
+      "id": "r-grilled-fish-veggies",
+      "name": "Cá Nướng Rau Củ",
+      "slug": "grilled-fish-and-veggies",
+      "aliases": [
+        "Grilled Fish & Veggies"
+      ],
+      "tier": "Simple",
+      "dishType": "Xiên Nướng",
+      "ingredients": "Cá Sông + Rau Củ",
+      "station": "Lò nướng",
+      "strength": 45,
+      "sell": 10,
+      "unlock": "Đầu bếp cấp 4"
+    },
+    {
+      "id": "r-country-style-congee",
+      "name": "Cháo Đồng Quê",
+      "slug": "country-style-congee",
+      "aliases": [
+        "Country-Style Congee"
+      ],
+      "tier": "Simple",
+      "dishType": "Món Đơn Giản",
+      "ingredients": "Rau Củ + Ngũ Cốc",
+      "station": "Nồi nấu"
+    },
+    {
+      "id": "r-crab-clam-stir-fry",
+      "name": "Cua Xào Sò",
+      "slug": "crab-and-clam-stir-fry",
+      "aliases": [
+        "Crab & Clam Stir-Fry"
+      ],
+      "tier": "Simple",
+      "dishType": "Món Xào",
+      "ingredients": "Cua + Sò Ốc",
+      "station": "Nồi nấu"
+    },
+    {
+      "id": "r-four-seasons-soup",
+      "name": "Canh Rau Quả Bốn Mùa",
+      "slug": "four-seasons-soup",
+      "aliases": [
+        "Four Seasons Soup"
+      ],
+      "tier": "Simple",
+      "dishType": "Canh Súp",
+      "ingredients": "Trái Cây (Đặc Biệt) + Rau Củ",
+      "station": "Nồi nấu"
+    },
+    {
+      "id": "r-fruity-seafood-laksa",
+      "name": "Hải Sản Laksa Trái Cây",
+      "slug": "fruity-seafood-laksa",
+      "aliases": [
+        "Fruity Seafood Laksa"
+      ],
+      "tier": "Simple",
+      "dishType": "Món Xào",
+      "ingredients": "Trái Cây + Hải Sản",
+      "station": "Nồi nấu"
+    },
+    {
+      "id": "r-grain-porridge",
+      "name": "Cháo Ngũ Cốc",
+      "slug": "grain-porridge",
+      "aliases": [
+        "Grain Porridge"
+      ],
+      "tier": "Simple",
+      "dishType": "Món Đơn Giản",
+      "ingredients": "2 Ngũ Cốc",
+      "station": "Nồi nấu"
+    },
+    {
+      "id": "r-mushroom-fish-broth",
+      "name": "Canh Cá Nấm",
+      "slug": "mushroom-and-fish-broth",
+      "aliases": [
+        "Mushroom & Fish Broth"
+      ],
+      "tier": "Simple",
+      "dishType": "Canh Súp",
+      "ingredients": "Nấm + Cá",
+      "station": "Nồi nấu"
+    },
+    {
+      "id": "r-mushroom-soup",
+      "name": "Canh Nấm",
+      "slug": "mushroom-soup",
+      "aliases": [
+        "Mushroom Soup"
+      ],
+      "tier": "Simple",
+      "dishType": "Canh Súp",
+      "ingredients": "2 Nấm",
+      "station": "Nồi nấu"
+    },
+    {
+      "id": "r-crystal-fish-rice",
+      "name": "Cơm Cá Sốt Pha Lê",
+      "slug": "crystal-fish-rice",
+      "aliases": [
+        "Crystal Fish Rice"
+      ],
+      "tier": "Signature",
+      "dishType": "Món Chủ Đạo",
+      "ingredients": "Cá Nước Ngọt (Đặc Biệt) + Lúa Gạo + Rau Củ",
+      "station": "Nồi nấu"
+    },
+    {
+      "id": "r-shrimp-fish-tempura",
+      "name": "Tempura Tôm Cá",
+      "slug": "shrimp-and-fish-tempura",
+      "aliases": [
+        "Shrimp & Fish Tempura"
+      ],
+      "tier": "Signature",
+      "dishType": "Đồ Chiên",
+      "ingredients": "Cá + Ngũ Cốc + Tôm (Đặc Biệt)",
+      "station": "Nồi nấu",
+      "strength": 80
+    },
+    {
+      "id": "r-spicy-salsa-wrap",
+      "name": "Bánh Cuộn Cay Sốt Salsa",
+      "slug": "spicy-salsa-wrap",
+      "aliases": [
+        "Spicy Salsa Wrap"
+      ],
+      "tier": "Signature",
+      "dishType": "Món Chủ Đạo",
+      "ingredients": "Ớt (Đặc Biệt) + Thịt + Ngũ Cốc",
+      "station": "Nồi nấu"
+    },
+    {
+      "id": "r-chakalaka-clam-chowder",
+      "name": "Súp Sò Ốc Shaka",
+      "slug": "chakalaka-clam-chowder",
+      "aliases": [
+        "Chakalaka Clam Chowder"
+      ],
+      "tier": "Signature",
+      "dishType": "Canh Súp",
+      "ingredients": "Ớt + Rau Củ + Sò Ốc (Đặc Biệt)",
+      "station": "Nồi nấu"
+    },
+    {
+      "id": "r-chromabloom-melon-tea",
+      "name": "Trà Dưa Lưới Sắc Hoa",
+      "slug": "chromabloom-melon-tea",
+      "aliases": [
+        "Chromabloom Melon Tea"
+      ],
+      "tier": "Signature",
+      "dishType": "Đồ Uống",
+      "ingredients": "2 Dưa Lưới + Hoa (Đặc Biệt)",
+      "station": "Nồi nấu"
+    },
+    {
+      "id": "r-hearty-mixed-stew",
+      "name": "Món Hầm Thập Cẩm",
+      "slug": "hearty-mixed-stew",
+      "aliases": [
+        "Hearty Mixed Stew"
+      ],
+      "tier": "Signature",
+      "dishType": "Món Xào",
+      "ingredients": "Nấm + Ngô (Đặc Biệt) + Rau Củ",
+      "station": "Nồi nấu"
+    },
+    {
+      "id": "r-urchin-shell-steamed-egg",
+      "name": "Trứng Hấp Nhum Biển Nồi Gai",
+      "slug": "urchin-shell-steamed-egg",
+      "aliases": [
+        "Urchin Shell Steamed Egg"
+      ],
+      "tier": "Signature",
+      "dishType": "Món Xào",
+      "ingredients": "Nhum Biển (Đặc Biệt) + Cua + Trứng",
+      "station": "Nồi nấu",
+      "strength": 70,
+      "sell": 20
+    },
+    {
+      "id": "r-spicy-lobster-soup",
+      "name": "Tôm Hùm Cay Vượt Biển",
+      "slug": "spicy-lobster-soup",
+      "aliases": [
+        "Spicy Lobster Soup"
+      ],
+      "tier": "Signature",
+      "dishType": "Món Hầm",
+      "ingredients": "Trái Cây + Ớt + Tôm Hùm (Đặc Biệt)",
+      "station": "Nồi nấu",
+      "strength": 90
+    },
+    {
+      "id": "r-rare-crab-spring-bamboo-broth",
+      "name": "Canh Cua Quý Hầm Măng",
+      "slug": "rare-crab-and-spring-bamboo-broth",
+      "aliases": [
+        "Rare Crab & Spring Bamboo Broth"
+      ],
+      "tier": "Signature",
+      "dishType": "Canh Súp",
+      "ingredients": "Cua (Đặc Biệt) + 2 Măng Tre",
+      "station": "Nồi nấu"
+    },
+    {
+      "id": "r-pitaya-berry-bowl",
+      "name": "Tô Trộn Quả Mọng",
+      "slug": "pitaya-berry-bowl",
+      "aliases": [
+        "Pitaya Berry Bowl"
+      ],
+      "tier": "Signature",
+      "dishType": "Tráng Miệng",
+      "ingredients": "Thanh Long + Việt Quất + Sữa",
+      "station": "Nồi nấu"
+    },
+    {
+      "id": "r-dreamy-fish-trio",
+      "name": "Cá Tam Tiên Vượt Biển Mộng Ảo",
+      "slug": "dreamy-fish-trio",
+      "aliases": [
+        "Dreamy Fish Trio"
+      ],
+      "tier": "Signature",
+      "dishType": "Đồ Chiên",
+      "ingredients": "Cá Biển (Cao Cấp) + Nấm + Cà Chua",
+      "station": "Nồi nấu"
+    },
+    {
+      "id": "r-dreamy-fresh-catch-sushi",
+      "name": "Sushi Cá Tươi Mộng Ảo",
+      "slug": "dreamy-fresh-catch-sushi",
+      "aliases": [
+        "Dreamy Fresh-Catch Sushi"
+      ],
+      "tier": "Banquet",
+      "dishType": "Món Đãi Khách",
+      "ingredients": "Cá (Cao Cấp) + 2 Lúa Gạo + Rau Củ",
+      "station": "Nồi nấu"
+    },
+    {
+      "id": "r-dreamy-cabbage-spring-rolls",
+      "name": "Chả Giò Bắp Cải Tiên Mộng Ảo",
+      "slug": "dreamy-cabbage-spring-rolls",
+      "aliases": [
+        "Dreamy Cabbage Spring Rolls"
+      ],
+      "tier": "Banquet",
+      "dishType": "Món Đãi Khách",
+      "ingredients": "2 Thịt + Rau Củ + Bắp Cải (Cao Cấp)",
+      "station": "Nồi nấu"
+    },
+    {
+      "id": "r-dreamy-chili-garlic-crab-pot",
+      "name": "Thố Thịt Cua Tỏi Ớt Mộng Ảo",
+      "slug": "dreamy-chili-garlic-crab-pot",
+      "aliases": [
+        "Dreamy Chili-Garlic Crab Pot"
+      ],
+      "tier": "Banquet",
+      "dishType": "Món Hầm",
+      "ingredients": "Tỏi + Ớt + Thịt + Cua (Cao Cấp)",
+      "station": "Nồi nấu",
+      "strength": 190,
+      "sell": 50,
+      "buff": "Bước Chân Nhẹ Nhàng III (100%)",
+      "unlock": "Đầu bếp cấp 8"
+    },
+    {
+      "id": "r-dreamy-tomato-noodle-soup",
+      "name": "Mì Súp Cà Chua Mộng Ảo",
+      "slug": "dreamy-tomato-noodle-soup",
+      "aliases": [
+        "Dreamy Tomato Noodle Soup"
+      ],
+      "tier": "Banquet",
+      "dishType": "Món Đãi Khách",
+      "ingredients": "Tỏi + Lúa Mì + Sữa + Cà Chua (Cao Cấp)",
+      "station": "Nồi nấu",
+      "strength": 190,
+      "sell": 50,
+      "buff": "Xới Đất Nhanh III (100%)",
+      "unlock": "Đầu bếp cấp 9"
+    },
+    {
+      "id": "r-dreamy-volcano-seafood-rice",
+      "name": "Cơm Xào Cay Tươi Mộng Ảo",
+      "slug": "dreamy-volcano-seafood-rice",
+      "aliases": [
+        "Dreamy Volcano Seafood Rice"
+      ],
+      "tier": "Banquet",
+      "dishType": "Món Đãi Khách",
+      "ingredients": "Hải Sản + Rau Củ + Lúa Gạo + Ớt (Cao Cấp)",
+      "station": "Nồi nấu",
+      "strength": 190,
+      "sell": 50,
+      "buff": "Gieo Rắc Mạnh Mẽ III (100%)",
+      "unlock": "Đầu bếp cấp 9"
+    },
+    {
+      "id": "r-bamboo-apple-slushie",
+      "name": "Đá Xay Táo Tre",
+      "slug": "bamboo-apple-slushie",
+      "aliases": [
+        "Bamboo Apple Slushie"
+      ],
+      "tier": "Secret",
+      "dishType": "Tráng Miệng",
+      "ingredients": "Măng Tre + Trái Cây (Đặc Biệt)",
+      "station": "Nồi nấu",
+      "note": "Yunguo dạy"
+    },
+    {
+      "id": "r-caterpillar-fungus-herbal-remedy",
+      "name": "Thang Dược Đông Trùng Hạ Thảo",
+      "slug": "caterpillar-fungus-herbal-remedy",
+      "aliases": [
+        "Caterpillar Fungus Herbal Remedy"
+      ],
+      "tier": "Secret",
+      "dishType": "Món Hầm",
+      "ingredients": "Nấm + Măng Tre + Rau Củ (Đặc Biệt)",
+      "note": "Dorjelang dạy"
+    },
+    {
+      "id": "r-campfire-grilled-fish",
+      "name": "Cá Nướng Lửa Trại",
+      "slug": "campfire-grilled-fish",
+      "aliases": [
+        "Campfire-Grilled Fish"
+      ],
+      "tier": "Secret",
+      "dishType": "Xiên Nướng",
+      "ingredients": "Cá (Đặc Biệt) + Cá",
+      "note": "Msafiri dạy"
+    },
+    {
+      "id": "r-carapulcra-stew",
+      "name": "Carapulcra Hầm",
+      "slug": "carapulcra-stew",
+      "aliases": [
+        "Carapulcra Stew"
+      ],
+      "tier": "Secret",
+      "dishType": "Món Hầm",
+      "ingredients": "Món Thịt (Đặc Biệt) + Ngũ Cốc",
+      "note": "Harpeno dạy"
+    },
+    {
+      "id": "r-bbq-meatshrooms",
+      "name": "Nấm Thịt Nướng BBQ",
+      "slug": "bbq-meatshrooms",
+      "aliases": [
+        "BBQ Meatshrooms"
+      ],
+      "tier": "Secret",
+      "dishType": "Đồ Chiên",
+      "ingredients": "Nấm + Hải Sản (Đặc Biệt)",
+      "note": "Rebella dạy"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "n-yunguo",
+      "name": "Yunguo",
+      "galaxy": "Hexia",
+      "birthday": "Sep 19",
+      "role": "Nông dân",
+      "animal": "Gấu trúc đỏ",
+      "loves": "Táo, Khúc tre, Đá Xay Táo Tre, Cơm Chiên Rau Củ Bà Nấu",
+      "likes": "Đồ trang trí nông trại, màu xanh lá, màu đỏ, tre, phân bón",
+      "dislikes": "Màu đen, đồ nhựa",
+      "meet": "Có sẵn từ ngày đầu",
+      "teaches": "Đá Xay Táo Tre"
+    },
+    {
+      "id": "n-isaki",
+      "name": "Isaki",
+      "galaxy": "Hexia",
+      "birthday": "Jul 22",
+      "role": "Huấn luyện viên đấu bọ",
+      "animal": "Chó Shiba Inu",
+      "loves": "Bọ Kabuto, Chuồng chó mộc mạc, Tượng Daikabutomaru vàng, Bánh Gạo Kabuto",
+      "likes": "Bọ cánh cứng, màu vàng, đồ gỗ, phong cách thể thao",
+      "dislikes": "Cá và hải sản, phong cách cổ điển",
+      "meet": "Hàng xóm thứ 2 nếu chọn Hexia; gặp ở chuyến đi Biển Sao nếu chọn Taffeh"
+    },
+    {
+      "id": "n-msafiri",
+      "name": "Msafiri",
+      "galaxy": "Taffeh",
+      "birthday": "Aug 8",
+      "role": "Hướng dẫn viên phiêu lưu",
+      "animal": "Báo tuyết hoặc linh miêu (các nguồn chưa thống nhất)",
+      "loves": "Chậu xương rồng hoa vàng, Đống rơm của người gặt, Thú bông mèo mướp thủ công",
+      "likes": "Màu nâu, sợi tự nhiên, món nướng",
+      "dislikes": "Bồn tắm, đồ uống",
+      "meet": "Hàng xóm thứ 2 nếu chọn Taffeh; gặp ở chuyến đi Biển Sao nếu chọn Hexia",
+      "teaches": "Cá Nướng Lửa Trại"
+    },
+    {
+      "id": "n-dorjelang",
+      "name": "Dorjelang",
+      "galaxy": "Hexia",
+      "birthday": "May 2",
+      "role": "Thợ làm mũ",
+      "animal": "Bò",
+      "loves": "Rương làm mũ của người chăn mây, Thang Dược Đông Trùng Hạ Thảo",
+      "likes": "Màu đỏ, màu cam, mũ, món nướng, sợi tự nhiên",
+      "dislikes": "Bọ cánh cứng, kim loại",
+      "meet": "Chuyến đi Biển Sao (Hexia H83), cần thân thiết cấp 3 và 1 chỗ trống",
+      "teaches": "Thang Dược Đông Trùng Hạ Thảo"
+    },
+    {
+      "id": "n-manna",
+      "name": "Manna",
+      "galaxy": "Hexia",
+      "birthday": "Feb 22",
+      "role": "Diễn viên hành động",
+      "animal": "Khỉ mũi hếch vàng",
+      "loves": "Chưa xác nhận",
+      "likes": "Màu đen, màu trắng, món có trái cây, dép lê",
+      "dislikes": "Món cay, thùng rác tái chế",
+      "meet": "Chuyến đi Biển Sao (Hexia H83), cần thân thiết cấp 3 và 1 chỗ trống"
+    },
+    {
+      "id": "n-harpeno",
+      "name": "Harpeno",
+      "galaxy": "Taffeh",
+      "birthday": "Dec 7",
+      "role": "Cảnh sát tuần tra Biển Sao",
+      "animal": "Đại bàng harpy",
+      "loves": "Đèn tín hiệu cảng, Trạm sạc xe điện, Carapulcra Hầm",
+      "likes": "Món hầm, đồ gỗ, kính mắt, nhiều màu",
+      "dislikes": "Máy tính xách tay, đồ thủy tinh",
+      "meet": "Chuyến đi Biển Sao (Taffeh T31), cần thân thiết cấp 3 và 1 chỗ trống",
+      "teaches": "Carapulcra Hầm"
+    },
+    {
+      "id": "n-tika",
+      "name": "Tika",
+      "galaxy": "Taffeh",
+      "birthday": "Aug 16",
+      "role": "Sinh viên nông nghiệp",
+      "animal": "Lạc đà alpaca",
+      "loves": "Bơ",
+      "likes": "Đồ trang trí nông trại, màu xanh lá, đồ gỗ, món có trái cây",
+      "dislikes": "Cỏ dại, đồ dùng học tập",
+      "meet": "Chuyến đi Biển Sao (Taffeh), cần thân thiết cấp 3 và 1 chỗ trống"
+    },
+    {
+      "id": "n-heyu",
+      "name": "Heyu",
+      "galaxy": "Hexia",
+      "birthday": "Feb 15",
+      "role": "Chủ nhà trọ suối nước nóng",
+      "animal": "Sếu đầu đỏ",
+      "loves": "Tượng sếu trường thọ, Bộ thư pháp, Bếp trà thong thả, Địa Tam Tiên",
+      "likes": "Màu trắng, màu đen, món tráng miệng",
+      "dislikes": "Cá và hải sản",
+      "meet": "Đến cùng mùa Tuyết rơi"
+    },
+    {
+      "id": "n-medowlyn",
+      "name": "Medowlyn",
+      "galaxy": "Norvanya",
+      "birthday": "Jul 5",
+      "role": "Nhà thiết kế thú bông",
+      "animal": "Cừu",
+      "loves": "Thú bông mây bông, Bánh Quy Đám Mây, Váy ngủ trăng say, Cỏ dại",
+      "likes": "Thú bông, màu xanh dương, màu trắng, hoa, váy",
+      "dislikes": "Kim loại, sinh vật bãi biển",
+      "meet": "Đến cùng mùa Tuyết rơi"
+    },
+    {
+      "id": "n-rebella",
+      "name": "Rebella",
+      "galaxy": "Norvanya",
+      "birthday": "Feb 9",
+      "role": "Thợ kim hoàn",
+      "animal": "Báo tuyết",
+      "loves": "Quặng Goldflux, Nấm Thịt Nướng BBQ",
+      "likes": "Màu xanh lá, xanh mòng két, đá, món thịt, tủ lạnh",
+      "dislikes": "Đồ nhựa, phong cách cổ điển, món chay",
+      "meet": "Đến cùng mùa Tuyết rơi",
+      "teaches": "Nấm Thịt Nướng BBQ"
+    },
+    {
+      "id": "n-mobai",
+      "name": "Mobai",
+      "galaxy": "Hành tinh nhà",
+      "birthday": "Feb 19",
+      "role": "Điều phối viên (NPC cố định)",
+      "animal": "Chó Komondor",
+      "meet": "Có sẵn; phụ trách nhà ở Loomi Co. và giấy phép"
+    },
+    {
+      "id": "n-elsasani",
+      "name": "Elsasani",
+      "galaxy": "Hành tinh nhà",
+      "role": "Tay đua Biển Sao (NPC cố định)",
+      "animal": "Thỏ hồng",
+      "meet": "Có sẵn; quản lý chuyến đi Biển Sao"
+    },
+    {
+      "id": "n-glenn",
+      "name": "Glenn",
+      "galaxy": "Hành tinh nhà",
+      "birthday": "May 1",
+      "role": "Chủ cửa hàng (NPC cố định)",
+      "animal": "Sóc",
+      "loves": "Cháo Đồng Quê, Súp cà chua mùa nắng",
+      "meet": "Có sẵn; cửa hàng Glenn's Goods"
+    },
+    {
+      "id": "n-mors",
+      "name": "Mors",
+      "galaxy": "Hành tinh nhà",
+      "birthday": "Dec 8",
+      "role": "Quản lý Bảo tàng Vạn Vật (NPC cố định)",
+      "animal": "Nhà sinh thái học",
+      "loves": "Cháo Hải Sản",
+      "meet": "Theo cốt truyện; tặng 35 loài để nhận Giftarium và Omni-Voucher"
+    },
+    {
+      "id": "n-trixie",
+      "name": "Trixie",
+      "galaxy": "Hành tinh nhà",
+      "role": "Điều phối sự kiện (NPC cố định)",
+      "animal": "Chim ác là cánh xanh",
+      "meet": "Theo cốt truyện"
+    }
+  ],
+  "legacyIds": {
+    "c0": "c-calico-koi",
+    "c1": "c-grass-carp",
+    "c2": "c-rainbow-trout",
+    "c3": "c-target-puffer",
+    "c4": "c-golden-puffer",
+    "c5": "c-mosquitofish",
+    "c6": "c-red-line-torpedo-barb",
+    "c7": "c-redmoon-snakehead",
+    "c8": "c-fire-eel",
+    "c9": "c-rose-danio",
+    "c10": "c-bluegill",
+    "c11": "c-black-carp",
+    "c12": "c-rice-fish",
+    "c13": "c-shadow-bass",
+    "c14": "c-white-cloud-minnow",
+    "c15": "c-taimen",
+    "c16": "c-kaluga",
+    "c17": "c-golden-rainbow-trout",
+    "c18": "c-sockeye-salmon",
+    "c19": "c-black-tilapia",
+    "c20": "c-red-tilapia",
+    "c21": "c-golden-wonder-killifish",
+    "c22": "c-phoenix-barb",
+    "c23": "c-giant-snakehead",
+    "c24": "c-sweetfish",
+    "c25": "c-piranha",
+    "c26": "c-neon-tetra",
+    "c27": "c-oscar",
+    "c28": "c-obscure-snakehead",
+    "c29": "c-blackfin-pearlfish",
+    "c30": "c-speckled-peacock-bass",
+    "c31": "c-ropefish",
+    "c32": "c-blue-neon-cichlid",
+    "c33": "c-orange-blotched-pacu",
+    "c34": "c-arapaima",
+    "c35": "c-zebrafish",
+    "c36": "c-noodlefish",
+    "c37": "c-silver-pacu",
+    "c38": "c-red-spotted-loach",
+    "c39": "c-eel-loach",
+    "c40": "c-yellow-dappled-koi",
+    "c41": "c-hooksnout-carp",
+    "c42": "c-light-s-bitterling",
+    "c43": "c-river-tonguesole",
+    "c44": "c-dwarf-snakehead",
+    "c45": "c-sharpbelly",
+    "c46": "c-river-trout",
+    "c47": "c-red-striped-perch",
+    "c48": "c-spined-loach",
+    "c49": "c-electric-yellow-cichlid",
+    "c50": "c-moonfish",
+    "c51": "c-blackspot-tuskfish",
+    "c52": "c-orangeback-fairy-wrasse",
+    "c53": "c-peppermint-angelfish",
+    "c54": "c-ornate-angelfish",
+    "c55": "c-seagrass-wrasse",
+    "c56": "c-bluefin-tuna",
+    "r0": "r-carrot-meat-stew",
+    "r1": "r-chilled-fruit-noodles",
+    "r2": "r-grilled-fish-veggies",
+    "r3": "r-country-style-congee",
+    "r4": "r-crab-clam-stir-fry",
+    "r5": "r-four-seasons-soup",
+    "r6": "r-fruity-seafood-laksa",
+    "r7": "r-grain-porridge",
+    "r8": "r-mushroom-fish-broth",
+    "r9": "r-mushroom-soup",
+    "r10": "r-crystal-fish-rice",
+    "r11": "r-shrimp-fish-tempura",
+    "r12": "r-spicy-salsa-wrap",
+    "r13": "r-chakalaka-clam-chowder",
+    "r14": "r-chromabloom-melon-tea",
+    "r15": "r-hearty-mixed-stew",
+    "r16": "r-urchin-shell-steamed-egg",
+    "r17": "r-spicy-lobster-soup",
+    "r18": "r-rare-crab-spring-bamboo-broth",
+    "r19": "r-pitaya-berry-bowl",
+    "r20": "r-dreamy-fish-trio",
+    "r21": "r-dreamy-fresh-catch-sushi",
+    "r22": "r-dreamy-cabbage-spring-rolls",
+    "r23": "r-dreamy-chili-garlic-crab-pot",
+    "r24": "r-dreamy-tomato-noodle-soup",
+    "r25": "r-dreamy-volcano-seafood-rice",
+    "r26": "r-bamboo-apple-slushie",
+    "r27": "r-caterpillar-fungus-herbal-remedy",
+    "r28": "r-campfire-grilled-fish",
+    "r29": "r-carapulcra-stew",
+    "r30": "r-bbq-meatshrooms",
+    "n0": "n-yunguo",
+    "n1": "n-isaki",
+    "n2": "n-msafiri",
+    "n3": "n-dorjelang",
+    "n4": "n-manna",
+    "n5": "n-harpeno",
+    "n6": "n-tika",
+    "n7": "n-heyu",
+    "n8": "n-medowlyn",
+    "n9": "n-rebella",
+    "n10": "n-mobai",
+    "n11": "n-elsasani",
+    "n12": "n-glenn",
+    "n13": "n-mors",
+    "n14": "n-trixie"
+  },
+  "language": "vi"
+}
