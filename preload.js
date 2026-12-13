@@ -10,6 +10,7 @@ contextBridge.exposeInMainWorld('api', {
   setClickThrough: (on) => ipcRenderer.invoke('win:clickthrough', on),
   exportJson: (json) => ipcRenderer.invoke('file:export', json),
   importJson: () => ipcRenderer.invoke('file:import'),
+  failedShortcuts: () => ipcRenderer.invoke('shortcuts:failed'),
   onFocusSearch: (cb) => ipcRenderer.on('focus-search', cb),
   onClickThrough: (cb) => ipcRenderer.on('click-through', (_e, on) => cb(on)),
 });

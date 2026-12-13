@@ -2,6 +2,13 @@
 // Game mới ra nên số liệu có thể thay đổi theo bản cập nhật; bạn sửa trực tiếp trong app.
 // Quy ước: time = "Day" | "Night" | "All day"; seasons = mảng hoặc ["All year"]; weather = "Any" | "Rain"
 window.SEED = (() => {
+  // Mã của mỗi mục sinh từ tên (vd "c-calico-koi"), nên thêm/xóa/đổi thứ tự trong danh sách không làm lệch
+  // dấu "đã bắt" hay chỉnh sửa của người dùng. Đổi tên một mục gốc = mục mới (mất dấu cũ).
+  // legacyId là mã cũ theo thứ tự (c0, c1…) của bản trước, chỉ dùng để chuyển dữ liệu đã lưu một lần.
+  // => Danh sách dưới đây phải giữ nguyên thứ tự cũ; mục mới thêm vào CUỐI danh sách.
+  const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const withIds = (prefix, arr) => arr.map((x, i) => ({ id: prefix + '-' + slug(x.name), legacyId: prefix + i, ...x }));
   const F = (name, category, habitat, region, time, seasons, weather = 'Any', price = null) => ({
     name, category, habitat, region, time,
     seasons: seasons === 'All year' ? ['All year'] : seasons.split(',').map((s) => s.trim()),
@@ -66,7 +73,8 @@ window.SEED = (() => {
     F('Ornate Angelfish', 'Saltwater Fish', 'Sea', 'All regions', 'Day', 'All year', 'Any', 189),
     F('Seagrass Wrasse', 'Saltwater Fish', 'Sea', 'Taffeh', 'Night', 'Winter, Spring', 'Any', 184),
     F('Bluefin Tuna', 'Saltwater Fish', 'Sea (đảo mùa Tuyết rơi)', 'Starsea', 'All day', 'All year', 'Any', 220),
-  ].map((c, i) => ({ id: 'c' + i, ...c }));
+  ];
+  creatures.splice(0, creatures.length, ...withIds('c', creatures));
 
   const R = (name, tier, station, ingredients, extra = {}) => ({ name, tier, station, ingredients, ...extra });
   const recipes = [
@@ -101,7 +109,8 @@ window.SEED = (() => {
     R('Campfire-Grilled Fish', 'Secret', '', '', { note: 'Msafiri dạy. Chưa có nguyên liệu, bạn tự bổ sung' }),
     R('Carapulcra Stew', 'Secret', '', '', { note: 'Harpeno dạy. Chưa có nguyên liệu, bạn tự bổ sung' }),
     R('BBQ Meatshrooms', 'Secret', '', '', { note: 'Rebella dạy. Chưa có nguyên liệu, bạn tự bổ sung' }),
-  ].map((r, i) => ({ id: 'r' + i, ...r }));
+  ];
+  recipes.splice(0, recipes.length, ...withIds('r', recipes));
 
   const N = (name, role, animal, galaxy, birthday, loves, likes, dislikes, meet, teaches = '') => ({ name, role, animal, galaxy, birthday, loves, likes, dislikes, meet, teaches });
   const neighbors = [
@@ -120,7 +129,8 @@ window.SEED = (() => {
     N('Glenn', 'Shopkeeper (NPC cố định)', 'Squirrel', 'Home Planet', 'May 1', 'Country-Style Congee, Sunlit Tomato Harvest Soup', '', '', 'Có sẵn; cửa hàng Glenn\'s Goods'),
     N('Mors', 'Omni-Gallery Curator (NPC cố định)', 'Ecologist', 'Home Planet', 'Dec 8', 'Seafood Congee', '', '', 'Theo cốt truyện; tặng 35 loài để nhận Giftarium & Omni-Vouchers'),
     N('Trixie', 'Event Coordinator (NPC cố định)', 'Azure-winged magpie', 'Home Planet', '', '', '', '', 'Theo cốt truyện'),
-  ].map((n, i) => ({ id: 'n' + i, ...n }));
+  ];
+  neighbors.splice(0, neighbors.length, ...withIds('n', neighbors));
 
   // ---------- Việt hoá ----------
   // Giữ nguyên tên riêng trong game (tên cá, món, nhân vật, vật phẩm, vùng) để dễ đối chiếu.

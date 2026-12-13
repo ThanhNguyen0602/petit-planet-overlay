@@ -70,7 +70,9 @@
   };
 
   // ---------- Trạng thái ----------
+  const ID_VERSION = 2; // 2 = mã sinh từ tên (c-calico-koi); bản trước dùng số thứ tự (c0)
   const defaultData = () => ({
+    idVersion: ID_VERSION,
     caught: {},
     custom: { creatures: [], recipes: [], neighbors: [] },
     overrides: {},
@@ -95,7 +97,10 @@
       let saved = null;
       if (api) saved = (await api.loadState())?.data;
       else saved = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
-      if (saved) data = mergeDeep(defaultData(), saved);
+      if (saved) {
+        data = fromSaved(saved);
+        if (saved.idVersion !== data.idVersion) save(); // lưu ngay bản đã chuyển mã
+      }
     } catch (e) {
       console.warn('Không đọc được dữ liệu đã lưu', e);
     }
@@ -105,9 +110,44 @@
   function save() {
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => {
-      if (api) api.saveState(data);
-      else localStorage.setItem(LS_KEY, JSON.stringify(data));
+      if (api) {
+        api.saveState(data).then(
+          (ok) => setSaveError(!ok),
+          () => setSaveError(true),
+        );
+      } else {
+        try { localStorage.setItem(LS_KEY, JSON.stringify(data)); setSaveError(false); }
+        catch { setSaveError(true); }
+      }
     }, 250);
+  }
+
+  // ---------- Thanh cảnh báo (lỗi lưu, phím tắt bị chiếm) ----------
+  const warnings = { save: '', shortcuts: '' };
+  function showWarnings() {
+    const bar = document.getElementById('warn-bar');
+    const text = [warnings.save, warnings.shortcuts].filter(Boolean).join(' · ');
+    bar.textContent = text;
+    bar.hidden = !text;
+  }
+  function setSaveError(on) {
+    warnings.save = on ? '⚠ Không lưu được dữ liệu. Hãy thử Xuất JSON để sao lưu.' : '';
+    showWarnings();
+  }
+
+  // Dữ liệu từ bản cũ (hoặc file JSON cũ) dùng mã theo số thứ tự: đổi sang mã mới một lần
+  function fromSaved(saved) {
+    const d = mergeDeep(defaultData(), saved);
+    if ((saved && saved.idVersion) >= ID_VERSION) return d;
+    const map = {};
+    for (const t of ['creatures', 'recipes', 'neighbors']) for (const x of SEED[t]) map[x.legacyId] = x.id;
+    for (const key of ['caught', 'overrides', 'deleted']) {
+      const out = {};
+      for (const [k, v] of Object.entries(d[key] || {})) out[map[k] || k] = v;
+      d[key] = out;
+    }
+    d.idVersion = ID_VERSION;
+    return d;
   }
 
   function mergeDeep(base, extra) {
@@ -139,7 +179,14 @@
 
   function matches(item, q) {
     if (!q) return true;
-    const hay = norm(Object.values(item).flat().join(' ') + ' ' + (CATEGORY_VI[item.category] || ''));
+    const skip = new Set(['id', 'legacyId', 'custom']);
+    const text = Object.entries(item)
+      .filter(([k]) => !skip.has(k))
+      .flatMap(([, v]) => v)
+      .filter((v) => typeof v === 'string' || typeof v === 'number')
+      .join(' ');
+    const extra = [CATEGORY_VI[item.category], TIER_VI[item.tier], TIME_VI[item.time], seasonsText(item.seasons)];
+    const hay = norm(text + ' ' + extra.filter(Boolean).join(' '));
     return norm(q).split(/\s+/).every((w) => hay.includes(w));
   }
 
@@ -304,7 +351,8 @@
             <span class="kbd">Ctrl+Shift+F</span> tra cứu nhanh<br/>
             <span class="kbd">Ctrl+Shift+L</span> bật/tắt xuyên chuột<br/>
             <span class="kbd">Ctrl+Shift+Q</span> thoát<br/>
-            <span class="kbd">Esc</span> xóa ô tìm kiếm
+            <span class="kbd">Esc</span> xóa ô tìm kiếm<br/><br/>
+            Nếu phím tắt không chạy (bị app khác dùng), bấm icon 🪐 ở khay hệ thống góc dưới phải để ẩn/hiện, bật xuyên chuột, đưa overlay về góc hoặc thoát.
           </div>
           <div class="note">Kéo thanh tiêu đề để di chuyển, kéo mép cửa sổ để đổi kích thước. Vị trí được nhớ cho lần sau.<br/><br/>
           Dữ liệu gốc tổng hợp từ các wiki cộng đồng (12/2026), có thể lệch so với bản cập nhật mới. Hãy sửa trực tiếp hoặc thêm mục mới.<br/><br/>
@@ -421,7 +469,7 @@
       const id = e.target.id;
       if (id === 'export') {
         const json = JSON.stringify(data, null, 2);
-        if (api) await api.exportJson(json);
+        if (api) { if ((await api.exportJson(json)) === 'error') alert('Không ghi được file. Hãy chọn thư mục khác.'); }
         else {
           const a = document.createElement('a');
           a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
@@ -431,9 +479,13 @@
       }
       if (id === 'import' && api) {
         const text = await api.importJson();
-        if (text) {
-          try { data = mergeDeep(defaultData(), JSON.parse(text)); save(); render(); }
-          catch { alert('File JSON không hợp lệ'); }
+        if (text === '') alert('Không đọc được file.');
+        else if (text) {
+          try {
+            const parsed = JSON.parse(text);
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error();
+            data = fromSaved(parsed); save(); render();
+          } catch { alert('File JSON không hợp lệ'); }
         }
       }
       if (id === 'restore') { data.deleted = {}; save(); render(); }
@@ -474,6 +526,15 @@
   (async () => {
     await load();
     bind();
+    if (api && api.failedShortcuts) {
+      const failed = await api.failedShortcuts();
+      if (failed.length) {
+        warnings.shortcuts = '⚠ Phím tắt đang bị app khác dùng: ' + failed.map((f) => f.accel + ' (' + f.label + ')').join(', ') +
+          '. Dùng icon 🪐 ở khay hệ thống (góc dưới phải) thay thế.';
+        showWarnings();
+      }
+    }
+    document.getElementById('warn-bar').addEventListener('click', () => { warnings.shortcuts = ''; showWarnings(); });
     applyOpacity();
     render();
   })();
