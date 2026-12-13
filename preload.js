@@ -15,6 +15,7 @@ contextBridge.exposeInMainWorld('api', {
   loadRefs: () => ipcRenderer.invoke('refs:load'),
   saveRefs: (refs) => ipcRenderer.invoke('refs:save', refs),
   fetchRef: (url) => ipcRenderer.invoke('refs:fetch', url),
+  ocr: (dataUrl) => ipcRenderer.invoke('ocr:recognize', dataUrl),
   protectFromCapture: (on) => ipcRenderer.invoke('scan:protect', on),
   selectRegion: () => ipcRenderer.invoke('region:select'),
   regionDone: (rect) => ipcRenderer.send('region:done', rect),

@@ -35,26 +35,40 @@ File nằm trong thư mục `dist/`.
 | Ctrl+Shift+F | Tra cứu nhanh (tự tắt xuyên chuột) |
 | Ctrl+Shift+L | Bật/tắt xuyên chuột (click đi thẳng xuống game) |
 | Ctrl+Shift+W | Mở gameta.gg ngay trong overlay và phóng to cửa sổ |
-| Ctrl+Shift+C | Quét nhận dạng sinh vật một lần |
+| Ctrl+Shift+C | Quét nhận dạng (đọc tên) một lần |
 
 Ngoài phím tắt, overlay có nút trên taskbar (bấm để thu nhỏ hoặc hiện lại) và icon 🪐 ở khay hệ thống (góc dưới bên phải, có thể nằm trong mũi tên ^). Bấm chuột phải vào icon ở khay để mở gameta, quét nhận dạng, bật xuyên chuột, đưa overlay về góc màn hình hoặc thoát.
 
 Lưu ý: trong lúc overlay chạy, các phím tắt trên dùng cho toàn hệ thống, nên chúng không còn tác dụng trong app khác (ví dụ Ctrl+Shift+F trong VS Code). Nếu một app khác đã giữ phím trước, overlay sẽ hiện thanh cảnh báo màu đỏ.
 
-## Nhận dạng sinh vật vừa bắt (📷)
+## Nhận dạng sinh vật vừa nhặt (📷)
 
-1. **⚙ → Thu thập ảnh mẫu từ gameta**: app mở lần lượt các trang Cá, Côn trùng, Sinh vật bờ biển của gameta.gg trong khung web, rồi lưu ảnh thu nhỏ của từng loài vào `%APPDATA%/petit-planet-overlay/refs.json`. Ảnh chỉ lưu trên máy bạn, không đưa lên GitHub.
-2. Bắt một con trong game. Khi bảng "bắt được" hiện ra, bấm **Chọn vùng quét** rồi kéo khung bao quanh hình sinh vật.
-3. Bấm **📷** trên thanh tiêu đề để quét liên tục (2 lần/giây), hoặc nhấn **Ctrl+Shift+C** để quét một lần.
+Có hai cách, chọn trong ⚙:
 
-Nguyên lý: khi vùng quét đứng yên khoảng 1 giây và khác cảnh lần trước, app tách hình sinh vật khỏi nền, rồi so màu sắc (biểu đồ màu HSV), hình dáng (độ trùng khớp viền) và hoa văn (tương quan độ sáng) với ảnh mẫu. Có thử cả ảnh lật ngang.
+### Đọc tên (mặc định, khuyên dùng)
 
-- Độ giống từ ngưỡng trở lên (mặc định 82%) và vượt xa lựa chọn thứ hai: tự ghi, có nút Hoàn tác.
-- Thấp hơn một chút: hỏi "Đây là con nào?" kèm 3 gợi ý.
-- Thấp hẳn: bỏ qua, vì nhiều khả năng đó không phải bảng "bắt được".
+Game hiện thông báo nhặt đồ ở cột bên trái giữa màn hình, ví dụ "Tôm Sú Vằn" kèm biểu tượng. App đọc dòng tên đó bằng OCR (Tesseract, tiếng Việt, chạy ngay trên máy, không cần mạng) rồi so với 317 tên sinh vật.
 
-Mỗi lần bạn chọn hoặc sửa, app lưu ảnh chụp thật trong game làm mẫu (tối đa 5 ảnh mỗi loài), nên càng dùng càng chính xác. Khi đang quét, overlay bị ẩn khỏi ảnh chụp màn hình để không lẫn vào vùng quét.
-| Ctrl+Shift+Q | Thoát |
+1. Bấm **📷** trên thanh tiêu đề để quét liên tục, hoặc nhấn **Ctrl+Shift+C** ngay khi thông báo hiện ra để quét một lần.
+2. Vùng quét mặc định là cột bên trái, giữa màn hình. Nếu không ra, vào ⚙ → **Chọn vùng quét** và kéo khung quanh chỗ thông báo hiện trên PC (chừa rộng cho vài dòng).
+
+Cách hoạt động:
+
+- **Phát hiện:** quét 2 lần mỗi giây. App chỉ đọc khi vùng quét có chữ trắng, đứng yên khoảng 1 giây, và phần chữ khác lần đọc trước. Nhờ vậy thông báo còn trên màn hình không bị ghi hai lần, còn nhặt lại cùng món sau đó vẫn nhận ra.
+- **Đọc chữ:** OCR ảnh gốc phóng to. Nếu không khớp, đọc lại ảnh đã tách riêng chữ trắng.
+- **So khớp mờ:** bỏ dấu, bỏ ký tự rác do biểu tượng, thử từng đoạn từ trong dòng và trừ điểm cho từ thừa.
+- **Kết quả:**
+  - Độ giống từ 85% trở lên: tự ghi, có nút Hoàn tác.
+  - Từ 60% đến 85%: hỏi "Có phải là…" kèm 3 gợi ý. Khi bạn chọn, app nhớ cách đọc sai đó để lần sau khớp thẳng.
+  - Dưới 60% (gỗ, quặng, hoa…): chỉ ghi vào "Vừa nhặt gần đây".
+
+### So hình
+
+1. ⚙ → **Thu thập ảnh mẫu từ gameta**: app mở các trang Cá, Côn trùng, Sinh vật bờ biển trên gameta.gg và lưu ảnh nhỏ của từng loài vào `%APPDATA%/petit-planet-overlay/refs.json`. Ảnh chỉ lưu trên máy bạn, không đưa lên GitHub.
+2. Bấm **Chọn vùng quét** và kéo khung quanh hình sinh vật trong thông báo.
+3. App so màu sắc, hình dáng, hoa văn với ảnh mẫu. Mỗi lần bạn xác nhận, app học thêm ảnh thật trong game (tối đa 5 ảnh mỗi loài).
+
+Khi đang quét, overlay bị ẩn khỏi ảnh chụp màn hình để không lẫn vào vùng quét. App chỉ đọc hình trên màn hình, không đọc bộ nhớ hay can thiệp vào game.
 
 ## Tính năng
 

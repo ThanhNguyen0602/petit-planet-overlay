@@ -1,6 +1,6 @@
 {
   "name": "petit-planet-overlay",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Overlay góc màn hình cho Petit Planet: theo dõi sinh vật đã bắt, tra cứu công thức nấu ăn và hàng xóm",
   "main": "main.js",
   "scripts": {
@@ -29,10 +29,15 @@
     },
     "portable": {
       "artifactName": "PetitPlanetOverlay.exe"
-    }
+    },
+    "asar": false
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/ThanhNguyen0602/petit-planet-overlay.git"
+  },
+  "dependencies": {
+    "@tesseract.js-data/vie": "^1.0.0",
+    "tesseract.js": "^7.0.0"
   }
 }

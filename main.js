@@ -298,6 +298,43 @@ ipcMain.handle('refs:fetch', async (_e, url) => {
   return `data:${type};base64,${buf.toString('base64')}`;
 });
 
+// ---------- Đọc chữ (OCR) bằng Tesseract, chạy ngay trên máy, không cần mạng ----------
+// Dữ liệu ngôn ngữ đóng gói sẵn trong node_modules/@tesseract.js-data. Worker tạo khi cần lần đầu.
+let ocrWorker = null;
+let ocrLang = null;
+let ocrChain = Promise.resolve(); // xếp hàng: mỗi lúc chỉ đọc một ảnh
+async function getOcrWorker(lang) {
+  if (ocrWorker && ocrLang === lang) return ocrWorker;
+  if (ocrWorker) await ocrWorker.terminate().catch(() => {});
+  const { createWorker } = require('tesseract.js');
+  const data = require(`@tesseract.js-data/${lang}`);
+  ocrWorker = await createWorker(lang, 1, {
+    langPath: data.langPath,
+    gzip: data.gzip,
+    cachePath: path.join(app.getPath('userData'), 'ocr-cache'),
+  });
+  // 6 = khối chữ nhiều dòng (khi nhiều thông báo xếp chồng)
+  await ocrWorker.setParameters({ tessedit_pageseg_mode: '6', preserve_interword_spaces: '1' });
+  ocrLang = lang;
+  return ocrWorker;
+}
+ipcMain.handle('ocr:recognize', (_e, dataUrl) => {
+  const lang = 'vie'; // game đang dùng tiếng Việt
+  const job = ocrChain.then(async () => {
+    if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/png;base64,')) return { error: 'Ảnh không hợp lệ' };
+    try {
+      const worker = await getOcrWorker(lang);
+      const { data } = await worker.recognize(Buffer.from(dataUrl.split(',')[1], 'base64'));
+      return { text: data.text || '', confidence: data.confidence };
+    } catch (e) {
+      return { error: String(e?.message || e) };
+    }
+  });
+  ocrChain = job.catch(() => {});
+  return job;
+});
+app.on('will-quit', () => { ocrWorker?.terminate().catch(() => {}); });
+
 // ---------- Quét màn hình ----------
 // Ẩn overlay khỏi ảnh chụp màn hình để nó không lẫn vào vùng quét (Windows 10 2004 trở lên)
 ipcMain.handle('scan:protect', (_e, on) => win.setContentProtection(!!on));

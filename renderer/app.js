@@ -105,9 +105,11 @@
     dailyTasks: DEFAULT_DAILY.map((t, i) => ({ id: 'd' + i, text: t })),
     daily: { key: '', done: {} }, // tự xóa khi qua giờ reset
     events: [],                  // { id, name, end }
+    pickups: [],                 // nhật ký nhặt đồ: { t, text, id }
+    ocrFixes: {},                // chữ OCR đọc sai -> id sinh vật đúng (học từ lựa chọn của bạn)
     idVersion: 2, // 2 = mã sinh từ tên (c-calico-koi); bản đầu tiên dùng số thứ tự (c0)
     settings: {
-      scan: { region: null, auto: true, threshold: 0.82, enabled: false },
+      scan: { mode: 'text', region: null, regionText: null, auto: true, threshold: 0.85, enabled: false },
       resetHour: 4,
       webZoom: 0.8,
       webUrl: GAMETA,
@@ -514,20 +516,32 @@
           <label>Giờ reset việc hằng ngày
             <input type="number" id="reset-hour" min="0" max="23" value="${s.resetHour}" class="num" /></label>
 
-          ${section('scan', '📷 Nhận dạng sinh vật', `
+          ${section('scan', '📷 Nhận dạng sinh vật vừa nhặt', `
+            <div class="btn-row">
+              ${[['text', 'Đọc tên (khuyên dùng)'], ['image', 'So hình']].map(([m, l]) => `<button class="chip ${scanMode() === m ? 'active' : ''}" data-scan-mode="${m}">${l}</button>`).join('')}
+            </div>
             <div class="note">
-              Ảnh mẫu: ${refCount('fish')} cá · ${refCount('bugs')} côn trùng · ${refCount('shore-creatures')} bờ biển · ${learned} đã học<br/>
-              Vùng quét: ${s.scan.region ? `${Math.round(s.scan.region.w * 100)}% × ${Math.round(s.scan.region.h * 100)}% màn hình` : '<b>chưa chọn</b>'}
+              ${scanMode() === 'text'
+                ? `Đọc dòng tên trong thông báo nhặt đồ (ví dụ "Tôm Sú Vằn") rồi so với ${list('creatures').length} tên sinh vật. Không cần ảnh mẫu.<br/>
+                   Vùng quét: ${s.scan.regionText ? `${Math.round(s.scan.regionText.w * 100)}% × ${Math.round(s.scan.regionText.h * 100)}% màn hình` : 'mặc định (cột trái, giữa màn hình)'}`
+                : `Ảnh mẫu: ${refCount('fish')} cá · ${refCount('bugs')} côn trùng · ${refCount('shore-creatures')} bờ biển · ${learned} đã học<br/>
+                   Vùng quét: ${s.scan.region ? `${Math.round(s.scan.region.w * 100)}% × ${Math.round(s.scan.region.h * 100)}% màn hình` : '<b>chưa chọn</b>'}`}
             </div>
             <div class="btn-row">
-              <button id="collect-refs">Thu thập ảnh mẫu</button>
+              ${scanMode() === 'image' ? '<button id="collect-refs">Thu thập ảnh mẫu</button>' : ''}
               <button id="pick-region">Chọn vùng quét</button>
+              ${scanMode() === 'text' && s.scan.regionText ? '<button id="reset-region">Vùng mặc định</button>' : ''}
               <button id="scan-test">Quét thử</button>
             </div>
             <div class="note"><label class="inline"><input type="checkbox" id="scan-auto" ${s.scan.auto ? 'checked' : ''}/> Tự ghi khi giống ≥ <b id="thr-val">${Math.round(s.scan.threshold * 100)}%</b></label></div>
             <input type="range" id="scan-thr" min="65" max="97" value="${Math.round(s.scan.threshold * 100)}" />
             <div id="scan-msg" class="note"></div>
-            <div class="note">1) Thu thập ảnh mẫu (một lần). 2) Bắt một con, khi bảng "bắt được" hiện ra thì Chọn vùng quét quanh hình sinh vật. 3) Bấm 📷 để quét liên tục hoặc <span class="kbd">Ctrl+Shift+C</span> quét một lần. Mỗi lần xác nhận, app học thêm ảnh thật. Chỉ đọc hình trên màn hình, ảnh chỉ lưu trên máy.</div>`)}
+            ${(data.pickups || []).length ? `<div class="note"><b>Vừa nhặt:</b><br/>${data.pickups.slice(0, 6).map((p) => `${new Date(p.t).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })} · ${esc(p.text)}${p.id ? ' ✓' : ''}`).join('<br/>')}</div>` : ''}
+            <div class="note">Bấm 📷 để quét liên tục hoặc <span class="kbd">Ctrl+Shift+C</span> quét một lần khi thông báo hiện ra.
+            ${scanMode() === 'text'
+              ? 'Nếu không ra, Chọn vùng quét quanh chỗ thông báo nhặt đồ trên PC (chừa rộng vài dòng). Khi app hỏi và bạn chọn đúng tên, app nhớ cách đọc sai đó.'
+              : 'Thu thập ảnh mẫu một lần, rồi Chọn vùng quét quanh hình sinh vật trong thông báo. Mỗi lần xác nhận, app học thêm ảnh thật.'}
+            Chỉ đọc hình trên màn hình, không can thiệp vào game.</div>`)}
 
           ${section('data', '💾 Dữ liệu', `
             <div class="note">Dữ liệu game: bản ${esc(SEED.version)}${SEED.updated ? ' (' + esc(SEED.updated) + ')' : ''}</div>
@@ -743,6 +757,13 @@
       if (id === 'collect-refs') return collectRefs();
       if (id === 'pick-region') return pickRegion();
       if (id === 'scan-test') return scanOnce();
+      if (e.target.dataset.scanMode) {
+        data.settings.scan.mode = e.target.dataset.scanMode;
+        save(); render();
+        if (scanner?.running) scanMsg('Đã đổi cách nhận dạng; đang quét tiếp');
+        return;
+      }
+      if (id === 'reset-region') { data.settings.scan.regionText = null; save(); render(); return scanMsg('Đã dùng vùng mặc định'); }
       if (id === 'scan-auto') { data.settings.scan.auto = e.target.checked; save(); return; }
       if (id === 'restore') { data.deleted = {}; save(); render(); }
       if (id === 'reset-caught' && confirm('Bỏ toàn bộ đánh dấu đã bắt?')) { data.caught = {}; save(); render(); }
@@ -1018,16 +1039,145 @@
     imageToData(thumb).then(({ data: d }) => refFeats.push({ key: slug, feats: Vision.extract(d) }));
   }
 
-  function onDetect(img, thumb, { manual }) {
+  // ---------- Nhận dạng: chung cho đọc tên (OCR) và so hình ----------
+  // Vùng mặc định cho chế độ đọc tên: cột bên trái giữa màn hình, nơi game hiện thông báo nhặt đồ
+  const DEFAULT_TEXT_REGION = { x: 0.01, y: 0.45, w: 0.27, h: 0.27 };
+  const scanMode = () => data.settings.scan.mode || 'text';
+  const scanRegion = () => (scanMode() === 'text' ? data.settings.scan.regionText || DEFAULT_TEXT_REGION : data.settings.scan.region);
+
+  function markById(id) {
+    const prev = data.caught[id];
+    data.caught[id] = prev || Date.now();
+    save();
+    return { id, prev };
+  }
+  const markResult = (r) => (r.kind === 'slug' ? markBySlug(r.key) : markById(r.key));
+
+  // Nhật ký những thứ vừa nhặt (cả vật phẩm không có trong danh sách sinh vật)
+  function logPickup(text, id) {
+    (data.pickups ||= []).unshift({ t: Date.now(), text, id: id || null });
+    if (data.pickups.length > 30) data.pickups.length = 30;
+    save();
+  }
+
+  // ---- So khớp tên mờ: xem renderer/textmatch.js ----
+  let nameIndex = null, nameIndexSrc = null;
+  function getNameIndex() {
+    const all = list('creatures');
+    if (nameIndexSrc !== all.length + ':' + SEED.version) {
+      // Mỗi sinh vật có thể có nhiều tên (tên Việt + tên Anh cũ); mục chỉ mục dùng id làm khóa
+      nameIndex = TextMatch.buildIndex(all.flatMap((c) => [c.name, ...(c.aliases || [])].map((n) => ({ key: c.id, name: n }))));
+      nameIndexSrc = all.length + ':' + SEED.version;
+    }
+    return nameIndex;
+  }
+  // Những chữ OCR hay đọc sai mà bạn đã sửa: lần sau khớp thẳng
+  const learnedRead = (line) => data.ocrFixes?.[TextMatch.stripMarks(TextMatch.clean(line))];
+  function rankNames(line, topN = 3) {
+    const byId = new Map(list('creatures').map((c) => [c.id, c]));
+    const fixed = learnedRead(line);
+    const res = TextMatch.matchLine(line, getNameIndex(), topN + 3)
+      .filter((r, i, arr) => arr.findIndex((x) => x.key === r.key) === i) // mỗi sinh vật một lần
+      .slice(0, topN)
+      .map((r) => ({ kind: 'id', key: r.key, name: byId.get(r.key)?.name || r.name, icon: iconOf(byId.get(r.key)), score: r.score }));
+    if (fixed && byId.has(fixed)) {
+      const c = byId.get(fixed);
+      return [{ kind: 'id', key: c.id, name: c.name, icon: iconOf(c), score: 1 }, ...res.filter((r) => r.key !== fixed)].slice(0, topN);
+    }
+    return res;
+  }
+  // Tách dòng, bỏ số lượng "x2" ở cuối và các dòng không giống tên
+  function parseLines(text) {
+    return String(text || '').split(/\n+/)
+      .map((l) => l.replace(/\s*[x×]\s*\d+\s*$/i, '').trim())
+      .filter((l) => (l.match(/\p{L}/gu) || []).length >= 3 && l.length <= 60);
+  }
+
+  const recentReads = new Map(); // chống ghi trùng khi thông báo còn trên màn hình
+  async function readText(dataUrl) {
+    const ocr = api ? api.ocr : window.__ocrStub;
+    if (!ocr) throw new Error('Không có bộ đọc chữ');
+    return (await ocr(dataUrl)).text;
+  }
+
+  // Ảnh nhỏ để hiển thị/học (cạnh dài tối đa 128px)
+  function smallCopy(canvas, max = 128) {
+    const k = Math.min(1, max / Math.max(canvas.width, canvas.height));
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(canvas.width * k));
+    c.height = Math.max(1, Math.round(canvas.height * k));
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(canvas, 0, 0, c.width, c.height);
+    return { img: g.getImageData(0, 0, c.width, c.height), url: c.toDataURL('image/png') };
+  }
+
+  async function onDetect(img, canvas, opts) {
+    try {
+      if (scanMode() === 'text') return await onDetectText(canvas, opts);
+      const small = smallCopy(canvas);
+      return onDetectImage(small.img, small.url, opts);
+    } catch (e) {
+      scanMsg('Lỗi nhận dạng: ' + e.message);
+    }
+  }
+
+  async function onDetectText(canvas, { manual }) {
+    const s = data.settings.scan;
+    const [plain, binary] = ScanUtil.ocrImages(canvas);
+    const thumb = smallCopy(canvas, 240).url;
+    let lines = parseLines(await readText(plain));
+    let ranked = lines.map((line) => ({ line, results: rankNames(line) }));
+    // Ảnh gốc không ra tên nào: thử lại với ảnh đã tách chữ trắng
+    if (!ranked.some((r) => r.results[0]?.score >= 0.6)) {
+      const more = parseLines(await readText(binary));
+      ranked = ranked.concat(more.map((line) => ({ line, results: rankNames(line) })));
+      lines = lines.concat(more);
+    }
+    ranked = ranked.filter((r) => r.results.length);
+    const now = Date.now();
+    for (const [k, t] of recentReads) if (now - t > 6000) recentReads.delete(k);
+    let asked = false, marked = 0;
+    for (const { line, results } of ranked) {
+      const key = TextMatch.stripMarks(TextMatch.clean(line));
+      if (!manual && recentReads.has(key)) continue;
+      recentReads.set(key, now);
+      const top = results[0];
+      const margin = top.score - (results[1]?.score || 0);
+      if (s.auto && top.score >= s.threshold && margin >= 0.04) {
+        const r = markById(top.key);
+        logPickup(top.name, top.key);
+        lastScan = { thumb, results, line, markedId: r.id, prevCaught: r.prev };
+        marked++;
+        renderToast('auto');
+      } else if (top.score >= 0.6 && !asked) {
+        asked = true;
+        lastScan = { thumb, results, line };
+        renderToast('ask');
+      } else if (top.score < 0.6) {
+        logPickup(line); // vật phẩm không phải sinh vật (gỗ, quặng, hoa…): chỉ ghi vào nhật ký
+      }
+    }
+    if (manual && !marked && !asked) {
+      showToast(lines.length ? `Đọc được: “${esc(lines.join(' / '))}”, không khớp sinh vật nào. Đã ghi vào nhật ký nhặt đồ.` : '<span class="muted">Không đọc được chữ trong vùng quét.</span>');
+    }
+    if (marked || ranked.length) render();
+  }
+
+  function onDetectImage(img, thumb, { manual }) {
     if (!refFeats.length) return showToast('<span class="muted">Chưa có ảnh mẫu. Vào ⚙ → Thu thập ảnh mẫu.</span>');
-    const results = Vision.rank(Vision.extract(img), refFeats, 3);
+    const results = Vision.rank(Vision.extract(img), refFeats, 3).map((r) => ({
+      kind: 'slug', key: r.key, score: r.score,
+      name: creatureBySlug(r.key)?.name || refs.icons[r.key]?.name || r.key,
+      icon: refs.icons[r.key]?.thumb || '',
+    }));
     const top = results[0], margin = top.score - (results[1]?.score || 0);
     const s = data.settings.scan;
-    lastScan = { thumb, results };
+    lastScan = { thumb, results, learnable: true };
     if (s.auto && top.score >= s.threshold && margin >= 0.06) {
       const r = markBySlug(top.key);
       lastScan.markedId = r.id;
       lastScan.prevCaught = r.prev;
+      logPickup(top.name, r.id);
       renderToast('auto');
       render();
     } else if (manual || top.score >= s.threshold - 0.12) {
@@ -1045,42 +1195,47 @@
   }
 
   function renderToast(mode) {
-    const { thumb, results } = lastScan;
-    const nameOf = (slug) => creatureBySlug(slug)?.name || refs.icons[slug]?.name || slug;
+    const { thumb, results, line } = lastScan;
     const pct = (x) => Math.round(x * 100) + '%';
+    const read = line ? `<span class="muted">đọc được “${esc(line)}”</span>` : '';
+    const pic = lastScan.learnable ? `<img class="thumb big" src="${thumb}"/>` : '';
     if (mode === 'auto') {
       const top = results[0];
       showToast(`
-        <div class="row"><img class="thumb big" src="${thumb}"/><span class="name">✓ Đã ghi: ${esc(nameOf(top.key))}</span><span class="muted">${pct(top.score)}</span></div>
+        <div class="row">${pic}${top.icon ? `<img class="thumb" src="${esc(top.icon)}"/>` : ''}<span class="name">✓ Đã ghi: ${esc(top.name)}</span><span class="muted">${pct(top.score)}</span></div>
         <div class="cands"><button data-scan="undo">Hoàn tác</button><button data-scan="wrong">Sai rồi, chọn lại</button></div>`);
     } else {
       showToast(`
-        <div class="row"><img class="thumb big" src="${thumb}"/><span class="name">Đây là con nào?</span></div>
+        <div class="row">${pic}<span class="name">${line ? 'Có phải là…' : 'Đây là con nào?'}</span>${read}</div>
         <div class="cands">
-          ${results.map((r) => `<button data-scan-pick="${esc(r.key)}"><img class="thumb" src="${esc(refs.icons[r.key]?.thumb || '')}"/>${esc(nameOf(r.key))} <span class="muted">${pct(r.score)}</span></button>`).join('')}
+          ${results.map((r, i) => `<button data-scan-pick="${i}">${r.icon ? `<img class="thumb" src="${esc(r.icon)}"/>` : ''}${esc(r.name)} <span class="muted">${pct(r.score)}</span></button>`).join('')}
           <button data-scan="none">Không phải</button>
         </div>`);
     }
   }
 
   function onToastClick(e) {
-    const pick = e.target.closest('[data-scan-pick]')?.dataset.scanPick;
+    const pickIdx = e.target.closest('[data-scan-pick]')?.dataset.scanPick;
     const act = e.target.closest('[data-scan]')?.dataset.scan;
     if (!lastScan) return;
-    if (pick) {
-      if (lastScan.markedId && !lastScan.prevCaught) delete data.caught[lastScan.markedId];
-      markBySlug(pick);
-      learn(pick, lastScan.thumb); // ghi nhớ ảnh trong game để lần sau nhận chính xác hơn
-      showToast(`✓ Đã ghi: ${esc(creatureBySlug(pick)?.name || pick)} <span class="muted">(đã học thêm ảnh này)</span>`);
+    const undo = () => { if (lastScan.markedId && !lastScan.prevCaught) delete data.caught[lastScan.markedId]; };
+    if (pickIdx !== undefined) {
+      const r = lastScan.results[Number(pickIdx)];
+      undo();
+      const m = markResult(r);
+      logPickup(r.name, m.id);
+      if (lastScan.line) (data.ocrFixes ||= {})[TextMatch.stripMarks(TextMatch.clean(lastScan.line))] = m.id;
+      if (lastScan.learnable) learn(r.key, lastScan.thumb); // ghi nhớ ảnh trong game để lần sau nhận chính xác hơn
+      showToast(`✓ Đã ghi: ${esc(r.name)}${lastScan.learnable ? ' <span class="muted">(đã học thêm ảnh này)</span>' : ''}`);
       lastScan = null;
       save();
       render();
     } else if (act === 'undo') {
-      if (lastScan.markedId && !lastScan.prevCaught) delete data.caught[lastScan.markedId];
+      undo();
       save(); render();
       $('#scan-toast').hidden = true;
     } else if (act === 'wrong') {
-      if (lastScan.markedId && !lastScan.prevCaught) delete data.caught[lastScan.markedId];
+      undo();
       lastScan.markedId = null;
       save(); render();
       renderToast('ask');
@@ -1089,12 +1244,28 @@
     }
   }
 
+  function makeScanner() {
+    return Scanner({
+      getRegion: scanRegion,
+      onDetect,
+      onError: (e) => scanMsg('Không chụp được màn hình: ' + e.message),
+      // Đọc tên: chỉ chạy OCR khi vùng quét có chữ trắng (thông báo nhặt đồ)
+      accept: (img) => {
+        if (scanMode() !== 'text') return true;
+        const w = ScanUtil.whiteRatio(img);
+        return w > 0.004 && w < 0.4;
+      },
+    });
+  }
+
   async function toggleScan(force) {
     if (!api) return;
     const s = data.settings.scan;
-    if (!s.region) { tab = 'settings'; render(); return scanMsg('Hãy chọn vùng quét trước'); }
-    if (!refFeats.length) { tab = 'settings'; render(); return scanMsg('Hãy thu thập ảnh mẫu trước'); }
-    scanner ||= Scanner({ getRegion: () => data.settings.scan.region, onDetect, onError: (e) => scanMsg('Không chụp được màn hình: ' + e.message) });
+    if (scanMode() === 'image') {
+      if (!s.region) { tab = 'settings'; render(); return scanMsg('Hãy chọn vùng quét trước'); }
+      if (!refFeats.length) { tab = 'settings'; render(); return scanMsg('Hãy thu thập ảnh mẫu trước'); }
+    }
+    scanner ||= makeScanner();
     const on = force ?? !scanner.running;
     if (on) {
       await api.protectFromCapture(true);
@@ -1109,8 +1280,9 @@
   }
 
   async function scanOnce() {
-    if (!api || !data.settings.scan.region) return toggleScan(true);
-    scanner ||= Scanner({ getRegion: () => data.settings.scan.region, onDetect, onError: (e) => scanMsg(e.message) });
+    if (!api) return;
+    if (scanMode() === 'image' && !data.settings.scan.region) return toggleScan(true);
+    scanner ||= makeScanner();
     await api.protectFromCapture(true);
     await scanner.scanOnce();
     if (!scanner.running) api.protectFromCapture(false);
@@ -1191,7 +1363,8 @@
     if (!api) return scanMsg('Chỉ hoạt động trong app');
     const r = await api.selectRegion();
     if (r) {
-      data.settings.scan.region = r;
+      if (scanMode() === 'text') data.settings.scan.regionText = r;
+      else data.settings.scan.region = r;
       save();
       render();
       scanMsg('Đã lưu vùng quét');
