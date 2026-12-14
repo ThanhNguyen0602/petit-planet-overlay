@@ -93,8 +93,19 @@ https://raw.githubusercontent.com/ThanhNguyen0602/petit-planet-overlay/main/data
 Để phát hành dữ liệu mới:
 
 1. Sửa `data/game-data.json`: thêm, sửa sinh vật, món ăn, hàng xóm.
-2. **Tăng `version`** thêm 1 và sửa ngày ở `updated`. App chỉ tải về khi `version` lớn hơn bản đang dùng.
-3. Commit và push lên nhánh `main`. Có thể sửa trực tiếp trên web GitHub.
+2. Chạy **một lệnh**:
+
+   ```bash
+   npm run data:release
+   ```
+
+   Lệnh này kiểm tra file (cú pháp JSON, ID trùng, mục đã phát hành bị xoá hoặc đổi ID, giá trị `time`/`seasons`/`weather`/`type`/`category` sai), tự tăng `version`, ghi ngày vào `updated`, rồi commit và push lên `main`. Nếu có lỗi, nó dừng lại và không phát hành gì.
+
+   - `npm run data:check`: chỉ kiểm tra, không sửa file, không commit.
+   - `npm run data:release -- --no-push`: commit nhưng chưa push.
+   - `npm run data:release -- -m "Thêm cá mùa Thu"`: đặt nội dung commit.
+
+Nếu sửa trực tiếp trên web GitHub thì phải tự **tăng `version`** thêm 1. App chỉ tải về khi `version` lớn hơn bản đang dùng.
 
 Quy tắc ID:
 
@@ -102,7 +113,7 @@ Quy tắc ID:
 - **Không đổi ID của mục đã phát hành**, vì tiến độ "đã bắt", độ thân thiết... được lưu theo ID. Muốn đổi tên hiển thị thì chỉ sửa `name`.
 - `legacyIds` dùng để chuyển dữ liệu từ bản đầu tiên, đừng xóa.
 
-Trong app: vào ⚙, mục *Dữ liệu game*, bấm **Kiểm tra cập nhật** để tải ngay.
+Trong app: bấm nút **⟳** trên thanh tiêu đề (hoặc chuột phải icon ở khay → **Cập nhật dữ liệu game**, hoặc ⚙ → *Dữ liệu game* → **Kiểm tra cập nhật**) để tải ngay. App báo kết quả ngay dưới thanh tiêu đề và vẽ lại dữ liệu mới, không cần mở lại app.
 
 Cập nhật code app (tính năng mới) thì kéo code mới về và chạy lại `npm install` rồi `npm start`, hoặc build lại file .exe.
 

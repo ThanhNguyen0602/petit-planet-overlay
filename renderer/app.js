@@ -745,14 +745,7 @@
         }
       }
       if (id === 'check-data') {
-        const msg = $('#data-msg');
-        if (!api) { msg.textContent = 'Chỉ hoạt động trong app'; return; }
-        msg.textContent = 'Đang kiểm tra…';
-        const r = await api.checkGameData();
-        if (!r.ok) msg.textContent = r.reason;
-        else if (!r.updated) msg.textContent = `Đang dùng bản mới nhất (${r.version})`;
-        // nếu có bản mới, sự kiện data-updated sẽ tự vẽ lại
-        return;
+        return updateGameData();
       }
       if (id === 'collect-refs') return collectRefs();
       if (id === 'pick-region') return pickRegion();
@@ -822,15 +815,19 @@
 
     $('#scan-toast').addEventListener('click', onToastClick);
     $('#btn-scan').addEventListener('click', () => toggleScan());
+    $('#btn-update').addEventListener('click', () => updateGameData());
 
     if (api) {
       api.onScanNow(() => scanOnce());
       api.onSizeReset(() => { large = false; $('#web-size').textContent = '⤢'; });
+      api.onCheckData(() => updateGameData());
       api.onDataUpdated((d) => {
         SEED = d;
         render();
+        const text = `Đã cập nhật dữ liệu lên bản ${d.version}`;
         const m = $('#data-msg');
-        if (m) m.textContent = `Đã cập nhật dữ liệu lên bản ${d.version}`;
+        if (m) m.textContent = text;
+        showToast(`✓ ${esc(text)}: ${d.creatures.length} sinh vật, ${d.recipes.length} món, ${d.neighbors.length} hàng xóm`);
       });
       api.onOpenWeb(() => {
         tab = 'web';
@@ -1184,6 +1181,36 @@
       renderToast('ask');
     }
     // Điểm thấp khi quét liên tục: nhiều khả năng không phải bảng "bắt được", bỏ qua
+  }
+
+  // Cập nhật dữ liệu game một click: nút ⟳ trên thanh tiêu đề, menu khay, nút trong ⚙
+  async function updateGameData() {
+    const btn = $('#btn-update');
+    const msg = $('#data-msg');
+    if (!api) {
+      if (msg) msg.textContent = 'Chỉ hoạt động trong app';
+      return;
+    }
+    if (btn.classList.contains('busy')) return;
+    btn.classList.add('busy');
+    showToast('⟳ Đang kiểm tra dữ liệu mới…');
+    if (msg) msg.textContent = 'Đang kiểm tra…';
+    try {
+      const r = await api.checkGameData();
+      // Có bản mới thì sự kiện data-updated tự vẽ lại và báo
+      if (!r.ok) {
+        showToast(`⚠ Chưa cập nhật được: ${esc(r.reason)}. Vẫn dùng bản ${esc(r.version ?? '?')}`);
+        if (msg) msg.textContent = r.reason;
+      } else if (!r.updated) {
+        showToast(`✓ Dữ liệu đã là bản mới nhất (bản ${esc(r.version)})`);
+        if (msg) msg.textContent = `Đang dùng bản mới nhất (${r.version})`;
+      }
+    } catch (e) {
+      showToast(`⚠ Lỗi: ${esc(e?.message || e)}`);
+      if (msg) msg.textContent = 'Lỗi khi kiểm tra';
+    } finally {
+      btn.classList.remove('busy');
+    }
   }
 
   function showToast(html) {

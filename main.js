@@ -204,6 +204,7 @@ function updateTrayMenu() {
     { label: 'Tra cứu nhanh', click: () => { showOverlay(true); win.webContents.send('focus-search'); } },
     { label: 'Mở gameta.gg', click: openWeb },
     { label: 'Quét nhận dạng một lần', click: () => win.webContents.send('scan-now') },
+    { label: 'Cập nhật dữ liệu game', click: () => { showOverlay(true); win.webContents.send('check-data'); } },
     { label: 'Xuyên chuột', type: 'checkbox', checked: clickThrough, click: (item) => setClickThrough(item.checked) },
     { type: 'separator' },
     { label: 'Đưa overlay về góc màn hình', click: resetPosition },

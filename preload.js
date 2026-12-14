@@ -23,6 +23,7 @@ contextBridge.exposeInMainWorld('api', {
   getGameData: () => ipcRenderer.invoke('data:get'),
   checkGameData: () => ipcRenderer.invoke('data:check'),
   onDataUpdated: (cb) => ipcRenderer.on('data-updated', (_e, d) => cb(d)),
+  onCheckData: (cb) => ipcRenderer.on('check-data', cb),
   setSize: (mode) => ipcRenderer.invoke('win:size', mode),
   openExternal: (url) => ipcRenderer.invoke('open-external', url),
   onOpenWeb: (cb) => ipcRenderer.on('open-web', cb),

@@ -60,6 +60,8 @@ html, body {
 .win-btns button:hover { background: var(--bg-3); color: var(--text); }
 #btn-close:hover { background: #e05470; color: #fff; }
 #btn-scan.on { background: rgba(123, 224, 166, 0.25); color: var(--good); }
+#btn-update.busy { animation: spin 0.9s linear infinite; pointer-events: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
 #btn-through.on { background: rgba(255, 207, 122, 0.25); color: var(--warn); }
 
 #search, .field input, .field select, .field textarea, #toolbar select {
